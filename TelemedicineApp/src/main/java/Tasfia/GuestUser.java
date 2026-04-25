@@ -1,7 +1,7 @@
 package Tasfia;
 
 
-import mainpackage.telemedicineapp.User;
+import mainpackage.telemedicineapp.telemedicineapp.User;
 
 public class GuestUser extends User {
         public GuestUser(String name) {

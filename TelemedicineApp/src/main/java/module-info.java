@@ -8,12 +8,12 @@ module mainpackage.telemedicineapp {
     requires layout;
     requires jdk.httpserver;
 
-    opens mainpackage.telemedicineapp to javafx.fxml;
-    exports mainpackage.telemedicineapp;
+    opens mainpackage.telemedicineapp.telemedicineapp to javafx.fxml;
+    exports mainpackage.telemedicineapp.telemedicineapp;
     exports Imtia;
     opens Imtia to javafx.fxml;
-    exports Poran.Doctor;
-    opens Poran.Doctor to javafx.fxml;
-    exports Poran.LabTechnician;
-    opens Poran.LabTechnician to javafx.fxml;
+    exports mainpackage.telemedicineapp.Doctor;
+    opens mainpackage.telemedicineapp.Doctor to javafx.fxml;
+    exports mainpackage.telemedicineapp.LabTechnician;
+    opens mainpackage.telemedicineapp.LabTechnician to javafx.fxml;
 }

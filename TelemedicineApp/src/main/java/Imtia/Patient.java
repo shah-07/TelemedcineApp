@@ -1,7 +1,7 @@
 package Imtia;
 
 
-import mainpackage.telemedicineapp.User;
+import mainpackage.telemedicineapp.telemedicineapp.User;
 
 import java.time.LocalDate;
 
