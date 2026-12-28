@@ -1,10 +1,9 @@
 package mainpackage.telemedicineapp.telemedicineapp;
 
+import Ashik.ItAdminDashboard;
 import Imtia.Patient;
-import Imtia.PatientAccounts;
 import mainpackage.telemedicineapp.Doctor.Doctor;
 import mainpackage.telemedicineapp.Doctor.DoctorDashBoardController;
-import mainpackage.telemedicineapp.Doctor.GenericFileManager;
 import mainpackage.telemedicineapp.LabTechnician.LabTechnician;
 import mainpackage.telemedicineapp.LabTechnician.LabTechnicianDashboardController;
 import javafx.event.ActionEvent;
@@ -12,6 +11,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
@@ -31,47 +31,45 @@ public class LoginController
     private AnchorPane loginAnchor;
     @javafx.fxml.FXML
     private PasswordField passwordPF;
+    @javafx.fxml.FXML
+    private Button setUpAdminButton;
 
     @javafx.fxml.FXML
     public void initialize() {
+        setUpAdminButton.setVisible(Accounts.needsFirstAdmin());
     }
 
-    // The number of digits in the ID tells us the role: doctor 4, lab technician 5, patient 6
     @javafx.fxml.FXML
     public void loginButtonOA(ActionEvent actionEvent) {
+        successMessageLabel.setText("");
         errorMessageLabel.setText("");
         String idText = userIdTF.getText().trim();
-        User user = null;
-        if (idText.matches("[0-9]{4,6}")) {
-            int id = Integer.parseInt(idText);
-            user = switch (idText.length()) {
-                case 4 -> findStaff(Doctor.class, "Doctor.bin", id);
-                case 5 -> findStaff(LabTechnician.class, "LabTechnician.bin", id);
-                default -> PatientAccounts.logIn(id, passwordPF.getText());
-            };
-        }
+        User user = idText.matches("[0-9]{3,6}") ? Accounts.logIn(Integer.parseInt(idText), passwordPF.getText()) : null;
         if (user == null) {
             errorMessageLabel.setText("User ID and Password Doesn't match");
             return;
         }
+        if (user.isTurnedOff()) {
+            errorMessageLabel.setText("This account is turned off");
+            return;
+        }
 
-        Session.logIn(user);
         try {
+            if (user.mustChangePassword()) {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/mainpackage.telemedicineapp/changePasswordView.fxml"));
+                Parent root = loader.load();
+                ChangePasswordController nextController = loader.getController();
+                nextController.setUserId(user.getId());
+                showInWindow(loginAnchor.getScene(), root);
+                return;
+            }
+            Session.logIn(user);
             openDashboard(user);
         } catch (Exception e) {
             Session.logOut();
             errorMessageLabel.setText("Could not open the dashboard");
             e.printStackTrace();
         }
-    }
-
-    private <T extends User> T findStaff(Class<T> role, String fileName, int id) {
-        for (T user : GenericFileManager.readAll(role, fileName)) {
-            if (user.getId() == id && user.getPassword().equals(passwordPF.getText())) {
-                return user;
-            }
-        }
-        return null;
     }
 
     private void openDashboard(User user) throws IOException {
@@ -93,6 +91,8 @@ public class LoginController
             loginAnchor.getChildren().setAll(node);
         } else if (user instanceof Patient) {
             showInWindow(loginAnchor.getScene(), FXMLLoader.load(getClass().getResource("/Imtia/PatientDashBoard.fxml")));
+        } else if (user instanceof ItAdminDashboard) {
+            showInWindow(loginAnchor.getScene(), FXMLLoader.load(getClass().getResource("/Ashik/itAdminDashboard.fxml")));
         }
     }
 
@@ -101,13 +101,23 @@ public class LoginController
         showInWindow(loginAnchor.getScene(), FXMLLoader.load(getClass().getResource("/Imtia/PatientSignUp.fxml")));
     }
 
+    @javafx.fxml.FXML
+    public void setUpAdminButtonOA(ActionEvent actionEvent) throws IOException {
+        showInWindow(loginAnchor.getScene(), FXMLLoader.load(getClass().getResource("/Ashik/setUpAdminView.fxml")));
+    }
+
     // Opens the login page. The ID is filled in after a sign-up, otherwise pass an empty text.
     public static void showLogin(Scene scene, String userId) throws IOException {
+        showLogin(scene, userId, "");
+    }
+
+    public static void showLogin(Scene scene, String userId, String message) throws IOException {
         Session.logOut();
         FXMLLoader loader = new FXMLLoader(LoginController.class.getResource("/mainpackage.telemedicineapp/loginView.fxml"));
         Parent root = loader.load();
         LoginController controller = loader.getController();
         controller.userIdTF.setText(userId);
+        controller.successMessageLabel.setText(message);
         showInWindow(scene, root);
     }
 

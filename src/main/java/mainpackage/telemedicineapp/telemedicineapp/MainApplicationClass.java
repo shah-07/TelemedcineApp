@@ -19,6 +19,7 @@ public class MainApplicationClass extends Application {
         stage.show();
         DummyObjectCreator d = new DummyObjectCreator();
         d.createDummyObjects();
+        Accounts.hashPlainPasswords();
     }
 
     public static void main(String[] args) {launch();

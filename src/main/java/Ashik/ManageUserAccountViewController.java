@@ -1,98 +1,108 @@
 package Ashik;
 
+import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.scene.control.cell.CheckBoxTableCell;
 import javafx.scene.control.cell.PropertyValueFactory;
+import mainpackage.telemedicineapp.telemedicineapp.Accounts;
+import mainpackage.telemedicineapp.telemedicineapp.Session;
+import mainpackage.telemedicineapp.telemedicineapp.User;
 
 public class ManageUserAccountViewController {
+    private static final String ALL_ROLES = "All roles";
 
     @FXML
-    private TableColumn<ManageUserAccountView, Integer> idCol;
+    private ComboBox<String> roleComboBox;
     @FXML
-    private TableView<ManageUserAccountView> userManagementTableView;
+    private TextField searchTextField;
     @FXML
-    private TableColumn<ManageUserAccountView, Boolean> statusCol;
+    private TableView<User> userManagementTableView;
     @FXML
-    private TableColumn<ManageUserAccountView, String> nameCol;
+    private TableColumn<User, Integer> idCol;
     @FXML
-    private Label statusMessageLabel;
-
-    private ObservableList <ManageUserAccountView> userList;
+    private TableColumn<User, String> nameCol;
+    @FXML
+    private TableColumn<User, String> roleCol;
+    @FXML
+    private TableColumn<User, String> statusCol;
+    @FXML
+    private Label successMessageLabel;
+    @FXML
+    private Label errorMessageLabel;
 
     @FXML
     public void initialize() {
-        // Setup columns
         idCol.setCellValueFactory(new PropertyValueFactory<>("id"));
         nameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
+        roleCol.setCellValueFactory(cell -> new SimpleStringProperty(roleOf(cell.getValue())));
+        statusCol.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().isTurnedOff() ? "Turned off" : "Active"));
+        userManagementTableView.setPlaceholder(new Label("No accounts found"));
 
-        statusCol.setCellValueFactory(new PropertyValueFactory<>("active"));
-        statusCol.setCellFactory(CheckBoxTableCell.forTableColumn(statusCol));
+        roleComboBox.getItems().add(ALL_ROLES);
+        for (Accounts.Role role : Accounts.Role.values()) {
+            roleComboBox.getItems().add(role.toString());
+        }
+        roleComboBox.setValue(ALL_ROLES);
+        roleComboBox.valueProperty().addListener((obs, oldValue, newValue) -> showUsers());
+        searchTextField.textProperty().addListener((obs, oldValue, newValue) -> showUsers());
+        showUsers();
+    }
 
-        // Dummy data
-        userList = FXCollections.observableArrayList(
-                new ManageUserAccountView(1, "Dr. X", true),
-                new ManageUserAccountView(2, "Patient SKd", false),
-                new ManageUserAccountView(3, "Accountant Tanzil", true)
-        );
+    private static String roleOf(User user) {
+        return Accounts.Role.of(user.getId()).toString();
+    }
 
-        userManagementTableView.setItems(userList);
+    private void showUsers() {
+        String role = roleComboBox.getValue();
+        String search = searchTextField.getText().trim().toLowerCase();
+        userManagementTableView.setItems(FXCollections.observableArrayList(Accounts.all().stream()
+                .filter(u -> role.equals(ALL_ROLES) || role.equals(roleOf(u)))
+                .filter(u -> u.getName().toLowerCase().contains(search) || Integer.toString(u.getId()).contains(search))
+                .toList()));
+    }
+
+    // Returns the selected account, or null after asking the admin to choose one
+    private User selectedUser() {
+        successMessageLabel.setText("");
+        errorMessageLabel.setText("");
+        User user = userManagementTableView.getSelectionModel().getSelectedItem();
+        if (user == null) {
+            errorMessageLabel.setText("Please select an account first");
+        }
+        return user;
+    }
+
+    private boolean confirmed(String header, String question) {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION, question, ButtonType.YES, ButtonType.NO);
+        alert.setHeaderText(header);
+        return alert.showAndWait().filter(b -> b == ButtonType.YES).isPresent();
     }
 
     @FXML
-    public void itAdminButtonOnAction(ActionEvent actionEvent) {
-        loadUsersForRole("IT Admin");
-    }
+    public void resetPasswordButtonOnAction(ActionEvent actionEvent) {
+        User user = selectedUser();
+        if (user == null || !confirmed("Reset password", "Reset the password of " + user.getName() + "? The current password will stop working.")) return;
 
-    @FXML
-    public void pharmacistButtonOnAction(ActionEvent actionEvent) {
-        loadUsersForRole("Pharmacist");
-    }
-
-    @FXML
-    public void onlineDoctorButtonOnAction(ActionEvent actionEvent) {
-        loadUsersForRole("Online Doctor");
-    }
-
-    @FXML
-    public void patientButtonOnAction(ActionEvent actionEvent) {
-        loadUsersForRole("Patient");
-    }
-
-    @FXML
-    public void accountantButtonOnAction(ActionEvent actionEvent) {
-        loadUsersForRole("Accountant");
-    }
-
-    @FXML
-    public void labTechnicianButtonOnAction(ActionEvent actionEvent) {
-        loadUsersForRole("Lab Technician");
-    }
-
-    private void loadUsersForRole(String role) {
-        // Simulate fetching users for the selected role
-        userList.clear();
-        userList.addAll(
-                new ManageUserAccountView(101, role + " User1", true),
-                new ManageUserAccountView (102, role + " User2", false)
-        );
-        statusMessageLabel.setText("Loaded " + role + " users.");
+        ProfileCreateForUserViewController.showNewPassword("Password reset for " + user.getName(), Accounts.resetPassword(user.getId()));
+        successMessageLabel.setText("Password reset for " + user.getName());
+        showUsers();
     }
 
     @FXML
     public void toggleUserStatus(ActionEvent actionEvent) {
-        ManageUserAccountView selectedUser = userManagementTableView.getSelectionModel().getSelectedItem();
-        if (selectedUser == null) {
-            statusMessageLabel.setText("Please select a user first.");
-            return;
-        }
+        User user = selectedUser();
+        if (user == null) return;
+        boolean turnOff = !user.isTurnedOff();
+        if (turnOff && !confirmed("Turn off account", "Turn off the account of " + user.getName() + "? They will not be able to log in.")) return;
 
-        selectedUser.setActive(!selectedUser.isActive());
-        statusMessageLabel.setText("User " + selectedUser.getName() +
-                " is now " + (selectedUser.isActive() ? "Active" : "Deactivated"));
-        userManagementTableView.refresh();
+        try {
+            Accounts.setTurnedOff(user.getId(), turnOff, Session.getAdmin().getId());
+            successMessageLabel.setText(user.getName() + (turnOff ? " is now turned off" : " is now active"));
+        } catch (IllegalArgumentException e) {
+            errorMessageLabel.setText(e.getMessage());
+        }
+        showUsers();
     }
 }
