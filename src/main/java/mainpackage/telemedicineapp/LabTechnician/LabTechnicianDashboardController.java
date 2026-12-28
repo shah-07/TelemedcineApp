@@ -1,5 +1,6 @@
 package mainpackage.telemedicineapp.LabTechnician;
 
+import mainpackage.telemedicineapp.telemedicineapp.Session;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -160,6 +161,7 @@ public class LabTechnicianDashboardController
 
     @javafx.fxml.FXML
     public void logOutButtonOA(ActionEvent actionEvent) throws IOException{
+        Session.logOut();
 
         Node node = FXMLLoader.load(getClass().getResource("/mainpackage.telemedicineapp/loginView.fxml"));
         dashBoardAnchorPane.getChildren().setAll(node);

@@ -4,35 +4,24 @@ package Imtia;
 import mainpackage.telemedicineapp.telemedicineapp.User;
 
 import java.time.LocalDate;
+import java.time.Period;
 
 public class Patient extends User {
-    private int age;
+    private static final long serialVersionUID = 1L;
 
-    public Patient(String name, int id, String password, LocalDate dateOfBirth, int age) {
-        super(name, id, password, dateOfBirth);
-        this.age = age;
+    private final String gender;
+
+    // The password must already be hashed, see PatientAccounts
+    public Patient(String name, int id, String passwordHash, LocalDate dateOfBirth, String gender) {
+        super(name, id, passwordHash, dateOfBirth);
+        this.gender = gender;
+    }
+
+    public String getGender() {
+        return gender;
     }
 
     public int getAge() {
-        return age;
-    }
-
-    public void setAge(int age) {
-        this.age = age;
+        return Period.between(getDateOfBirth(), LocalDate.now()).getYears();
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

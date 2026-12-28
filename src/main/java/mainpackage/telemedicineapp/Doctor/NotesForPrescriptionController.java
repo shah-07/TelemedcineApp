@@ -1,5 +1,6 @@
 package mainpackage.telemedicineapp.Doctor;
 
+import mainpackage.telemedicineapp.telemedicineapp.Session;
 import Imtia.Appointment;
 import javafx.collections.*;
 import javafx.event.ActionEvent;
@@ -76,7 +77,7 @@ public class NotesForPrescriptionController
                     a.setSeen(true);
                     GenericFileManager.writeAll(appointmentList, "Appointment.bin");
                     prescriptionList = GenericFileManager.readAll(Prescription.class, "Prescription.bin");
-                    prescriptionList.add( new Prescription(
+                    Prescription prescription = new Prescription(
                             a.getName(),
                             a.getGender(),
                             a.getAge(),
@@ -85,8 +86,11 @@ public class NotesForPrescriptionController
                             LocalDate.now(),
                             LocalTime.now(),
                             notesTA.getText()
-                            )
                     );
+                    prescription.setPatientId(a.getPatientId());
+                    prescription.setDoctorId(Session.getDoctor().getId());
+                    prescription.setDoctorName(Session.getDoctor().getName());
+                    prescriptionList.add(prescription);
                     GenericFileManager.writeAll(prescriptionList, "Prescription.bin");
                     successMessageLabel.setText("Patient seen and Notes saved");
                 }

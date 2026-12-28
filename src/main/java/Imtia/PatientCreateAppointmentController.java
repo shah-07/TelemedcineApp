@@ -1,58 +1,82 @@
 package Imtia;
 
+import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
-import javafx.scene.control.Alert;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
+import javafx.util.StringConverter;
+import mainpackage.telemedicineapp.Doctor.Doctor;
+import mainpackage.telemedicineapp.Doctor.GenericFileManager;
+import mainpackage.telemedicineapp.telemedicineapp.Session;
 
-import java.io.IOException;
-import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 
 public class PatientCreateAppointmentController
 {
     @javafx.fxml.FXML
-    private TextField nameTF;
-    @javafx.fxml.FXML
-    private TextField timeTF;
-    @javafx.fxml.FXML
-    private TextField ageTF;
+    private ComboBox<Doctor> doctorCB;
     @javafx.fxml.FXML
     private DatePicker dateDP;
     @javafx.fxml.FXML
-    private ComboBox<String> genderCB;
+    private ComboBox<LocalTime> timeCB;
     @javafx.fxml.FXML
-    private ComboBox<String> doctorNameCB;
+    private TextField reasonTF;
+    @javafx.fxml.FXML
+    private Label successMessageLabel;
+    @javafx.fxml.FXML
+    private Label errorMessageLabel;
 
     @javafx.fxml.FXML
     public void initialize() {
-        genderCB.getItems().addAll("Male", "Female", "Other");
-        doctorNameCB.getItems().addAll("Dr. Nisha", "Dr. Imtia", "Dr. Amir");
+        doctorCB.setConverter(new StringConverter<>() {
+            @Override
+            public String toString(Doctor doctor) {
+                return doctor == null ? "" : doctor.getName() + " - " + doctor.getSpecialized();
+            }
+
+            @Override
+            public Doctor fromString(String text) {
+                return null; // the list is not editable
+            }
+        });
+        doctorCB.setItems(GenericFileManager.readAll(Doctor.class, "Doctor.bin"));
+        doctorCB.valueProperty().addListener((obs, oldValue, newValue) -> showFreeTimes());
+        dateDP.valueProperty().addListener((obs, oldValue, newValue) -> showFreeTimes());
+    }
+
+    private void showFreeTimes() {
+        successMessageLabel.setText("");
+        errorMessageLabel.setText("");
+        timeCB.setValue(null);
+        timeCB.getItems().clear();
+        if (doctorCB.getValue() == null || dateDP.getValue() == null) return;
+
+        timeCB.setItems(FXCollections.observableArrayList(Bookings.freeTimes(
+                doctorCB.getValue().getId(), Session.getPatient().getId(), dateDP.getValue(), LocalDateTime.now())));
+        if (timeCB.getItems().isEmpty()) {
+            errorMessageLabel.setText("No free times on that day. Please choose another.");
+        }
     }
 
     @javafx.fxml.FXML
-    public void bookAppointmentOA(ActionEvent actionEvent) throws IOException {
-        String name = nameTF.getText();
-        String gender = genderCB.getValue();
-        LocalDate date = dateDP.getValue();
-        String time = timeTF.getText();
-        int age = Integer.parseInt(ageTF.getText());
-        String doctorName = doctorNameCB.getValue();
-
-        if (name.isEmpty() || gender == null || date == null || time.isEmpty() || age <= 0 || doctorName == null) {
-            showAlert("Please fill in all fields correctly.");
+    public void bookAppointmentOA(ActionEvent actionEvent) {
+        successMessageLabel.setText("");
+        errorMessageLabel.setText("");
+        if (doctorCB.getValue() == null || dateDP.getValue() == null || timeCB.getValue() == null || reasonTF.getText().isBlank()) {
+            errorMessageLabel.setText("Please choose a doctor, date and time, and enter a reason");
             return;
         }
 
-        CreateAppointmentModel appointment = new CreateAppointmentModel(name, gender, date, time, age, doctorName);
-        showAlert("Appointment booked successfully for " + name + " with " + doctorName);
+        try {
+            Appointment a = Bookings.book(Session.getPatient(), doctorCB.getValue(), dateDP.getValue(), timeCB.getValue(),
+                    reasonTF.getText().trim(), LocalDateTime.now());
+            showFreeTimes();
+            reasonTF.clear();
+            errorMessageLabel.setText("");
+            successMessageLabel.setText("Booked with " + a.getDoctorName() + " on " + a.getAppointmentDate() + " at " + a.getAppointmentTime());
+        } catch (IllegalStateException e) {
+            showFreeTimes();
+            errorMessageLabel.setText(e.getMessage());
+        }
     }
-    private void showAlert(String message) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setContentText(message);
-        alert.showAndWait();
-    }
-
-    }
-
-
+}

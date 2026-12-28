@@ -1,5 +1,6 @@
 package mainpackage.telemedicineapp.Doctor;
 
+import mainpackage.telemedicineapp.telemedicineapp.Session;
 import Imtia.Appointment;
 import javafx.collections.*;
 import javafx.event.ActionEvent;
@@ -63,14 +64,15 @@ public class StartAppointmentController
         LocalDateTime now = LocalDateTime.now();
         LocalDateTime oneHourLater = now.plusHours(1);
 
-        // Filter: within the next 1 hour
+        // Filter: earlier today (the doctor may be running late) or within the next 1 hour
         for (Appointment appt : appointmentList) {
+            if (!Session.doctorCanSee(appt.getDoctorId())) continue;
             LocalDateTime apptDateTime = LocalDateTime.of(
                     appt.getAppointmentDate(),
                     appt.getAppointmentTime()
             );
 
-            if ((!apptDateTime.isBefore(now) && apptDateTime.isBefore(oneHourLater)) && !appt.isSeen()) {
+            if ((!apptDateTime.isBefore(now.toLocalDate().atStartOfDay()) && apptDateTime.isBefore(oneHourLater)) && !appt.isSeen()) {
                 appointmentsTV.getItems().add(appt);
             }
         }

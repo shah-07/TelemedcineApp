@@ -1,31 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.control.DatePicker?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.*?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="450.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Imtia.PatientCreateAppointmentController">
+<AnchorPane prefHeight="450.0" prefWidth="650.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Imtia.PatientCreateAppointmentController">
    <children>
-      <Label layoutX="37.0" layoutY="116.0" text="Name " />
-      <Label layoutX="37.0" layoutY="152.0" text="Date" />
-      <Label layoutX="34.0" layoutY="225.0" text="Age " />
-      <Label layoutX="34.0" layoutY="192.0" text="Time " />
-      <TextField fx:id="nameTF" layoutX="72.0" layoutY="112.0" />
-      <TextField fx:id="timeTF" layoutX="73.0" layoutY="188.0" />
-      <TextField fx:id="ageTF" layoutX="73.0" layoutY="221.0" />
-      <DatePicker fx:id="dateDP" layoutX="73.0" layoutY="148.0" />
-      <Button layoutX="325.0" layoutY="288.0" mnemonicParsing="false" onAction="#bookAppointmentOA" prefHeight="26.0" prefWidth="150.0" text="Book Appointment ">
+      <Label layoutX="30.0" layoutY="30.0" text="Book Appointment">
          <font>
-            <Font name="System Bold" size="11.0" />
+            <Font name="System Bold" size="20.0" />
          </font>
-      </Button>
-      <Label layoutX="35.0" layoutY="263.0" text="Gender" />
-      <ComboBox fx:id="genderCB" layoutX="86.0" layoutY="259.0" prefWidth="150.0" />
-      <Label layoutX="272.0" layoutY="51.0" text="Doctor's Name " />
-      <ComboBox fx:id="doctorNameCB" layoutX="369.0" layoutY="47.0" prefWidth="150.0" />
+      </Label>
+      <Label layoutX="30.0" layoutY="99.0" text="Doctor:" />
+      <ComboBox fx:id="doctorCB" layoutX="160.0" layoutY="95.0" prefWidth="260.0" />
+      <Label layoutX="30.0" layoutY="139.0" text="Date:" />
+      <DatePicker fx:id="dateDP" layoutX="160.0" layoutY="135.0" prefWidth="260.0" />
+      <Label layoutX="30.0" layoutY="179.0" text="Free times:" />
+      <ComboBox fx:id="timeCB" layoutX="160.0" layoutY="175.0" prefWidth="260.0" />
+      <Label layoutX="30.0" layoutY="219.0" text="Reason:" />
+      <TextField fx:id="reasonTF" layoutX="160.0" layoutY="215.0" prefWidth="260.0" />
+      <Button layoutX="160.0" layoutY="265.0" mnemonicParsing="false" onAction="#bookAppointmentOA" prefHeight="34.0" prefWidth="150.0" text="Book Appointment" />
+      <Label fx:id="successMessageLabel" layoutX="30.0" layoutY="315.0" prefWidth="560.0" textFill="#008000" wrapText="true" />
+      <Label fx:id="errorMessageLabel" layoutX="30.0" layoutY="315.0" prefWidth="560.0" textFill="#ff0000" wrapText="true" />
    </children>
 </AnchorPane>

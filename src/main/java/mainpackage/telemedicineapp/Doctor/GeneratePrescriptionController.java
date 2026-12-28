@@ -1,5 +1,6 @@
 package mainpackage.telemedicineapp.Doctor;
 
+import mainpackage.telemedicineapp.telemedicineapp.Session;
 import com.itextpdf.kernel.pdf.PdfDocument;
 import com.itextpdf.kernel.pdf.PdfWriter;
 import com.itextpdf.layout.Document;
@@ -85,6 +86,7 @@ public class GeneratePrescriptionController {
         }
 
         for (Prescription a : prescriptionList) {
+            if (!Session.doctorCanSee(a.getDoctorId())) continue;
             if ((chooseDateDP.getValue().equals(a.getDate()) && ((a.getTime().equals(fromTime) || a.getTime().isAfter(fromTime)) && (a.getTime().equals(toTime) || a.getTime().isBefore(toTime)))) && a.isPrescribed()) {
                 prescriptionTV.getItems().add(a);
                 found = true;
