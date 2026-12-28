@@ -2,6 +2,7 @@ package mainpackage.telemedicineapp.LabTechnician;
 import java.io.Serializable;
 
 public class Issue implements Serializable {
+    private static final long serialVersionUID = -2185321338401315710L;
 
     private final String reporterName, token;
     private final int reporterId;

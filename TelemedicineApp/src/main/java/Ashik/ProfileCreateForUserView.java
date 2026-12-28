@@ -21,7 +21,13 @@ public class ProfileCreateForUserView {
         this.status = status;
     }
 
-    public ProfileCreateForUserView(String name, String mail, String doctor, String cardiologist, int fees, String pending) {
+    public ProfileCreateForUserView(String name, String email, String role, String specialist, int fees, String status) {
+        this.name = name;
+        this.email = email;
+        this.role = role;
+        this.specialist = specialist;
+        this.fees = fees;
+        this.status = status;
     }
 
     public String getName() {

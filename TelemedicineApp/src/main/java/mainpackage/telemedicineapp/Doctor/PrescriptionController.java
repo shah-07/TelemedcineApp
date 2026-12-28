@@ -74,13 +74,14 @@ public class PrescriptionController
         for(Prescription p : prescriptionList){
             if (p.equals(prescriptionToEdit)){
                 Alert a = new Alert(Alert.AlertType.CONFIRMATION, "Press confirm to send prescription to patient");
-                if (a.showAndWait().isPresent()){
+                if (!a.showAndWait().filter(b -> b == ButtonType.OK).isPresent()){
+                    return;
+                }
                 prescriptionToEdit.setPrescribed(true);
                 prescriptionToEdit.setDiagnosis(diagnosisTF.getText());
                 prescriptionToEdit.setTime(LocalTime.now());
                 prescriptionToEdit.setDate(LocalDate.now());
-                prescriptionToEdit.setMedicines(medicineList);
-                }
+                prescriptionToEdit.setMedicines(new ArrayList<>(medicineList));
             }
         }
 

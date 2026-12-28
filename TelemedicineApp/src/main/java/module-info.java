@@ -12,6 +12,12 @@ module mainpackage.telemedicineapp {
     exports mainpackage.telemedicineapp.telemedicineapp;
     exports Imtia;
     opens Imtia to javafx.fxml;
+    exports Ashik;
+    opens Ashik to javafx.fxml;
+    exports Tasfia;
+    opens Tasfia to javafx.fxml;
+    exports mainpackage.telemedicineapp.Admin;
+    opens mainpackage.telemedicineapp.Admin to javafx.fxml;
     exports mainpackage.telemedicineapp.Doctor;
     opens mainpackage.telemedicineapp.Doctor to javafx.fxml;
     exports mainpackage.telemedicineapp.LabTechnician;

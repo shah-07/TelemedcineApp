@@ -5,6 +5,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
 import java.time.LocalTime;
 import java.util.ArrayList;
 
@@ -39,6 +40,10 @@ public class ManageBookingController
 
     @javafx.fxml.FXML
     public void initialize() {
+        timeTC.setCellValueFactory(new PropertyValueFactory<>("time"));
+        nameTC.setCellValueFactory(new PropertyValueFactory<>("patientName"));
+        doctorNameTC.setCellValueFactory(new PropertyValueFactory<>("doctorName"));
+        testTypeTC.setCellValueFactory(new PropertyValueFactory<>("testList"));
     }
 
     @javafx.fxml.FXML
@@ -58,17 +63,18 @@ public class ManageBookingController
         for(LabTestForm l : labTestList){
             if (selectedOne.equals(l)){
                 Alert a = new Alert(Alert.AlertType.CONFIRMATION, "Press confirm to reschedule the test request");
-                if(a.showAndWait().isPresent()){
+                if(a.showAndWait().filter(b -> b == ButtonType.OK).isPresent()){
+                    LocalTime time = LocalTime.parse(newTime.getText());
                     l.setDate(newDate.getValue());
-                    l.setTime(LocalTime.parse(newTime.getText()));
+                    l.setTime(time);
+                    GenericFileManager.writeAll(labTestList, "LabTestForm.bin");
+                    labTestTV.refresh();
                     successMessageLabel.setText("Test rescheduled successfully");
                     return;
 
                 }
             }
         }
-        GenericFileManager.writeAll(labTestList, "LabTestForm.bin");
-
     }
 
     @javafx.fxml.FXML

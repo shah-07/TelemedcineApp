@@ -5,6 +5,8 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 
 public class Appointment implements Serializable {
+    private static final long serialVersionUID = -7851733821306505408L;
+
     private final String name, gender;
     private String reason;
     private int age, bill, id;

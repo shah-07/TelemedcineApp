@@ -110,14 +110,15 @@ public class MarkAsCompleteController
         }
 
         Alert a = new Alert(Alert.AlertType.CONFIRMATION, "Press confirm to mark the test as completed");
-        if(a.showAndWait().isPresent()){
-            for(LabTestForm l : labTestFormList) {
-                if(l.equals(selectedOne)) {
-                    selectedOne.setResult(resultCB.getValue());
-                    selectedOne.setCompleted(true);
-                    selectedOne.setTechnicianName(technicianName);
-                    successMessageLabel.setText("Test completion successfully");
-                }
+        if(!a.showAndWait().filter(b -> b == ButtonType.OK).isPresent()){
+            return;
+        }
+        for(LabTestForm l : labTestFormList) {
+            if(l.equals(selectedOne)) {
+                selectedOne.setResult(resultCB.getValue());
+                selectedOne.setCompleted(true);
+                selectedOne.setTechnicianName(technicianName);
+                successMessageLabel.setText("Test completion successfully");
             }
         }
         GenericFileManager.writeAll(labTestFormList, "LabTestForm.bin");

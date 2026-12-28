@@ -5,6 +5,7 @@ import java.time.*;
 import java.util.ArrayList;
 
 public class LabTestForm implements Serializable {
+    private static final long serialVersionUID = 8443243495496550646L;
 
     private final String patientName, doctorName, gender;
     private int age;

@@ -36,3 +36,7 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+### App data backups and temporary files ###
+*.bin.unreadable-*
+*.bin.tmp

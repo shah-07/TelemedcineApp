@@ -3,6 +3,8 @@ package mainpackage.telemedicineapp.telemedicineapp;
 import java.io.Serializable;
 import java.time.LocalDate;
 public abstract class User implements Serializable {
+    private static final long serialVersionUID = -4444153509171675937L;
+
     private final String name;
     private String password;
     private final int id;

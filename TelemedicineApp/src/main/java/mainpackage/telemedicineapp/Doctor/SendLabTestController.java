@@ -97,10 +97,11 @@ public class SendLabTestController
             return;
         }
 
+        labTestList = GenericFileManager.readAll(LabTestForm.class, "LabTestForm.bin");
         labTestList.add( new LabTestForm(
                 prescriptionToEdit.getName(),
-                prescriptionToEdit.getGender(),
                 doctorName,
+                prescriptionToEdit.getGender(),
                 diagnosisTF.getText(),
                 testList,
                 prescriptionToEdit.getNotes(),

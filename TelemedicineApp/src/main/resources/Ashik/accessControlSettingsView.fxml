@@ -23,7 +23,7 @@
       <CheckBox fx:id="symptomCheckerCheckBox" layoutX="63.0" layoutY="212.0" mnemonicParsing="false" prefHeight="17.0" prefWidth="150.0" text="Use Symptom Checker " />
       <CheckBox fx:id="editReportCheckBox" layoutX="63.0" layoutY="235.0" mnemonicParsing="false" text="Edit Report " />
       <CheckBox fx:id="othersCheckBox" layoutX="63.0" layoutY="280.0" mnemonicParsing="false" text="Others" />
-      <Button layoutX="200.0" layoutY="324.0" mnemonicParsing="false" onAction="#saveChangesButton" text="Save Changes" />
+      <Button layoutX="200.0" layoutY="324.0" mnemonicParsing="false" onAction="#saveChangesButtonOnAction" text="Save Changes" />
       <Label fx:id="successfulLabel" layoutX="180.0" layoutY="387.0" prefHeight="35.0" prefWidth="308.0" text="Label" />
    </children>
 </AnchorPane>

@@ -6,6 +6,7 @@ import java.io.Serializable;
 import java.time.LocalDate;
 
 public class Doctor extends User implements Serializable{
+    private static final long serialVersionUID = 1595885809942990561L;
 
     private String specialized;
 

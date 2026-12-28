@@ -41,7 +41,8 @@ public class ProfileCreateForUserViewController {
     private ComboBox<String> statusComboBox;
 
     private ObservableList<ProfileCreateForUserView> pendingRequests;
-    private TableColumn<Object, Object> statusCol;
+    @FXML
+    private TableColumn<ProfileCreateForUserView, String> statusCol;
 
     @FXML
     public void initialize() {

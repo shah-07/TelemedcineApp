@@ -16,20 +16,20 @@
             <Font size="20.0" />
          </font>
       </Label>
-      <Button layoutX="170.0" layoutY="310.0" mnemonicParsing="false" onAction="#viewDetailsButtonOnAction" text="View Details" />
+      <Button layoutX="170.0" layoutY="310.0" mnemonicParsing="false" onAction="#viewDetailsButton" text="View Details" />
       <Label layoutX="31.0" layoutY="405.0" text="Alert Details">
          <font>
             <Font size="14.0" />
          </font></Label>
       <TextArea fx:id="alertDetailsTextArea" layoutX="124.0" layoutY="368.0" prefHeight="101.0" prefWidth="489.0" />
       <Label layoutX="34.0" layoutY="79.0" text="Alert Date" />
-      <Button layoutX="344.0" layoutY="75.0" mnemonicParsing="false" onAction="#searchButtonOnAction" text="Search " />
-      <DatePicker fx:id="alertDateDP" layoutX="101.0" layoutY="75.0" promptText="Select a date " />
-      <TableView fx:id="criticalAlertTableView" layoutX="43.0" layoutY="128.0" prefHeight="165.0" prefWidth="589.0">
+      <Button layoutX="344.0" layoutY="75.0" mnemonicParsing="false" onAction="#searchButton" text="Search " />
+      <DatePicker fx:id="alertDatePicker" layoutX="101.0" layoutY="75.0" promptText="Select a date " />
+      <TableView fx:id="alertTableView" layoutX="43.0" layoutY="128.0" prefHeight="165.0" prefWidth="589.0">
         <columns>
           <TableColumn fx:id="dateCol" prefWidth="105.0" text="Date " />
-          <TableColumn fx:id="alertTypeCol" prefWidth="209.0" text="Alert Type " />
-            <TableColumn fx:id="descriptionSummaryCol" prefWidth="274.0" text="Description Summary " />
+          <TableColumn fx:id="typeCol" prefWidth="209.0" text="Alert Type " />
+            <TableColumn fx:id="summaryCol" prefWidth="274.0" text="Description Summary " />
         </columns>
       </TableView>
    </children>
