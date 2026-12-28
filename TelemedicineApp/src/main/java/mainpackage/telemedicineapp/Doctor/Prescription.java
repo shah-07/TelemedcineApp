@@ -5,6 +5,8 @@ import java.time.*;
 import java.util.ArrayList;
 
 public class Prescription implements Serializable {
+    private static final long serialVersionUID = 8368389538567042865L;
+
     private String name, gender, notes, diagnosis;
     private ArrayList<String> medicines;
     private int age;

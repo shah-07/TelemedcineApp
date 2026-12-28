@@ -107,6 +107,7 @@ public class PatientsSeenController
         successMessageLabel.setText("");
 
         prescriptionList = GenericFileManager.readAll(Prescription.class, "Prescription.bin");
+        patientsTV.getItems().clear(); // old rows no longer belong to the list that gets saved
         for (Prescription p : prescriptionList){
             if (!p.isPrescribed()){
                 patientsTV.getItems().add(p);

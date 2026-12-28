@@ -5,6 +5,8 @@ import java.io.Serializable;
 import java.time.LocalDate;
 
 public class LabTechnician extends User implements Serializable {
+    private static final long serialVersionUID = 3334825180722267792L;
+
     private String position;
 
     public LabTechnician(String name, int id, String password, LocalDate dateOfBirth, String position) {

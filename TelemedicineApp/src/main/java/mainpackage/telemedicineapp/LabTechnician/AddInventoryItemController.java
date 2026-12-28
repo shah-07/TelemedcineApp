@@ -1,7 +1,6 @@
 package mainpackage.telemedicineapp.LabTechnician;
 
 import mainpackage.telemedicineapp.Doctor.GenericFileManager;
-import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.scene.control.ComboBox;
@@ -47,11 +46,11 @@ public class AddInventoryItemController
     @javafx.fxml.FXML
     public void addItemButtonOA(ActionEvent actionEvent) {
 
-        ObservableList<InventoryItem> inventoryItemList = FXCollections.observableArrayList();
+        ObservableList<InventoryItem> inventoryItemList = GenericFileManager.readAll(InventoryItem.class, "InventoryItems.bin");
 
         if (itemName.getText().isEmpty() || itemId.getText().isEmpty() || itemStatusCB.getValue() == null ||
                 itemQuantity.getText().isEmpty() || personPositionCB.getValue() == null || personIDTF.getText().isEmpty()
-                || personNameTF.getText().isEmpty() && typeCB.getValue() == null) {
+                || personNameTF.getText().isEmpty() || itemConditionCB.getValue() == null || typeCB.getValue() == null) {
             errorMessageButtonLabel.setText("Please fill all the field");
             return;
         }

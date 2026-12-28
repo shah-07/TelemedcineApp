@@ -69,12 +69,13 @@ public class NotesForPrescriptionController
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setHeaderText("Confirm");
         alert.setContentText("Press Confirm to mark Patient as Seen and Save Notes");
-        if(alert.showAndWait().isPresent()) {
+        if(alert.showAndWait().filter(b -> b == ButtonType.OK).isPresent()) {
 
             for (Appointment a : appointmentList) {
                 if (a.equals(appointmentToMarkAsSeen)) {
                     a.setSeen(true);
                     GenericFileManager.writeAll(appointmentList, "Appointment.bin");
+                    prescriptionList = GenericFileManager.readAll(Prescription.class, "Prescription.bin");
                     prescriptionList.add( new Prescription(
                             a.getName(),
                             a.getGender(),
@@ -90,7 +91,7 @@ public class NotesForPrescriptionController
                     successMessageLabel.setText("Patient seen and Notes saved");
                 }
             }
+            notesTA.clear();
         }
-        notesTA.clear();
     }
 }

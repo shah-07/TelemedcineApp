@@ -7,6 +7,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.*;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import java.io.IOException;
 import java.time.*;
@@ -97,6 +98,8 @@ public class StartAppointmentController
         Stage stage = new Stage();
         stage.setTitle("Edit Appointment Seen Status");
         stage.setScene(new Scene(root));
+        // Block the main window so appointments cannot change while this copy of the list is open
+        stage.initModality(Modality.APPLICATION_MODAL);
         stage.show();
 
         appointmentsTV.getItems().clear();

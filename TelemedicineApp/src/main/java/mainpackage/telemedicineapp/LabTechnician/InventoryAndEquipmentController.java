@@ -38,20 +38,20 @@ public class InventoryAndEquipmentController
     @javafx.fxml.FXML
     public void initialize() {
 
-        typeCB.getItems().addAll("All", "Medicine", "Reagent", "Test Kit");
+        typeCB.getItems().addAll("All", "Medicine", "Reagents", "Test Kit");
         statusCB.getItems().addAll("In Stock", "Out of Stock", "Low Stock");
         conditionCB.getItems().addAll("Fresh", "Damaged", "Expired");
 
         nameTC.setCellValueFactory(new PropertyValueFactory<>("itemName"));
         idTC.setCellValueFactory(new PropertyValueFactory<>("itemId"));
-        quantityTC.setCellValueFactory(new PropertyValueFactory<>("qunatitiy"));
+        quantityTC.setCellValueFactory(new PropertyValueFactory<>("quantity"));
 
     }
 
     @javafx.fxml.FXML
     public void searchButtonOA(ActionEvent actionEvent) {
 
-        inventoryItemList = GenericFileManager.readAll(InventoryItem.class, "InventoryItem.bin");
+        inventoryItemList = GenericFileManager.readAll(InventoryItem.class, "InventoryItems.bin");
 
         inventoryTV.getItems().clear();
         errorMessageLabel.setText("");
@@ -62,30 +62,22 @@ public class InventoryAndEquipmentController
             return;
         }
 
-        if(nameTF.getText().isEmpty() && !(typeCB.getValue() == null)){
-
-            for(InventoryItem i : inventoryItemList){
-                if (i.getType().equals(typeCB.getValue())){
-                    inventoryTV.getItems().add(i);
-                }
+        String name = nameTF.getText();
+        String type = typeCB.getValue();
+        for(InventoryItem i : inventoryItemList){
+            boolean nameMatches = name.isEmpty() || i.getItemName().equals(name);
+            boolean typeMatches = type == null || type.equals("All") || type.equals(i.getType());
+            if (nameMatches && typeMatches){
+                inventoryTV.getItems().add(i);
             }
-            successMessageLabel.setText("Items loaded");
-            typeCB.setValue(null);
-            return;
         }
+        typeCB.setValue(null);
 
-        if(!(nameTF.getText().isEmpty()) && typeCB.getValue() == null){
-            for(InventoryItem i : inventoryItemList){
-                if (i.getItemName().equals(nameTF.getText())){
-                    inventoryTV.getItems().add(i);
-                }
-            }
-            successMessageLabel.setText("Items loaded");
-            typeCB.setValue(null);
-            return;
-        }
         if(inventoryTV.getItems().isEmpty()){
             errorMessageLabel.setText("No items matched");
+        }
+        else {
+            successMessageLabel.setText("Items loaded");
         }
 
     }
@@ -112,10 +104,12 @@ public class InventoryAndEquipmentController
         for (InventoryItem i : inventoryItemList){
             if(selectedOne.equals(i)){
                 Alert a = new Alert(Alert.AlertType.CONFIRMATION, "Press confirm to update");
-                if (a.showAndWait().isPresent()) {
+                if (a.showAndWait().filter(b -> b == ButtonType.OK).isPresent()) {
                     i.setQuantity(Integer.parseInt(updatedQuantityTF.getText()));
                     i.setStatus(statusCB.getValue());
                     i.setCondition(conditionCB.getValue());
+                    GenericFileManager.writeAll(inventoryItemList, "InventoryItems.bin");
+                    inventoryTV.refresh();
                     successMessageLabel.setText("Item updated successfully");
                     return;
                 }

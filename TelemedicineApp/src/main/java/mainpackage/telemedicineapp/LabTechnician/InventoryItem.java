@@ -3,6 +3,7 @@ package mainpackage.telemedicineapp.LabTechnician;
 import java.io.Serializable;
 
 public class InventoryItem implements Serializable {
+    private static final long serialVersionUID = 4809708343346396239L;
 
     private final String itemName, personName;
     private final int itemId, personId;

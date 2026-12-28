@@ -103,7 +103,7 @@ public class CancelAppointmentController
 
         Alert a = new Alert(Alert.AlertType.CONFIRMATION, "Press OK to cancel the appointment");
         a.setHeaderText("Confirmation");
-        if (a.showAndWait().isPresent()) {
+        if (a.showAndWait().filter(b -> b == ButtonType.OK).isPresent()) {
             appointmentList.remove(selectedAppointment);
             appointmentsTV.getItems().remove(selectedAppointment);
             successMessageLabel.setText("Appointment cancel successfully");

@@ -1,6 +1,8 @@
 package mainpackage.telemedicineapp.Doctor;
 
 import Imtia.Appointment;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import mainpackage.telemedicineapp.LabTechnician.LabTechnician;
 
 import java.io.*;
@@ -8,6 +10,35 @@ import java.time.*;
 import java.util.ArrayList;
 
 public class DummyObjectCreator {
+
+    // Adds sample records only when there is no readable data file yet, so saved data survives a restart
+    @SafeVarargs
+    private static <T> void createIfMissing(Class<T> clazz, String fileName, T... samples) {
+        GenericFileManager.readAll(clazz, fileName); // moves an unreadable file out of the way
+        if (!new File(fileName).exists()) {
+            GenericFileManager.writeAll(FXCollections.observableArrayList(samples), fileName);
+        }
+    }
+
+    // Patients cannot book real appointments yet, so doctors would soon have nothing to start.
+    // When nothing is upcoming, move the sample appointment to today. Other records are not touched.
+    private static void keepSampleAppointmentUpcoming(Appointment sample) {
+        ObservableList<Appointment> appointments = GenericFileManager.readAll(Appointment.class, "Appointment.bin");
+        Appointment oldSample = null;
+        for (Appointment a : appointments) {
+            if (a.isSeen()) continue;
+            if (LocalDateTime.of(a.getAppointmentDate(), a.getAppointmentTime()).isAfter(LocalDateTime.now())) return;
+            if (a.getId() == sample.getId()) oldSample = a;
+        }
+        if (oldSample == null) {
+            appointments.add(sample);
+        } else {
+            oldSample.setAppointmentDate(sample.getAppointmentDate());
+            oldSample.setAppointmentTime(sample.getAppointmentTime());
+        }
+        GenericFileManager.writeAll(appointments, "Appointment.bin");
+    }
+
     public void createDummyObjects() throws IOException {
 
         ArrayList<String> medicineList = new ArrayList<>();
@@ -23,41 +54,18 @@ public class DummyObjectCreator {
 
         Appointment a1 = new Appointment("Poran", "Male", "Headache",152648, 20, 500, LocalDate.of(2025, 8, 20), LocalTime.of(10, 15));
         Appointment a2 = new Appointment("N. N.", "Female", "Pain in Stomach", 252648, 20, 500, LocalDate.of(2025, 8, 18), LocalTime.of(14, 30));
-        Appointment a3 = new Appointment("San", "Female", "Pain in hand", 3526489, 18, 500, LocalDate.now(), LocalTime.now().plusMinutes(30));
+        LocalDateTime soon = LocalDateTime.now().plusMinutes(30);
+        Appointment a3 = new Appointment("San", "Female", "Pain in hand", 3526489, 18, 500, soon.toLocalDate(), soon.toLocalTime());
 
         Prescription p1 = new Prescription("Poran","Male", 20, medicineList, "Fever", LocalDate.of(2025, 8, 20), LocalTime.of(10, 15), "Nothing");
-        //Write them to Prescription.bin
-        FileOutputStream fos5 = new FileOutputStream("Prescription.bin");
-        ObjectOutputStream oos5 = new ObjectOutputStream(fos5);
+        createIfMissing(Prescription.class, "Prescription.bin", p1);
 
-        oos5.writeObject(p1);
+        createIfMissing(Doctor.class, "Doctor.bin", doc1, doc2);
 
-        oos5.close();
+        createIfMissing(LabTechnician.class, "LabTechnician.bin", lab1, lab2);
 
-        // Write them to Doctor.bin
-        FileOutputStream fos1 = new FileOutputStream("Doctor.bin");
-        ObjectOutputStream oos1 = new ObjectOutputStream(fos1);
-
-        oos1.writeObject(doc1);
-        oos1.writeObject(doc2);
-        oos1.close();
-
-        // Write them to Doctor.bin
-        FileOutputStream fos2 = new FileOutputStream("LabTechnician.bin");
-        ObjectOutputStream oos2 = new ObjectOutputStream(fos2);
-
-        oos2.writeObject(lab1);
-        oos2.writeObject(lab2);
-        oos2.close();
-
-        //Write them to Appointment.bin
-        FileOutputStream fos3 = new FileOutputStream("Appointment.bin");
-        ObjectOutputStream oos3 = new ObjectOutputStream(fos3);
-
-        oos3.writeObject(a1);
-        oos3.writeObject(a2);
-        oos3.writeObject(a3);
-        oos3.close();
+        createIfMissing(Appointment.class, "Appointment.bin", a1, a2, a3);
+        keepSampleAppointmentUpcoming(a3);
 
         ArrayList<String> testList = new ArrayList<String>();
         testList.add("CBC");
@@ -66,13 +74,7 @@ public class DummyObjectCreator {
         LabTestForm l1 = new LabTestForm("Rifat", "Rabi", "Male", "Fever", testList,"Nothing", 20, LocalDate.of(2025,8, 10), LocalTime.of(10,20));
         LabTestForm l2 = new LabTestForm("Safin", "Kawsar", "Male", "Cold", testList,"Nothing", 20, LocalDate.of(2025,8, 7), LocalTime.of(13,15));
 
-        //Write them to LabTestForm.bin
-        FileOutputStream fos4 = new FileOutputStream("LabTestForm.bin");
-        ObjectOutputStream oos4 = new ObjectOutputStream(fos4);
-
-        oos4.writeObject(l1);
-        oos4.writeObject(l2);
-        oos4.close();
+        createIfMissing(LabTestForm.class, "LabTestForm.bin", l1, l2);
 
 
     }
