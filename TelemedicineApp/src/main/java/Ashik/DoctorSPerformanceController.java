@@ -34,10 +34,10 @@ public class DoctorSPerformanceController {
     @FXML
     public void initialize() {
         // Bind table columns to DoctorPerformance properties
-        doctorsNameCol.setCellValueFactory (new PropertyValueFactory<>("getValue().getDoctorName()"));
-        avgRatingCol.setCellValueFactory( new PropertyValueFactory<>("getValue().getAvgRating()"));
-        feedbackCountCol.setCellValueFactory( new PropertyValueFactory<>("getValue().getFeedbackCount()"));
-        consultationFeeCol.setCellValueFactory(new PropertyValueFactory<>("getValue().getConsultationCount()"));
+        doctorsNameCol.setCellValueFactory (new PropertyValueFactory<>("doctorName"));
+        avgRatingCol.setCellValueFactory( new PropertyValueFactory<>("avgRating"));
+        feedbackCountCol.setCellValueFactory( new PropertyValueFactory<>("feedbackCount"));
+        consultationFeeCol.setCellValueFactory(new PropertyValueFactory<>("consultationCount"));
 
         doctorTableView.setItems(allDoctors);
     }

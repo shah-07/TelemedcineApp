@@ -16,14 +16,14 @@
       </Label>
       <Label layoutX="28.0" layoutY="59.0" text="Name" />
       <TextField fx:id="nameTextField" layoutX="69.0" layoutY="55.0" />
-      <Button fx:id="appointmentStatisticsButton" layoutX="18.0" layoutY="96.0" mnemonicParsing="false" onAction="#appointmentStatisticsButtonOnAction" text="Appointment Statistics" />
-      <Button fx:id="activeUserButton" layoutX="18.0" layoutY="131.0" mnemonicParsing="false" onAction="#activeUserButtonOnAction" text="Active User " />
-      <Button fx:id="revenueFromCunsultationButton" layoutX="18.0" layoutY="166.0" mnemonicParsing="false" onAction="#revenueFromConsultationButtonOnAction" text="Revenue Form Consultation" />
-      <Button fx:id="doctorsPerfomanceButton" layoutX="18.0" layoutY="201.0" mnemonicParsing="false" onAction="#doctorsPerfomanceButtonOnAction" text="Doctor's Performance Report " />
-      <Button fx:id="systemAndMajorIssuesButton" layoutX="17.0" layoutY="236.0" mnemonicParsing="false" onAction="#systemAndMajorIssuesButtonOnAction" text="System and Major Issues" />
-      <Button fx:id="alertAndComplaintButton" layoutX="15.0" layoutY="306.0" mnemonicParsing="false" onAction="#alertAndComplaintButtonOnAction" text="Alert and Compalints" />
-      <Button fx:id="auditButton" layoutX="15.0" layoutY="341.0" mnemonicParsing="false" onAction="#auditButtonOnAction" text="Audit Logs" />
-      <Button fx:id="growthTrendButton" layoutX="16.0" layoutY="271.0" mnemonicParsing="false" onAction="#growthTrendButtonOnAction" text="User Growth Trends" />
+      <Button fx:id="appointmentStatisticsButton" layoutX="18.0" layoutY="96.0" mnemonicParsing="false" onAction="#appointmentStatisticButton" text="Appointment Statistics" />
+      <Button fx:id="activeUserButton" layoutX="18.0" layoutY="131.0" mnemonicParsing="false" onAction="#activeUserButton" text="Active User " />
+      <Button fx:id="revenueFromCunsultationButton" layoutX="18.0" layoutY="166.0" mnemonicParsing="false" onAction="#revenueButton" text="Revenue Form Consultation" />
+      <Button fx:id="doctorsPerfomanceButton" layoutX="18.0" layoutY="201.0" mnemonicParsing="false" onAction="#doctorPerfomanceButton" text="Doctor's Performance Report " />
+      <Button fx:id="systemAndMajorIssuesButton" layoutX="17.0" layoutY="236.0" mnemonicParsing="false" onAction="#systemandMajorIssuesButton" text="System and Major Issues" />
+      <Button fx:id="alertAndComplaintButton" layoutX="15.0" layoutY="306.0" mnemonicParsing="false" onAction="#alertAndComplaintButton" text="Alert and Compalints" />
+      <Button fx:id="auditButton" layoutX="15.0" layoutY="341.0" mnemonicParsing="false" onAction="#auditButton" text="Audit Logs" />
+      <Button fx:id="growthTrendButton" layoutX="16.0" layoutY="271.0" mnemonicParsing="false" onAction="#growthTrendButton" text="User Growth Trends" />
       <Line endX="-29.0" endY="-157.0" layoutX="300.0" layoutY="157.0" startX="-29.0" startY="261.29290771484375" />
       <Label fx:id="welcomeLabel" layoutX="353.0" layoutY="59.0" prefHeight="35.0" prefWidth="180.0" text="WELCOME  CEO">
          <font>

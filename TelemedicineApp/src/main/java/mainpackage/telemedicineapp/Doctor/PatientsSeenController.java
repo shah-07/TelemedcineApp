@@ -68,7 +68,7 @@ public class PatientsSeenController
             errorMessageLabel.setText("Please select a Patient");
             return;
         }
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/Poran/Doctor/prescriptionView.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/mainpackage/telemedicineapp/Doctor/prescriptionView.fxml"));
         Parent root = loader.load();
         PrescriptionController nextController = loader.getController();
         nextController.setPrescriptionList(prescriptionList);
@@ -88,7 +88,7 @@ public class PatientsSeenController
             return;
         }
 
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/Poran/Doctor/sendLabTestView.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/mainpackage/telemedicineapp/Doctor/sendLabTestView.fxml"));
         Parent root = loader.load();
         SendLabTestController nextController = loader.getController();
         nextController.setPrescriptionList(prescriptionList);

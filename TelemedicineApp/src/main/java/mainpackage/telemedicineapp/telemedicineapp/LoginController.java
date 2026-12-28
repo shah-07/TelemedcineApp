@@ -62,7 +62,7 @@ public class LoginController
             if (found){
                 try{
 
-                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/Poran/Doctor/doctorDashBoardView.fxml"));
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/mainpackage/telemedicineapp/Doctor/doctorDashBoardView.fxml"));
                     Node node = loader.load();
                     DoctorDashBoardController nextController = loader.getController();
                     nextController.setDoctorName(foundDoctor.getName());
@@ -72,7 +72,8 @@ public class LoginController
                 }
 
                 catch (Exception e) {
-                    //;
+                    errorMessageLabel.setText("Could not open the dashboard");
+                    e.printStackTrace();
                 }
 
 
@@ -105,7 +106,7 @@ public class LoginController
             if (found){
                 try{
 
-                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/Poran/LabTechnician/labTechnicianDashboardView.fxml"));
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/mainpackage/telemedicineapp/LabTechnician/labTechnicianDashboardView.fxml"));
                     Node node = loader.load();
                     LabTechnicianDashboardController nextController = loader.getController();
                     nextController.setTechnicianName(foundTechnician.getName());
@@ -115,7 +116,8 @@ public class LoginController
                 }
 
                 catch (Exception e) {
-                    //;
+                    errorMessageLabel.setText("Could not open the dashboard");
+                    e.printStackTrace();
                 }
             }
         }

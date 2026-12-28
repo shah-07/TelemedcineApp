@@ -23,6 +23,8 @@
       <DatePicker fx:id="fromDateDP" layoutX="80.0" layoutY="59.0" />
       <DatePicker fx:id="toDateDP" layoutX="80.0" layoutY="96.0" />
       <ComboBox fx:id="typeComboBox" layoutX="422.0" layoutY="60.0" prefWidth="150.0" />
+      <Label layoutX="372.0" layoutY="93.0" text="User" />
+      <ComboBox fx:id="userComboBox" layoutX="422.0" layoutY="88.0" prefWidth="150.0" />
       <TableView fx:id="auditLogsTableView" layoutX="37.0" layoutY="204.0" prefHeight="172.0" prefWidth="622.0">
         <columns>
           <TableColumn fx:id="dateCol" prefWidth="106.0" text="Date" />

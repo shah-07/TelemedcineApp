@@ -26,11 +26,12 @@
       <TextField fx:id="feesTextField" layoutX="405.0" layoutY="106.0" />
       <TableView fx:id="createProfileforUserTableView" layoutX="55.0" layoutY="300.0" prefHeight="200.0" prefWidth="606.0">
         <columns>
-          <TableColumn fx:id="nameCol" prefWidth="134.0" text="Name " />
-          <TableColumn fx:id="emailCol" prefWidth="150.0" text="e-mail" />
-            <TableColumn fx:id="roleCol" prefWidth="113.0" text="Role " />
-            <TableColumn fx:id="specialistCol" prefWidth="116.0" text="specialist" />
-            <TableColumn fx:id="feesCol" prefWidth="92.0" text="Fees" />
+          <TableColumn fx:id="nameCol" prefWidth="110.0" text="Name " />
+          <TableColumn fx:id="emailCol" prefWidth="130.0" text="e-mail" />
+            <TableColumn fx:id="roleCol" prefWidth="100.0" text="Role " />
+            <TableColumn fx:id="specialistCol" prefWidth="105.0" text="specialist" />
+            <TableColumn fx:id="feesCol" prefWidth="70.0" text="Fees" />
+            <TableColumn fx:id="statusCol" prefWidth="88.0" text="Status" />
         </columns>
       </TableView>
       <Label fx:id="successfulLabel" layoutX="242.0" layoutY="230.0" prefHeight="35.0" prefWidth="306.0" text="Label" />

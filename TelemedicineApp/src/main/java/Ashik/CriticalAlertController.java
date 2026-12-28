@@ -32,9 +32,9 @@ public class CriticalAlertController {
 
     @FXML
     public void initialize() {
-        dateCol.setCellValueFactory(new PropertyValueFactory<>("getValue().getDate()"));
-        typeCol.setCellValueFactory( new PropertyValueFactory<>("getValue().getAlertType()"));
-        summaryCol.setCellValueFactory( new PropertyValueFactory<>("getValue().getDescriptionSummary()"));
+        dateCol.setCellValueFactory(new PropertyValueFactory<>("date"));
+        typeCol.setCellValueFactory( new PropertyValueFactory<>("alertType"));
+        summaryCol.setCellValueFactory( new PropertyValueFactory<>("descriptionSummary"));
 
         alertTableView.setItems(allAlerts);
     }

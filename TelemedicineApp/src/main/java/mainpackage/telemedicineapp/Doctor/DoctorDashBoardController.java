@@ -116,32 +116,32 @@ public class DoctorDashBoardController {
 
     @javafx.fxml.FXML
     public void pendingAppointmentsButtonOA(ActionEvent actionEvent) throws IOException{
-        Node node = FXMLLoader.load(getClass().getResource("/Poran/Doctor/pendingAppointmentsView.fxml"));
+        Node node = FXMLLoader.load(getClass().getResource("/mainpackage/telemedicineapp/Doctor/pendingAppointmentsView.fxml"));
         anchorPaneForPartialWindows.getChildren().setAll(node);
 
     }
 
     @javafx.fxml.FXML
     public void cancelAppointmentButtonOA(ActionEvent actionEvent) throws IOException{
-        Node node = FXMLLoader.load(getClass().getResource("/Poran/Doctor/cancelAppointmentView.fxml"));
+        Node node = FXMLLoader.load(getClass().getResource("/mainpackage/telemedicineapp/Doctor/cancelAppointmentView.fxml"));
         anchorPaneForPartialWindows.getChildren().setAll(node);
     }
 
     @javafx.fxml.FXML
     public void rescheduleAppointmentButtonOA(ActionEvent actionEvent) throws IOException{
-        Node node = FXMLLoader.load(getClass().getResource("/Poran/Doctor/rescheduleAppointmentView.fxml"));
+        Node node = FXMLLoader.load(getClass().getResource("/mainpackage/telemedicineapp/Doctor/rescheduleAppointmentView.fxml"));
         anchorPaneForPartialWindows.getChildren().setAll(node);
     }
 
     @javafx.fxml.FXML
     public void appointmentHistoryButtonOA(ActionEvent actionEvent) throws IOException {
-        Node node = FXMLLoader.load(getClass().getResource("/Poran/Doctor/appointmentHistoryView.fxml"));
+        Node node = FXMLLoader.load(getClass().getResource("/mainpackage/telemedicineapp/Doctor/appointmentHistoryView.fxml"));
         anchorPaneForPartialWindows.getChildren().setAll(node);
     }
 
     @javafx.fxml.FXML
     public void patientsSeenButtonOA(ActionEvent actionEvent) throws IOException{
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/Poran/Doctor/patientsSeenView.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/mainpackage/telemedicineapp/Doctor/patientsSeenView.fxml"));
         Parent root = loader.load();
         PatientsSeenController controller = loader.getController();
         controller.setPartialWindowAnchorPane(anchorPaneForPartialWindows);
@@ -152,7 +152,7 @@ public class DoctorDashBoardController {
 
     @javafx.fxml.FXML
     public void startAnAppointmentButtonOA(ActionEvent actionEvent) throws IOException{
-        Node node = FXMLLoader.load(getClass().getResource("/Poran/Doctor/startAppointmentView.fxml"));
+        Node node = FXMLLoader.load(getClass().getResource("/mainpackage/telemedicineapp/Doctor/startAppointmentView.fxml"));
         anchorPaneForPartialWindows.getChildren().setAll(node);
     }
 
@@ -175,7 +175,7 @@ public class DoctorDashBoardController {
 
     @javafx.fxml.FXML
     public void generatePrescriptionButtonOA (ActionEvent actionEvent) throws IOException{
-    Node node = FXMLLoader.load(getClass().getResource("/Poran/Doctor/generatePrescriptionView.fxml"));
+    Node node = FXMLLoader.load(getClass().getResource("/mainpackage/telemedicineapp/Doctor/generatePrescriptionView.fxml"));
     anchorPaneForPartialWindows.getChildren().setAll(node);
 
     }

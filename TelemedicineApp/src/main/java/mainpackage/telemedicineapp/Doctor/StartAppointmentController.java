@@ -86,7 +86,7 @@ public class StartAppointmentController
             errorMessageLabel.setText("Please select an appointment to reschedule");
             return;
         }
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/Poran/Doctor/notesForPrescriptionView.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/mainpackage/telemedicineapp/Doctor/notesForPrescriptionView.fxml"));
         Parent root = loader.load();
 
         NotesForPrescriptionController nextController = loader.getController();

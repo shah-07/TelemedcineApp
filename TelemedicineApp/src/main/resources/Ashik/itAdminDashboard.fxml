@@ -14,14 +14,14 @@
             <Font size="18.0" />
          </font>
       </Label>
-      <Button fx:id="createProfileButton" layoutX="23.0" layoutY="120.0" mnemonicParsing="false" onAction="#createProfileButtonOnAction" text="Create Profile" />
-      <Button fx:id="userAccountStatusButton" layoutX="22.0" layoutY="154.0" mnemonicParsing="false" onAction="#userAccountStatusButtonOnAction" text="User Account Status " />
-      <Button fx:id="systemPerformanceButton" layoutX="22.0" layoutY="258.0" mnemonicParsing="false" onAction="#systemPerformanceButtonOnAction" text="System Performance " />
-      <Button fx:id="resetPasswordButton" layoutX="22.0" layoutY="293.0" mnemonicParsing="false" onAction="#resetPasswordButtonOnAction" text="Reset User Password " />
-      <Button fx:id="backupAndRestoreSystemDataButton" layoutX="22.0" layoutY="327.0" mnemonicParsing="false" onAction="#backupAndRestoreSystemDataButtonOnAction" text="Backup and Restore System Data " />
-      <Button fx:id="replyFAQButton" layoutX="22.0" layoutY="189.0" mnemonicParsing="false" onAction="#replyFAQButtonOnAction" text="Reply FAQ" />
-      <Button fx:id="accessControllerButton" layoutX="22.0" layoutY="224.0" mnemonicParsing="false" onAction="#accessControllerButtonOnAction" text="Access Control" />
-      <Button fx:id="exportSystemLogsButton" layoutX="22.0" layoutY="361.0" mnemonicParsing="false" onAction="#exportSystemLogsButtonOnAction" text="Export System Logs " />
+      <Button fx:id="createProfileButton" layoutX="23.0" layoutY="120.0" mnemonicParsing="false" onAction="#createProfileButton" text="Create Profile" />
+      <Button fx:id="userAccountStatusButton" layoutX="22.0" layoutY="154.0" mnemonicParsing="false" onAction="#accountStatusButton" text="User Account Status " />
+      <Button fx:id="systemPerformanceButton" layoutX="22.0" layoutY="258.0" mnemonicParsing="false" onAction="#systemPerformanceButton" text="System Performance " />
+      <Button fx:id="resetPasswordButton" layoutX="22.0" layoutY="293.0" mnemonicParsing="false" onAction="#resetPasswordButton" text="Reset User Password " />
+      <Button fx:id="backupAndRestoreSystemDataButton" layoutX="22.0" layoutY="327.0" mnemonicParsing="false" onAction="#systemDataButton" text="Backup and Restore System Data " />
+      <Button fx:id="replyFAQButton" layoutX="22.0" layoutY="189.0" mnemonicParsing="false" onAction="#faqButton" text="Reply FAQ" />
+      <Button fx:id="accessControllerButton" layoutX="22.0" layoutY="224.0" mnemonicParsing="false" onAction="#accessControllerButton" text="Access Control" />
+      <Button fx:id="exportSystemLogsButton" layoutX="22.0" layoutY="361.0" mnemonicParsing="false" onAction="#systemLogsButton" text="Export System Logs " />
       <Label layoutX="26.0" layoutY="73.0" prefHeight="17.0" prefWidth="41.0" text="Name " />
       <TextField fx:id="nameTextField" layoutX="82.0" layoutY="67.0" />
       <Line endX="-25.0" endY="-136.0" layoutX="308.0" layoutY="136.0" startX="-25.0" startY="332.0" />

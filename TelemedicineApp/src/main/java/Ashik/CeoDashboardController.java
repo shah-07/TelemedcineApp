@@ -2,9 +2,14 @@ package Ashik;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+
+import java.io.IOException;
 
 public class CeoDashboardController {
 
@@ -56,6 +61,12 @@ public class CeoDashboardController {
     @FXML
     public void auditButton(ActionEvent actionEvent) {
         showInfo("Audit Logs", "Viewing and downloading audit logs.");
+    }
+
+    @FXML
+    public void logOutButtonOnAction(ActionEvent actionEvent) throws IOException {
+        Parent root = FXMLLoader.load(getClass().getResource("/mainpackage.telemedicineapp/loginView.fxml"));
+        ((Node) actionEvent.getSource()).getScene().setRoot(root);
     }
 
     private void showInfo(String title, String message) {

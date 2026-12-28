@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import com.gluonhq.charm.glisten.control.BottomNavigationButton?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextArea?>
@@ -21,7 +20,6 @@
       <TextField fx:id="newFeeAmountTextField" layoutX="473.0" layoutY="102.0" promptText="Enter New Fee" />
       <Text layoutX="39.0" layoutY="119.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Doctor Name" />
       <Text layoutX="375.0" layoutY="119.0" strokeType="OUTSIDE" strokeWidth="0.0" text="New Fee Amount" />
-      <BottomNavigationButton />
       <Button layoutX="51.0" layoutY="177.0" mnemonicParsing="false" onAction="#confirmFeeAndDoctorButtonOnAction" prefHeight="25.0" prefWidth="236.0" text="Preview to confirm fee and doctor" />
       <TextArea fx:id="confirmationPreviewTextArea" layoutX="473.0" layoutY="163.0" prefHeight="53.0" prefWidth="200.0" text="Confirmation Preview&#10;" />
       <Button layoutX="319.0" layoutY="272.0" mnemonicParsing="false" onAction="#updateButtonOnAction" prefHeight="25.0" prefWidth="78.0" text="Update" />

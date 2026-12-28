@@ -105,7 +105,7 @@ public class LabTechnicianDashboardController
     @javafx.fxml.FXML
     public void reportIssueButtonOA(ActionEvent actionEvent) throws IOException {
 
-        Node node = FXMLLoader.load(getClass().getResource("/Poran/LabTechnician/reportIssueView.fxml"));
+        Node node = FXMLLoader.load(getClass().getResource("/mainpackage/telemedicineapp/LabTechnician/reportIssueView.fxml"));
         anchorPaneForPartialWindow.getChildren().setAll(node);
 
     }
@@ -113,7 +113,7 @@ public class LabTechnicianDashboardController
     @javafx.fxml.FXML
     public void completedLabTestsButtonOA(ActionEvent actionEvent) throws IOException{
 
-        Node node = FXMLLoader.load(getClass().getResource("/Poran/LabTechnician/completedTestsView.fxml"));
+        Node node = FXMLLoader.load(getClass().getResource("/mainpackage/telemedicineapp/LabTechnician/completedTestsView.fxml"));
         anchorPaneForPartialWindow.getChildren().setAll(node);
 
     }
@@ -121,7 +121,7 @@ public class LabTechnicianDashboardController
     @javafx.fxml.FXML
     public void generateReportButtonOA(ActionEvent actionEvent) throws IOException{
 
-        Node node = FXMLLoader.load(getClass().getResource("/Poran/LabTechnician/generateReportView.fxml"));
+        Node node = FXMLLoader.load(getClass().getResource("/mainpackage/telemedicineapp/LabTechnician/generateReportView.fxml"));
         anchorPaneForPartialWindow.getChildren().setAll(node);
 
     }
@@ -136,7 +136,7 @@ public class LabTechnicianDashboardController
     @javafx.fxml.FXML
     public void inventoryAndEquipmentsButtonOA(ActionEvent actionEvent) throws IOException{
 
-        Node node = FXMLLoader.load(getClass().getResource("/Poran/LabTechnician/inventoryAndEquipmentView.fxml"));
+        Node node = FXMLLoader.load(getClass().getResource("/mainpackage/telemedicineapp/LabTechnician/inventoryAndEquipmentView.fxml"));
         anchorPaneForPartialWindow.getChildren().setAll(node);
 
     }
@@ -144,7 +144,7 @@ public class LabTechnicianDashboardController
     @javafx.fxml.FXML
     public void manageBookingButtonOA(ActionEvent actionEvent) throws IOException{
 
-        Node node = FXMLLoader.load(getClass().getResource("/Poran/LabTechnician/manageBookingView.fxml"));
+        Node node = FXMLLoader.load(getClass().getResource("/mainpackage/telemedicineapp/LabTechnician/manageBookingView.fxml"));
         anchorPaneForPartialWindow.getChildren().setAll(node);
 
     }
@@ -153,7 +153,7 @@ public class LabTechnicianDashboardController
     @javafx.fxml.FXML
     public void labTestRequestButtonOA(ActionEvent actionEvent) throws IOException{
 
-        Node node = FXMLLoader.load(getClass().getResource("/Poran/LabTechnician/labTestRequestView.fxml"));
+        Node node = FXMLLoader.load(getClass().getResource("/mainpackage/telemedicineapp/LabTechnician/labTestRequestView.fxml"));
         anchorPaneForPartialWindow.getChildren().setAll(node);
 
     }
@@ -169,7 +169,7 @@ public class LabTechnicianDashboardController
     @javafx.fxml.FXML
     public void addItemButtonOA(ActionEvent actionEvent) throws IOException{
 
-        Node node = FXMLLoader.load(getClass().getResource("/Poran/LabTechnician/addInventoryItemView.fxml"));
+        Node node = FXMLLoader.load(getClass().getResource("/mainpackage/telemedicineapp/LabTechnician/addInventoryItemView.fxml"));
         anchorPaneForPartialWindow.getChildren().setAll(node);
 
     }
@@ -177,7 +177,7 @@ public class LabTechnicianDashboardController
     @javafx.fxml.FXML
     public void markTestsAsSeenButtonOA(ActionEvent actionEvent) throws IOException{
 
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/Poran/LabTechnician/markAsCompleteView.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/mainpackage/telemedicineapp/LabTechnician/markAsCompleteView.fxml"));
         Parent root = loader.load();
         MarkAsCompleteController nextController = loader.getController();
         nextController.setTechnicianName(technicianName);
