@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" prefHeight="650.0" prefWidth="770.0" fx:controller="mainpackage.telemedicineapp.Tasfia.Accountant.DoctorFeeStructureController">
+   <children>
+      <Label layoutX="20.0" layoutY="18.0" text="Doctor Fee Structure">
+         <font>
+            <Font name="System Bold" size="20.0"/>
+         </font>
+      </Label>
+      <Label layoutX="20.0" layoutY="84.0" text="Doctor:"/>
+      <ComboBox fx:id="doctorCB" layoutX="150.0" layoutY="80.0" prefWidth="240.0"/>
+      <Label layoutX="20.0" layoutY="124.0" text="Current fee:"/>
+      <TextField fx:id="currentFeeTF" layoutX="150.0" layoutY="120.0" prefWidth="240.0"/>
+      <Label layoutX="20.0" layoutY="164.0" text="New fee:"/>
+      <TextField fx:id="newFeeTF" layoutX="150.0" layoutY="160.0" prefWidth="240.0"/>
+      <Button layoutX="150.0" layoutY="205.0" mnemonicParsing="false" onAction="#saveButtonOnAction" prefHeight="30.0" prefWidth="100.0" text="Save"/>
+      <Label fx:id="messageLabel" layoutX="20.0" layoutY="255.0" prefWidth="600.0" wrapText="true"/>
+   </children>
+</AnchorPane>

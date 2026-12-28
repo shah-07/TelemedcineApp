@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" prefHeight="650.0" prefWidth="770.0" fx:controller="mainpackage.telemedicineapp.Imtia.Patient.PatientFAQController">
+   <children>
+      <Label layoutX="20.0" layoutY="18.0" text="FAQ / Help">
+         <font>
+            <Font name="System Bold" size="20.0"/>
+         </font>
+      </Label>
+      <Label layoutX="20.0" layoutY="486.0" text="Answer:"/>
+      <TextArea fx:id="answerTA" layoutX="150.0" layoutY="482.0" prefHeight="70.0" wrapText="true" prefWidth="600.0"/>
+      <Label layoutX="20.0" layoutY="571.0" text="Ask a question:"/>
+      <TextField fx:id="questionTF" layoutX="150.0" layoutY="567.0" prefWidth="360.0"/>
+      <TableView fx:id="faqTV" layoutX="20.0" layoutY="60.0" prefHeight="412.0" prefWidth="730.0"/>
+      <Button layoutX="530.0" layoutY="565.0" mnemonicParsing="false" onAction="#sendButtonOA" prefHeight="30.0" prefWidth="100.0" text="Send"/>
+      <Label fx:id="messageLabel" layoutX="150.0" layoutY="604.0" prefWidth="480.0" wrapText="true"/>
+   </children>
+</AnchorPane>

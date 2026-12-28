@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" prefHeight="650.0" prefWidth="770.0" fx:controller="mainpackage.telemedicineapp.Ashik.CEO.UserSOverviewController">
+   <children>
+      <Label layoutX="20.0" layoutY="18.0" text="Users Overview">
+         <font>
+            <Font name="System Bold" size="20.0"/>
+         </font>
+      </Label>
+      <Label layoutX="20.0" layoutY="84.0" text="Active doctors:"/>
+      <TextField fx:id="doctorsTF" layoutX="150.0" layoutY="80.0" prefWidth="120.0"/>
+      <Label layoutX="20.0" layoutY="124.0" text="Active patients:"/>
+      <TextField fx:id="patientsTF" layoutX="150.0" layoutY="120.0" prefWidth="120.0"/>
+      <Label layoutX="20.0" layoutY="164.0" text="All accounts:"/>
+      <TextField fx:id="allTF" layoutX="150.0" layoutY="160.0" prefWidth="120.0"/>
+   </children>
+</AnchorPane>

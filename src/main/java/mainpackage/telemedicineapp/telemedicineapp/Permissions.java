@@ -1,9 +1,9 @@
 package mainpackage.telemedicineapp.telemedicineapp;
 
-import Ashik.AccessControlSettingsView;
+import mainpackage.telemedicineapp.Ashik.ITAdmin.AccessControlSettingsView;
+import mainpackage.telemedicineapp.SahParan.Doctor.GenericFileManager;
 import javafx.collections.ObservableList;
 import javafx.scene.control.Alert;
-import mainpackage.telemedicineapp.Doctor.GenericFileManager;
 
 import java.util.function.Predicate;
 

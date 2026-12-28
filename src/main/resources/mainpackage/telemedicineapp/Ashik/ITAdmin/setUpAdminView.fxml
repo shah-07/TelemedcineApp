@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" prefHeight="650.0" prefWidth="1000.0" fx:controller="mainpackage.telemedicineapp.Ashik.ITAdmin.SetUpAdminController">
+   <children>
+      <Label layoutX="430.0" layoutY="103.0" text="Set up IT Admin">
+         <font>
+            <Font name="System Bold" size="20.0"/>
+         </font>
+      </Label>
+      <Label layoutX="305.0" layoutY="189.0" text="Name:"/>
+      <TextField fx:id="nameTF" layoutX="435.0" layoutY="185.0" prefWidth="260.0"/>
+      <Label layoutX="305.0" layoutY="229.0" text="Password:"/>
+      <PasswordField fx:id="passwordPF" layoutX="435.0" layoutY="225.0" prefWidth="260.0"/>
+      <Label layoutX="305.0" layoutY="269.0" text="Repeat password:"/>
+      <PasswordField fx:id="repeatPasswordPF" layoutX="435.0" layoutY="265.0" prefWidth="260.0"/>
+      <Label fx:id="errorMessageLabel" layoutX="435.0" layoutY="310.0" prefWidth="400.0" textFill="#ff0000"/>
+      <Button layoutX="435.0" layoutY="345.0" mnemonicParsing="false" onAction="#saveButtonOA" prefHeight="34.0" prefWidth="120.0" text="Create"/>
+      <Button layoutX="575.0" layoutY="345.0" mnemonicParsing="false" onAction="#backButtonOA" prefHeight="34.0" prefWidth="120.0" text="Back to Login"/>
+   </children>
+</AnchorPane>

@@ -1,14 +1,14 @@
 package mainpackage.telemedicineapp.telemedicineapp;
 
-import Ashik.CEODashboard;
-import Ashik.ItAdminDashboard;
-import Imtia.Patient;
-import Imtia.Pharmacist;
-import Tasfia.Accountant;
-import mainpackage.telemedicineapp.Doctor.Doctor;
-import mainpackage.telemedicineapp.Doctor.DoctorDashBoardController;
-import mainpackage.telemedicineapp.LabTechnician.LabTechnician;
-import mainpackage.telemedicineapp.LabTechnician.LabTechnicianDashboardController;
+import mainpackage.telemedicineapp.Ashik.CEO.CEODashboard;
+import mainpackage.telemedicineapp.Ashik.ITAdmin.ItAdminDashboard;
+import mainpackage.telemedicineapp.Imtia.Patient.Patient;
+import mainpackage.telemedicineapp.Imtia.Pharmacist.Pharmacist;
+import mainpackage.telemedicineapp.SahParan.Doctor.Doctor;
+import mainpackage.telemedicineapp.SahParan.Doctor.DoctorDashBoardController;
+import mainpackage.telemedicineapp.SahParan.LabTechnician.LabTechnician;
+import mainpackage.telemedicineapp.SahParan.LabTechnician.LabTechnicianDashboardController;
+import mainpackage.telemedicineapp.Tasfia.Accountant.Accountant;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -59,7 +59,7 @@ public class LoginController
 
         try {
             if (user.mustChangePassword()) {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/mainpackage.telemedicineapp/changePasswordView.fxml"));
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/mainpackage/telemedicineapp/telemedicineapp/changePasswordView.fxml"));
                 Parent root = loader.load();
                 ChangePasswordController nextController = loader.getController();
                 nextController.setUserId(user.getId());
@@ -78,7 +78,7 @@ public class LoginController
 
     private void openDashboard(User user) throws IOException {
         if (user instanceof Doctor doctor) {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/mainpackage/telemedicineapp/Doctor/doctorDashBoardView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/mainpackage/telemedicineapp/SahParan/Doctor/doctorDashBoardView.fxml"));
             Node node = loader.load();
             DoctorDashBoardController nextController = loader.getController();
             nextController.setDoctorName(doctor.getName());
@@ -86,7 +86,7 @@ public class LoginController
             nextController.populateFields();
             loginAnchor.getChildren().setAll(node);
         } else if (user instanceof LabTechnician technician) {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/mainpackage/telemedicineapp/LabTechnician/labTechnicianDashboardView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/mainpackage/telemedicineapp/SahParan/LabTechnician/labTechnicianDashboardView.fxml"));
             Node node = loader.load();
             LabTechnicianDashboardController nextController = loader.getController();
             nextController.setTechnicianName(technician.getName());
@@ -94,31 +94,31 @@ public class LoginController
             nextController.populateFields();
             loginAnchor.getChildren().setAll(node);
         } else if (user instanceof Patient) {
-            showInWindow(loginAnchor.getScene(), FXMLLoader.load(getClass().getResource("/Imtia/PatientDashBoard.fxml")));
+            showInWindow(loginAnchor.getScene(), FXMLLoader.load(getClass().getResource("/mainpackage/telemedicineapp/Imtia/Patient/PatientDashBoard.fxml")));
         } else if (user instanceof ItAdminDashboard) {
-            showInWindow(loginAnchor.getScene(), FXMLLoader.load(getClass().getResource("/Ashik/itAdminDashboard.fxml")));
+            showInWindow(loginAnchor.getScene(), FXMLLoader.load(getClass().getResource("/mainpackage/telemedicineapp/Ashik/ITAdmin/itAdminDashboard.fxml")));
         } else if (user instanceof Pharmacist) {
-            showInWindow(loginAnchor.getScene(), FXMLLoader.load(getClass().getResource("/Imtia/PharmacistDashBoard.fxml")));
+            showInWindow(loginAnchor.getScene(), FXMLLoader.load(getClass().getResource("/mainpackage/telemedicineapp/Imtia/Pharmacist/PharmacistDashBoard.fxml")));
         } else if (user instanceof Accountant) {
-            showInWindow(loginAnchor.getScene(), FXMLLoader.load(getClass().getResource("/Tasfia/accountantDashBoard.fxml")));
+            showInWindow(loginAnchor.getScene(), FXMLLoader.load(getClass().getResource("/mainpackage/telemedicineapp/Tasfia/Accountant/accountantDashBoard.fxml")));
         } else if (user instanceof CEODashboard) {
-            showInWindow(loginAnchor.getScene(), FXMLLoader.load(getClass().getResource("/Ashik/ceoDashboard.fxml")));
+            showInWindow(loginAnchor.getScene(), FXMLLoader.load(getClass().getResource("/mainpackage/telemedicineapp/Ashik/CEO/ceoDashboard.fxml")));
         }
     }
 
     @javafx.fxml.FXML
     public void signUpButtonOA(ActionEvent actionEvent) throws IOException {
-        showInWindow(loginAnchor.getScene(), FXMLLoader.load(getClass().getResource("/Imtia/PatientSignUp.fxml")));
+        showInWindow(loginAnchor.getScene(), FXMLLoader.load(getClass().getResource("/mainpackage/telemedicineapp/Imtia/Patient/PatientSignUp.fxml")));
     }
 
     @javafx.fxml.FXML
     public void guestButtonOA(ActionEvent actionEvent) throws IOException {
-        showInWindow(loginAnchor.getScene(), FXMLLoader.load(getClass().getResource("/Tasfia/guestUserDashboard.fxml")));
+        showInWindow(loginAnchor.getScene(), FXMLLoader.load(getClass().getResource("/mainpackage/telemedicineapp/Tasfia/GuestUser/guestUserDashboard.fxml")));
     }
 
     @javafx.fxml.FXML
     public void setUpAdminButtonOA(ActionEvent actionEvent) throws IOException {
-        showInWindow(loginAnchor.getScene(), FXMLLoader.load(getClass().getResource("/Ashik/setUpAdminView.fxml")));
+        showInWindow(loginAnchor.getScene(), FXMLLoader.load(getClass().getResource("/mainpackage/telemedicineapp/Ashik/ITAdmin/setUpAdminView.fxml")));
     }
 
     // Opens the login page. The ID is filled in after a sign-up, otherwise pass an empty text.
@@ -128,7 +128,7 @@ public class LoginController
 
     public static void showLogin(Scene scene, String userId, String message) throws IOException {
         Session.logOut();
-        FXMLLoader loader = new FXMLLoader(LoginController.class.getResource("/mainpackage.telemedicineapp/loginView.fxml"));
+        FXMLLoader loader = new FXMLLoader(LoginController.class.getResource("/mainpackage/telemedicineapp/telemedicineapp/loginView.fxml"));
         Parent root = loader.load();
         LoginController controller = loader.getController();
         controller.userIdTF.setText(userId);
@@ -136,11 +136,8 @@ public class LoginController
         showInWindow(scene, root);
     }
 
-    // Replaces the whole page and resizes the window, because pages have different sizes
+    // Replaces the whole page. Every page has the same size, so the window stays as it is.
     private static void showInWindow(Scene scene, Parent root) {
         scene.setRoot(root);
-        if (scene.getWindow() != null) {
-            scene.getWindow().sizeToScene();
-        }
     }
 }

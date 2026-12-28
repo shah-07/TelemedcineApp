@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" prefHeight="650.0" prefWidth="770.0" fx:controller="mainpackage.telemedicineapp.Ashik.ITAdmin.AccessControlSettingsViewController">
+   <children>
+      <Label layoutX="20.0" layoutY="18.0" text="Access Control Settings">
+         <font>
+            <Font name="System Bold" size="20.0"/>
+         </font>
+      </Label>
+      <Label layoutX="20.0" layoutY="69.0" text="Role:"/>
+      <ComboBox fx:id="roleCB" layoutX="150.0" layoutY="65.0" prefWidth="200.0"/>
+      <Button layoutX="150.0" layoutY="270.0" mnemonicParsing="false" onAction="#saveChangesButtonOnAction" prefHeight="30.0" prefWidth="130.0" text="Save Changes"/>
+      <Label fx:id="messageLabel" layoutX="20.0" layoutY="320.0" prefWidth="600.0" wrapText="true"/>
+      <CheckBox fx:id="viewReportCheckBox" layoutX="150.0" layoutY="110.0" mnemonicParsing="false" text="View reports"/>
+      <CheckBox fx:id="editReportCheckBox" layoutX="150.0" layoutY="140.0" mnemonicParsing="false" text="Edit reports"/>
+      <CheckBox fx:id="patientInformationCheckBox" layoutX="150.0" layoutY="170.0" mnemonicParsing="false" text="See patient information"/>
+      <CheckBox fx:id="viewPrescriptionCheckBox" layoutX="150.0" layoutY="200.0" mnemonicParsing="false" text="See prescriptions"/>
+      <CheckBox fx:id="symptomCheckerCheckBox" layoutX="150.0" layoutY="230.0" mnemonicParsing="false" text="Use the symptom checker"/>
+   </children>
+</AnchorPane>

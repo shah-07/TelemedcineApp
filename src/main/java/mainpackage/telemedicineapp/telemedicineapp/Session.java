@@ -1,9 +1,8 @@
 package mainpackage.telemedicineapp.telemedicineapp;
 
-import Ashik.ItAdminDashboard;
-import Imtia.Patient;
-import mainpackage.telemedicineapp.Doctor.Doctor;
-
+import mainpackage.telemedicineapp.Ashik.ITAdmin.ItAdminDashboard;
+import mainpackage.telemedicineapp.Imtia.Patient.Patient;
+import mainpackage.telemedicineapp.SahParan.Doctor.Doctor;
 // Remembers who is logged in, so each screen can show only that person's records
 public class Session {
     private static User user;

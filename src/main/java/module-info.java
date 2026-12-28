@@ -8,18 +8,22 @@ module mainpackage.telemedicineapp {
     requires layout;
     requires jdk.httpserver;
 
-    opens mainpackage.telemedicineapp.telemedicineapp to javafx.fxml;
+    exports mainpackage.telemedicineapp.Ashik.CEO;
+    opens mainpackage.telemedicineapp.Ashik.CEO to javafx.fxml;
+    exports mainpackage.telemedicineapp.Ashik.ITAdmin;
+    opens mainpackage.telemedicineapp.Ashik.ITAdmin to javafx.fxml;
+    exports mainpackage.telemedicineapp.Imtia.Patient;
+    opens mainpackage.telemedicineapp.Imtia.Patient to javafx.fxml;
+    exports mainpackage.telemedicineapp.Imtia.Pharmacist;
+    opens mainpackage.telemedicineapp.Imtia.Pharmacist to javafx.fxml;
+    exports mainpackage.telemedicineapp.SahParan.Doctor;
+    opens mainpackage.telemedicineapp.SahParan.Doctor to javafx.fxml;
+    exports mainpackage.telemedicineapp.SahParan.LabTechnician;
+    opens mainpackage.telemedicineapp.SahParan.LabTechnician to javafx.fxml;
+    exports mainpackage.telemedicineapp.Tasfia.Accountant;
+    opens mainpackage.telemedicineapp.Tasfia.Accountant to javafx.fxml;
+    exports mainpackage.telemedicineapp.Tasfia.GuestUser;
+    opens mainpackage.telemedicineapp.Tasfia.GuestUser to javafx.fxml;
     exports mainpackage.telemedicineapp.telemedicineapp;
-    exports Imtia;
-    opens Imtia to javafx.fxml;
-    exports Ashik;
-    opens Ashik to javafx.fxml;
-    exports Tasfia;
-    opens Tasfia to javafx.fxml;
-    exports mainpackage.telemedicineapp.Admin;
-    opens mainpackage.telemedicineapp.Admin to javafx.fxml;
-    exports mainpackage.telemedicineapp.Doctor;
-    opens mainpackage.telemedicineapp.Doctor to javafx.fxml;
-    exports mainpackage.telemedicineapp.LabTechnician;
-    opens mainpackage.telemedicineapp.LabTechnician to javafx.fxml;
+    opens mainpackage.telemedicineapp.telemedicineapp to javafx.fxml;
 }

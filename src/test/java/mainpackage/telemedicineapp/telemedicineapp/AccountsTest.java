@@ -1,10 +1,10 @@
 package mainpackage.telemedicineapp.telemedicineapp;
 
-import Imtia.PatientAccounts;
-import javafx.collections.FXCollections;
-import mainpackage.telemedicineapp.Doctor.Doctor;
-import mainpackage.telemedicineapp.Doctor.GenericFileManager;
+import mainpackage.telemedicineapp.Imtia.Patient.PatientAccounts;
+import mainpackage.telemedicineapp.SahParan.Doctor.Doctor;
+import mainpackage.telemedicineapp.SahParan.Doctor.GenericFileManager;
 import mainpackage.telemedicineapp.telemedicineapp.Accounts.Role;
+import javafx.collections.FXCollections;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.io.TempDir;
 

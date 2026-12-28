@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" prefHeight="650.0" prefWidth="1000.0" fx:controller="mainpackage.telemedicineapp.Ashik.ITAdmin.ItAdminDashboardController">
+   <children>
+      <Label layoutX="20.0" layoutY="18.0" text="Admin Dashboard">
+         <font>
+            <Font name="System Bold" size="20.0"/>
+         </font>
+      </Label>
+      <Label fx:id="nameLabel" layoutX="20.0" layoutY="55.0" prefWidth="202.0"/>
+      <Label fx:id="idLabel" layoutX="20.0" layoutY="78.0" prefWidth="202.0"/>
+      <Button layoutX="10.0" layoutY="126.0" mnemonicParsing="false" onAction="#createProfileButton" prefHeight="30.0" prefWidth="208.0" text="Create Account"/>
+      <Button layoutX="10.0" layoutY="166.0" mnemonicParsing="false" onAction="#accountStatusButton" prefHeight="30.0" prefWidth="208.0" text="User Accounts"/>
+      <Button layoutX="10.0" layoutY="206.0" mnemonicParsing="false" onAction="#accountStatusButton" prefHeight="30.0" prefWidth="208.0" text="Reset User Password"/>
+      <Button layoutX="10.0" layoutY="246.0" mnemonicParsing="false" onAction="#faqButton" prefHeight="30.0" prefWidth="208.0" text="Reply FAQ"/>
+      <Button layoutX="10.0" layoutY="286.0" mnemonicParsing="false" onAction="#accessControllerButton" prefHeight="30.0" prefWidth="208.0" text="Access Control"/>
+      <Button layoutX="10.0" layoutY="326.0" mnemonicParsing="false" onAction="#systemPerformanceButton" prefHeight="30.0" prefWidth="208.0" text="System Performance"/>
+      <Button layoutX="10.0" layoutY="366.0" mnemonicParsing="false" onAction="#systemDataButton" prefHeight="30.0" prefWidth="208.0" text="Backup and Restore Data"/>
+      <Button layoutX="10.0" layoutY="406.0" mnemonicParsing="false" onAction="#systemLogsButton" prefHeight="30.0" prefWidth="208.0" text="Export System Logs"/>
+      <Button fx:id="logOutButton" layoutX="10.0" layoutY="446.0" mnemonicParsing="false" onAction="#logOutButtonOnAction" prefHeight="30.0" prefWidth="208.0" text="Log out"/>
+      <Line endY="650.0" layoutX="228.0" layoutY="0.0"/>
+      <AnchorPane fx:id="anchorPaneForPartialWindows" layoutX="230.0" prefHeight="650.0" prefWidth="770.0" layoutY="0.0">
+         <children>
+            <Label layoutX="0.0" layoutY="60.0" text="WELCOME IT ADMIN" prefWidth="770.0" alignment="CENTER">
+               <font>
+                  <Font size="24.0"/>
+               </font>
+            </Label>
+         </children>
+      </AnchorPane>
+   </children>
+</AnchorPane>

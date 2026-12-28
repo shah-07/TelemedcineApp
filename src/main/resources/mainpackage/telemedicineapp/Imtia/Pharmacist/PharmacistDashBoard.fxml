@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:id="dashBoardAnchorPane" prefHeight="650.0" prefWidth="1000.0" fx:controller="mainpackage.telemedicineapp.Imtia.Pharmacist.PharmacistDashBoard">
+   <children>
+      <Label layoutX="22.0" layoutY="31.0" text="Pharmacist Dashboard">
+         <font>
+            <Font name="System Bold" size="14.0"/>
+         </font>
+      </Label>
+      <Button layoutX="10.0" layoutY="79.0" mnemonicParsing="false" onAction="#updatePriceButton" style="-fx-background-color: transparent;" text="Update Price" prefWidth="208.0" prefHeight="30.0" alignment="BASELINE_LEFT"/>
+      <Button layoutX="10.0" layoutY="119.0" mnemonicParsing="false" onAction="#updateStockButton" style="-fx-background-color: transparent;" text="Update Stock" prefWidth="208.0" prefHeight="30.0" alignment="BASELINE_LEFT"/>
+      <Button layoutX="10.0" layoutY="159.0" mnemonicParsing="false" onAction="#communicateButton" style="-fx-background-color: transparent;" text="Communicate" prefWidth="208.0" prefHeight="30.0" alignment="BASELINE_LEFT"/>
+      <Button layoutX="10.0" layoutY="199.0" mnemonicParsing="false" onAction="#deliveryOrderButton" prefHeight="30.0" prefWidth="208.0" style="-fx-background-color: transparent;" text="Delivery Order" alignment="BASELINE_LEFT"/>
+      <Button layoutX="10.0" layoutY="239.0" mnemonicParsing="false" onAction="#showBillButton" style="-fx-background-color: transparent;" text="Show Pending Bill" prefWidth="208.0" prefHeight="30.0" alignment="BASELINE_LEFT"/>
+      <Button layoutX="10.0" layoutY="279.0" mnemonicParsing="false" onAction="#contectDoctorButton" style="-fx-background-color: transparent;" text="Contact Doctor" prefWidth="208.0" prefHeight="30.0" alignment="BASELINE_LEFT"/>
+      <Button layoutX="10.0" layoutY="319.0" mnemonicParsing="false" onAction="#checkExpButton" style="-fx-background-color: transparent;" text="Check EXP" prefWidth="208.0" prefHeight="30.0" alignment="BASELINE_LEFT"/>
+      <Button layoutX="10.0" layoutY="359.0" mnemonicParsing="false" onAction="#takeOrderButton" style="-fx-background-color: transparent;" text="Take Order" prefWidth="208.0" prefHeight="30.0" alignment="BASELINE_LEFT"/>
+      <Button layoutX="10.0" layoutY="399.0" mnemonicParsing="false" onAction="#logOutButton" style="-fx-background-color: transparent;" text="Log Out" prefWidth="208.0" prefHeight="30.0" alignment="BASELINE_LEFT">
+         <font>
+            <Font name="System Bold" size="13.0"/>
+         </font>
+      </Button>
+      <AnchorPane fx:id="anchorPaneForPartialWindows" layoutX="230.0" layoutY="0.0" prefHeight="650.0" prefWidth="770.0">
+         <children>
+            <Label fx:id="welcomeLabel" layoutX="0.0" layoutY="200.0" prefWidth="770.0" alignment="CENTER">
+               <font>
+                  <Font size="24.0"/>
+               </font>
+            </Label>
+         </children>
+      </AnchorPane>
+      <Line endY="650.0" layoutX="228.0" layoutY="0.0"/>
+   </children>
+</AnchorPane>
