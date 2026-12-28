@@ -1,57 +1,67 @@
 package Imtia;
 
+import Tasfia.Bill;
+import Tasfia.Bills;
+import mainpackage.telemedicineapp.telemedicineapp.Logs;
+import mainpackage.telemedicineapp.telemedicineapp.Screens;
+import mainpackage.telemedicineapp.telemedicineapp.Session;
 import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.scene.control.cell.PropertyValueFactory;
 
-import java.util.ArrayList;
+public class PatientPayBillController {
 
-public class PatientPayBillController
-{
-    @javafx.fxml.FXML
-    private TableColumn<PatientPayBillModel,Double> amountTC;
-    @javafx.fxml.FXML
+    @FXML
+    private TableView<Bill> billsTV;
+    @FXML
     private ComboBox<String> paymentMethodCB;
-    @javafx.fxml.FXML
-    private TextField amountTF;
-    @javafx.fxml.FXML
-    private TableColumn<PatientPayBillModel,String> pendingbillTC;
-    @javafx.fxml.FXML
-    private TableView<PatientPayBillModel> paybillTV;
+    @FXML
+    private Label messageLabel;
 
-    ArrayList<PatientPayBillModel> payBillModels = new ArrayList<>();
-    @javafx.fxml.FXML
-    private Label confirmL;
-
-    @javafx.fxml.FXML
+    @FXML
     public void initialize() {
-        pendingbillTC.setCellValueFactory(new PropertyValueFactory<>("pendingbillName"));
-        amountTC.setCellValueFactory(new PropertyValueFactory<>("amount"));
-        loadbill();
-
+        Screens.addColumn(billsTV, "Date", 95, Bill::getDate);
+        Screens.addColumn(billsTV, "Bill", 270, Bill::getDescription);
+        Screens.addColumn(billsTV, "Amount", 90, Bill::getAmount);
+        Screens.addColumn(billsTV, "Status", 130, Bill::getStatus);
+        billsTV.setPlaceholder(new Label("You have no bills"));
+        paymentMethodCB.getItems().addAll("Cash", "Card", "Mobile Banking");
+        showBills();
     }
-    public void loadbill(){
-        payBillModels.add(new PatientPayBillModel("X-ray",500,"Visa"));
-        payBillModels.add(new PatientPayBillModel("ECG",1000,"Mastercard"));
 
-        for (PatientPayBillModel patient : payBillModels){
-            paymentMethodCB.getItems().add(patient.getPaymentmethod());
+    private void showBills() {
+        int patientId = Session.getPatient().getId();
+        billsTV.setItems(FXCollections.observableArrayList(Bills.all().stream().filter(b -> b.getPatientId() == patientId).toList()));
+    }
+
+    @FXML
+    public void payButtonOA(ActionEvent actionEvent) {
+        Bill bill = billsTV.getSelectionModel().getSelectedItem();
+        if (bill == null || paymentMethodCB.getValue() == null) {
+            messageLabel.setText("Please select a bill and a payment method");
+        } else if (Bills.pay(bill.getId(), paymentMethodCB.getValue())) {
+            Logs.add("Payment", "Paid " + bill.getAmount() + " for " + bill.getDescription());
+            messageLabel.setText("Paid " + bill.getAmount() + " with " + paymentMethodCB.getValue());
+            showBills();
+        } else {
+            messageLabel.setText("Only pending bills can be paid");
         }
-        ObservableList<PatientPayBillModel> observableList = FXCollections.observableArrayList(payBillModels);
-        paybillTV.setItems(observableList);
     }
 
-    @javafx.fxml.FXML
-    public void paymentOA(ActionEvent actionEvent) {
-
-    }
-    private void showAlert(String message) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Payment Information");
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
+    @FXML
+    public void refundButtonOA(ActionEvent actionEvent) {
+        Bill bill = billsTV.getSelectionModel().getSelectedItem();
+        if (bill == null || !bill.getStatus().equals(Bill.PAID)) {
+            messageLabel.setText("Please select a paid bill");
+            return;
+        }
+        TextInputDialog dialog = new TextInputDialog();
+        dialog.setHeaderText("Why do you want a refund?");
+        String reason = dialog.showAndWait().orElse("");
+        if (reason.isBlank()) return;
+        Bills.requestRefund(bill.getId(), reason);
+        messageLabel.setText("Refund requested. The accountant will check it.");
+        showBills();
     }
 }

@@ -12,10 +12,9 @@ public class GetPrivacyInfoController {
     // Sample privacy policy text
     private final String privacyPolicyText = "Privacy Policy:\n\n" +
             "1. We value your privacy and do not share your personal information.\n" +
-            "2. All user data is securely stored and encrypted.\n" +
+            "2. Passwords are stored as hashes. Data stays on this computer.\n" +
             "3. Transactions and medical records are confidential.\n" +
-            "4. You have the right to request data deletion at any time.\n" +
-            "5. For more details, contact support@telemedicineapp.com.";
+            "4. You can ask the IT Admin to turn off your account at any time.";
 
     @FXML
     public void initialize() {

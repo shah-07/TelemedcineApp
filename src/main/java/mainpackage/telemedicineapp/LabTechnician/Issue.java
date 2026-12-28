@@ -1,5 +1,6 @@
 package mainpackage.telemedicineapp.LabTechnician;
 import java.io.Serializable;
+import java.time.LocalDate;
 
 public class Issue implements Serializable {
     private static final long serialVersionUID = -2185321338401315710L;
@@ -7,6 +8,7 @@ public class Issue implements Serializable {
     private final String reporterName, token;
     private final int reporterId;
     private String urgencyLevel, description;
+    private LocalDate date = LocalDate.now(); // empty on older issues
 
     public Issue(String reporterName, String token, int reporterId, String urgencyLevel, String description) {
         this.reporterName = reporterName;
@@ -42,5 +44,9 @@ public class Issue implements Serializable {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public LocalDate getDate() {
+        return date;
     }
 }

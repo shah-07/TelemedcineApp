@@ -1,47 +1,48 @@
 package Imtia;
 
+import mainpackage.telemedicineapp.telemedicineapp.Accounts;
+import mainpackage.telemedicineapp.telemedicineapp.Screens;
+import mainpackage.telemedicineapp.telemedicineapp.User;
 import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
-import javafx.scene.control.Alert;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.fxml.FXML;
+import javafx.scene.control.*;
 
-import java.util.ArrayList;
+public class PharmacistCommunicationController {
 
-public class PharmacistCommunicationController
-{
-    @javafx.fxml.FXML
-    private TableColumn<PharmacistCommunicationModel,String> patientTC;
-    @javafx.fxml.FXML
-    private TableColumn<PharmacistCommunicationModel,Boolean> isCompleteTC;
-    @javafx.fxml.FXML
-    private TableView<PharmacistCommunicationModel> chatCompleteTV;
+    @FXML
+    private TableView<User> patientsTV;
+    @FXML
+    private TextArea textTA;
+    @FXML
+    private Label messageLabel;
 
-    ArrayList<PharmacistCommunicationModel> PharmacyList= new ArrayList<>();
-
-    @javafx.fxml.FXML
+    @FXML
     public void initialize() {
-        patientTC.setCellValueFactory(new PropertyValueFactory<>("name"));
-        isCompleteTC.setCellValueFactory(new PropertyValueFactory<>("isComplete"));
-
-        PharmacyList.add(new PharmacistCommunicationModel("Mahin",true));
-        PharmacyList.add(new PharmacistCommunicationModel("Nisha",true));
-
-        ObservableList <PharmacistCommunicationModel> observableList= FXCollections.observableArrayList(PharmacyList);
-
+        Screens.addColumn(patientsTV, "ID", 120, User::getId);
+        Screens.addColumn(patientsTV, "Patient", 400, User::getName);
+        patientsTV.setPlaceholder(new Label("There are no patients yet"));
+        patientsTV.setItems(FXCollections.observableArrayList(Accounts.active(Accounts.Role.PATIENT)));
     }
 
-    @javafx.fxml.FXML
-    public void videoCallOA(ActionEvent actionEvent) {
-
-
+    private void send(String text) {
+        User patient = patientsTV.getSelectionModel().getSelectedItem();
+        if (patient == null || text.isBlank()) {
+            messageLabel.setText("Please select a patient and enter a message");
+            return;
+        }
+        Messages.send(patient.getId(), text);
+        messageLabel.setText("Sent to " + patient.getName());
+        textTA.clear();
     }
 
-    @javafx.fxml.FXML
+    @FXML
     public void startChatOA(ActionEvent actionEvent) {
+        send(textTA.getText());
+    }
 
-
+    @FXML
+    public void videoCallOA(ActionEvent actionEvent) {
+        send("The pharmacist would like a video call with you.");
     }
 }

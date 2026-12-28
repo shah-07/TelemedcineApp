@@ -4,6 +4,8 @@ import java.io.Serializable;
 import java.time.LocalDate;
 
 public class ReplyFAQSView implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private String question;
     private LocalDate date;
     private String status; // e.g., "Pending", "Answered"

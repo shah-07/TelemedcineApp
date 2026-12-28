@@ -5,6 +5,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import mainpackage.telemedicineapp.telemedicineapp.Accounts;
 import mainpackage.telemedicineapp.telemedicineapp.Accounts.Role;
+import mainpackage.telemedicineapp.telemedicineapp.Logs;
 
 public class ProfileCreateForUserViewController {
 
@@ -25,7 +26,7 @@ public class ProfileCreateForUserViewController {
 
     @FXML
     public void initialize() {
-        roleComboBox.getItems().addAll(Role.DOCTOR, Role.LAB_TECHNICIAN, Role.IT_ADMIN);
+        roleComboBox.getItems().addAll(Role.DOCTOR, Role.LAB_TECHNICIAN, Role.PHARMACIST, Role.ACCOUNTANT, Role.CEO, Role.IT_ADMIN);
         roleComboBox.valueProperty().addListener((obs, oldValue, newValue) ->
                 detailLabel.setText(newValue == Role.DOCTOR ? "Specialization:" : "Position:"));
     }
@@ -42,6 +43,7 @@ public class ProfileCreateForUserViewController {
             return;
         }
 
+        Logs.add("Account", "Account " + account.id() + " created");
         showNewPassword("Account created for " + nameTextField.getText().trim(), account);
         successMessageLabel.setText("Account " + account.id() + " created for " + nameTextField.getText().trim());
         nameTextField.clear();

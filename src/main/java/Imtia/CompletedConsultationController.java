@@ -1,43 +1,51 @@
 package Imtia;
 
-import javafx.beans.property.SimpleStringProperty;
-import javafx.scene.control.*;
-import javafx.scene.control.cell.PropertyValueFactory;
 import mainpackage.telemedicineapp.Doctor.GenericFileManager;
 import mainpackage.telemedicineapp.Doctor.Prescription;
+import mainpackage.telemedicineapp.telemedicineapp.Screens;
 import mainpackage.telemedicineapp.telemedicineapp.Session;
+import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.*;
 
-import java.time.LocalDate;
+public class CompletedConsultationController {
 
-public class CompletedConsultationController
-{
-    @javafx.fxml.FXML
-    private TableView<Prescription> viewPrescriptionTV;
-    @javafx.fxml.FXML
-    private TableColumn<Prescription, LocalDate> dateTC;
-    @javafx.fxml.FXML
-    private TableColumn<Prescription, String> doctorTC;
-    @javafx.fxml.FXML
-    private TableColumn<Prescription, String> diagnosisTC;
-    @javafx.fxml.FXML
-    private TableColumn<Prescription, String> medicinesTC;
-    @javafx.fxml.FXML
-    private TableColumn<Prescription, String> notesTC;
+    @FXML
+    private TableView<Prescription> consultationsTV;
+    @FXML
+    private ComboBox<Integer> ratingCB;
+    @FXML
+    private Label messageLabel;
 
-    @javafx.fxml.FXML
+    private ObservableList<Prescription> prescriptions;
+
+    @FXML
     public void initialize() {
-        dateTC.setCellValueFactory(new PropertyValueFactory<>("date"));
-        doctorTC.setCellValueFactory(new PropertyValueFactory<>("doctorName"));
-        diagnosisTC.setCellValueFactory(new PropertyValueFactory<>("diagnosis"));
-        medicinesTC.setCellValueFactory(cell -> new SimpleStringProperty(String.join(", ", cell.getValue().getMedicines())));
-        notesTC.setCellValueFactory(new PropertyValueFactory<>("notes"));
-        viewPrescriptionTV.setPlaceholder(new Label("You have no prescriptions yet"));
+        Screens.addColumn(consultationsTV, "Date", 90, Prescription::getDate);
+        Screens.addColumn(consultationsTV, "Doctor", 130, Prescription::getDoctorName);
+        Screens.addColumn(consultationsTV, "Diagnosis", 110, Prescription::getDiagnosis);
+        Screens.addColumn(consultationsTV, "Medicines", 120, p -> String.join(", ", p.getMedicines()));
+        Screens.addColumn(consultationsTV, "Notes", 95, Prescription::getNotes);
+        Screens.addColumn(consultationsTV, "Rating", 55, p -> p.getRating() == 0 ? "" : p.getRating());
+        consultationsTV.setPlaceholder(new Label("You have no prescriptions yet"));
+        ratingCB.getItems().addAll(1, 2, 3, 4, 5);
 
         Integer patientId = Session.getPatient().getId();
-        for (Prescription p : GenericFileManager.readAll(Prescription.class, "Prescription.bin")) {
-            if (p.isPrescribed() && patientId.equals(p.getPatientId())) {
-                viewPrescriptionTV.getItems().add(p);
-            }
+        prescriptions = GenericFileManager.readAll(Prescription.class, "Prescription.bin");
+        consultationsTV.setItems(prescriptions.filtered(p -> p.isPrescribed() && patientId.equals(p.getPatientId())));
+    }
+
+    @FXML
+    public void rateButtonOA(ActionEvent actionEvent) {
+        Prescription selected = consultationsTV.getSelectionModel().getSelectedItem();
+        if (selected == null || ratingCB.getValue() == null) {
+            messageLabel.setText("Please select a visit and a rating");
+            return;
         }
+        selected.setRating(ratingCB.getValue());
+        GenericFileManager.writeAll(prescriptions, "Prescription.bin");
+        consultationsTV.refresh();
+        messageLabel.setText("Thank you for your rating");
     }
 }

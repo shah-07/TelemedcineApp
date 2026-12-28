@@ -9,6 +9,7 @@ public class LabTestForm implements Serializable {
 
     private final String patientName, doctorName, gender;
     private int age;
+    private Integer patientId; // empty on tests saved before patients had accounts
     private String notes, diagnosis, result, technicianName = null;
     private ArrayList<String> testList;
     private boolean completed = false;
@@ -123,5 +124,13 @@ public class LabTestForm implements Serializable {
                 "Test List: " + testList + '\n'+
                 "Time: " + time + '\n'+
                 "Date: " + date +'\n';
+    }
+
+    public Integer getPatientId() {
+        return patientId;
+    }
+
+    public void setPatientId(Integer patientId) {
+        this.patientId = patientId;
     }
 }

@@ -1,6 +1,12 @@
 package mainpackage.telemedicineapp.Doctor;
 
+import Ashik.CEODashboard;
+import Ashik.ReplyFAQSView;
 import Imtia.Appointment;
+import Imtia.Medicine;
+import Imtia.Pharmacist;
+import Imtia.Pharmacy;
+import Tasfia.Accountant;
 import javafx.collections.FXCollections;
 import mainpackage.telemedicineapp.LabTechnician.LabTechnician;
 
@@ -43,6 +49,18 @@ public class DummyObjectCreator {
         createIfMissing(Doctor.class, "Doctor.bin", doc1, doc2);
 
         createIfMissing(LabTechnician.class, "LabTechnician.bin", lab1, lab2);
+
+        LocalDate nextYear = LocalDate.now().plusYears(1);
+        createIfMissing(Medicine.class, Pharmacy.STOCK_FILE, new Medicine("Paracetamol", 100, 10, nextYear), new Medicine("Napa", 80, 12, nextYear),
+                new Medicine("Aspirin", 50, 15, nextYear), new Medicine("Amoxicillin", 40, 25, nextYear));
+        createIfMissing(ReplyFAQSView.class, "FAQ.bin",
+                new ReplyFAQSView("How do I book a doctor appointment?", LocalDate.now(), "Answered", "Open Book Appointment, choose a doctor, a date and a free time, and enter the reason."),
+                new ReplyFAQSView("Can I cancel my appointment?", LocalDate.now(), "Answered", "Yes. Open My Appointments, select it and press Cancel."),
+                new ReplyFAQSView("Where can I see my lab results?", LocalDate.now(), "Answered", "Open Book a Test. Your tests and results are in the list."));
+
+        createIfMissing(Pharmacist.class, "Pharmacist.bin", new Pharmacist("Ms. Nila Akter", 201, "123456", LocalDate.of(1992, 3, 10), "Pharmacist"));
+        createIfMissing(Accountant.class, "Accountant.bin", new Accountant("Mr. Tanzil Ahmed", 301, "123456", LocalDate.of(1988, 7, 5), "Finance"));
+        createIfMissing(CEODashboard.class, "CEO.bin", new CEODashboard("Ms. Farah Khan", 401, "123456", LocalDate.of(1975, 11, 20), "CEO"));
 
         createIfMissing(Appointment.class, "Appointment.bin", a1, a2, a3);
 

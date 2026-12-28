@@ -110,7 +110,9 @@ public class SendLabTestController
                 LocalTime.now()
                     )
         );
+        labTestList.get(labTestList.size() - 1).setPatientId(prescriptionToEdit.getPatientId());
         GenericFileManager.writeAll(labTestList, "LabTestForm.bin");
+        successMessageLabel.setText("Test request sent to the lab");
         diagnosisTF.clear();
         labTestTF.clear();
         showNameLabel.setText("");

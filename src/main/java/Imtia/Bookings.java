@@ -1,8 +1,13 @@
 package Imtia;
 
+import Tasfia.Bill;
+import Tasfia.Bills;
 import javafx.collections.ObservableList;
 import mainpackage.telemedicineapp.Doctor.Doctor;
 import mainpackage.telemedicineapp.Doctor.GenericFileManager;
+import mainpackage.telemedicineapp.telemedicineapp.Accounts;
+import mainpackage.telemedicineapp.telemedicineapp.Logs;
+import mainpackage.telemedicineapp.telemedicineapp.User;
 
 import java.time.*;
 import java.util.*;
@@ -12,7 +17,6 @@ public class Bookings {
     private static final LocalTime FIRST_TIME = LocalTime.of(9, 0);
     private static final LocalTime LAST_TIME = LocalTime.of(17, 0);
     private static final int MINUTES = 30;
-    private static final int FEE = 500;
 
     // Times on that day when both the doctor and the patient are free
     public static List<LocalTime> freeTimes(int doctorId, int patientId, LocalDate date, LocalDateTime now) {
@@ -20,12 +24,15 @@ public class Bookings {
         List<LocalTime> free = new ArrayList<>();
         for (LocalTime time = FIRST_TIME; !time.isAfter(LAST_TIME); time = time.plusMinutes(MINUTES)) {
             LocalDateTime start = date.atTime(time);
-            boolean taken = appointments.stream()
-                    .filter(a -> isFor(a.getDoctorId(), doctorId) || isFor(a.getPatientId(), patientId))
-                    .anyMatch(a -> Duration.between(startOf(a), start).abs().toMinutes() < MINUTES);
-            if (start.isAfter(now) && !taken) free.add(time);
+            if (start.isAfter(now) && !isTaken(appointments, doctorId, patientId, start)) free.add(time);
         }
         return free;
+    }
+
+    private static boolean isTaken(List<Appointment> appointments, int doctorId, int patientId, LocalDateTime start) {
+        return appointments.stream()
+                .filter(a -> isFor(a.getDoctorId(), doctorId) || isFor(a.getPatientId(), patientId))
+                .anyMatch(a -> Duration.between(startOf(a), start).abs().toMinutes() < MINUTES);
     }
 
     // Throws IllegalStateException when the time is no longer free
@@ -33,14 +40,32 @@ public class Bookings {
         if (!freeTimes(doctor.getId(), patient.getId(), date, now).contains(time)) {
             throw new IllegalStateException("That time is no longer free. Please choose another.");
         }
+        return save(patient, doctor, date, time, reason);
+    }
+
+    // Books the first doctor of this kind who is free right now. Returns null when nobody is.
+    public static Appointment consultNow(Patient patient, String specialized, String callType, LocalDateTime now) {
+        List<Appointment> appointments = GenericFileManager.readAll(Appointment.class, FILE);
+        for (User user : Accounts.active(Accounts.Role.DOCTOR)) {
+            Doctor doctor = (Doctor) user;
+            if (doctor.getSpecialized().equals(specialized) && !isTaken(appointments, doctor.getId(), patient.getId(), now)) {
+                return save(patient, doctor, now.toLocalDate(), now.toLocalTime().withSecond(0).withNano(0), callType);
+            }
+        }
+        return null;
+    }
+
+    private static Appointment save(Patient patient, Doctor doctor, LocalDate date, LocalTime time, String reason) {
         ObservableList<Appointment> appointments = GenericFileManager.readAll(Appointment.class, FILE);
         int id = appointments.stream().mapToInt(Appointment::getId).max().orElse(0) + 1;
-        Appointment appointment = new Appointment(patient.getName(), patient.getGender(), reason, id, patient.getAge(), FEE, date, time);
+        Appointment appointment = new Appointment(patient.getName(), patient.getGender(), reason, id, patient.getAge(), (int) doctor.getFee(), date, time);
         appointment.setDoctorId(doctor.getId());
         appointment.setDoctorName(doctor.getName());
         appointment.setPatientId(patient.getId());
         appointments.add(appointment);
         GenericFileManager.writeAll(appointments, FILE);
+        Bills.add(patient, Bill.CONSULTATION, "Visit to " + doctor.getName() + " on " + date, doctor.getFee(), appointment);
+        Logs.add("Booking", patient.getName() + " booked " + doctor.getName());
         return appointment;
     }
 
@@ -56,13 +81,17 @@ public class Bookings {
         ObservableList<Appointment> appointments = GenericFileManager.readAll(Appointment.class, FILE);
         boolean removed = appointments.removeIf(a -> a.getId() == appointmentId && isFor(a.getPatientId(), patientId)
                 && statusOf(a, now).equals("Upcoming"));
-        if (removed) GenericFileManager.writeAll(appointments, FILE);
+        if (removed) {
+            GenericFileManager.writeAll(appointments, FILE);
+            Bills.appointmentCancelled(appointmentId);
+        }
         return removed;
     }
 
     public static String statusOf(Appointment a, LocalDateTime now) {
         if (a.isSeen()) return "Seen";
-        return startOf(a).isAfter(now) ? "Upcoming" : "Not seen";
+        if (startOf(a).isAfter(now)) return "Upcoming";
+        return a.getAppointmentDate().equals(now.toLocalDate()) ? "Waiting" : "Missed";
     }
 
     private static LocalDateTime startOf(Appointment a) {

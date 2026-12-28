@@ -1,101 +1,73 @@
 package Tasfia;
 
+import mainpackage.telemedicineapp.telemedicineapp.Permissions;
+import Ashik.AccessControlSettingsView;
 import javafx.event.ActionEvent;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.image.ImageView;
-import javafx.stage.Stage;
+import javafx.fxml.FXML;
+import javafx.scene.control.*;
+import mainpackage.telemedicineapp.telemedicineapp.LoginController;
+import mainpackage.telemedicineapp.telemedicineapp.Screens;
 
 import java.io.IOException;
 
 public class GuestUserDashboardController {
 
-    @javafx.fxml.FXML
-    private Button searchDoctorButton;
-    @javafx.fxml.FXML
-    private ImageView doctorProfileImage;
-    @javafx.fxml.FXML
+    @FXML
     private Label welcomeLabel;
-    @javafx.fxml.FXML
-    private Button faqButton;
-    @javafx.fxml.FXML
-    private Button symptomsCheckButton;
-    @javafx.fxml.FXML
-    private Button dashBoardButton;
-    @javafx.fxml.FXML
-    private Button shareThisAppButton;
-    @javafx.fxml.FXML
-    private Button servicesButton;
-    @javafx.fxml.FXML
-    private Button privacyPolicyButton;
-    @javafx.fxml.FXML
-    private Button consultationFessButton; // spelling matches your FXML
-    @javafx.fxml.FXML
-    private Button doctorListButton;
 
-    @javafx.fxml.FXML
+    @FXML
     public void initialize() {
         welcomeLabel.setText("Welcome, Guest!");
     }
 
-    private void loadScene(String fxmlFile, ActionEvent event) {
-        try {
-            Parent root = FXMLLoader.load(getClass().getResource(fxmlFile));
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.setScene(new Scene(root));
-            stage.show();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+    @FXML
+    public void shareThisAppButtonOnAction(ActionEvent actionEvent) throws IOException {
+        Screens.open("/Tasfia/shareAppLink.fxml", "Share This App");
     }
 
-    @javafx.fxml.FXML
-    public void shareThisAppButtonOnAction(ActionEvent actionEvent) {
-        System.out.println("Share link copied!");
-        // You can implement sharing logic here (like copying link to clipboard)
+    @FXML
+    public void symptomsCheckButtonOnAction(ActionEvent actionEvent) throws IOException {
+        if (!Permissions.check(AccessControlSettingsView::isCanUseSymptomChecker)) return;
+        Screens.open("/Tasfia/useSymptomsChecker.fxml", "Symptom Checker");
     }
 
-    @javafx.fxml.FXML
-    public void symptomsCheckButtonOnAction(ActionEvent actionEvent) {
-        loadScene("SymptomsCheck.fxml", actionEvent);
+    @FXML
+    public void searchDoctorButtonOnAction(ActionEvent actionEvent) throws IOException {
+        Screens.open("/Tasfia/searchDoctor.fxml", "Search Doctor");
     }
 
-    @javafx.fxml.FXML
-    public void searchDoctorButtonOnAction(ActionEvent actionEvent) {
-        loadScene("SearchDoctor.fxml", actionEvent);
+    @FXML
+    public void faqButtonOnAction(ActionEvent actionEvent) throws IOException {
+        Screens.open("/Imtia/PatientFAQ.fxml", "FAQ");
     }
 
-    @javafx.fxml.FXML
-    public void faqButtonOnAction(ActionEvent actionEvent) {
-        loadScene("FAQ.fxml", actionEvent);
+    @FXML
+    public void consultationFeesButtonOnAction(ActionEvent actionEvent) throws IOException {
+        Screens.open("/Tasfia/checkConsultationFees.fxml", "Consultation Fees");
     }
 
-    @javafx.fxml.FXML
-    public void consultationFeesButtonOnAction(ActionEvent actionEvent) {
-        loadScene("ConsultationFees.fxml", actionEvent);
+    @FXML
+    public void privacyPolicyButtonOnAction(ActionEvent actionEvent) throws IOException {
+        Screens.open("/Tasfia/getPrivacyInfo.fxml", "Privacy Policy");
     }
 
-    @javafx.fxml.FXML
-    public void privacyPolicyButtonOnAction(ActionEvent actionEvent) {
-        loadScene("PrivacyPolicy.fxml", actionEvent);
+    @FXML
+    public void servicesButtonOnAction(ActionEvent actionEvent) throws IOException {
+        Screens.open("/Tasfia/exploreServices.fxml", "Our Services");
     }
 
-    @javafx.fxml.FXML
-    public void servicesButtonOnAction(ActionEvent actionEvent) {
-        loadScene("Services.fxml", actionEvent);
+    @FXML
+    public void doctorListButtonOnAction(ActionEvent actionEvent) throws IOException {
+        Screens.open("/Tasfia/viewDoctorList.fxml", "Doctor List");
     }
 
-    @javafx.fxml.FXML
-    public void dashBoardButtonOnAction(ActionEvent actionEvent) {
-        loadScene("GuestDashboard.fxml", actionEvent);
+    @FXML
+    public void healthArticlesButtonOnAction(ActionEvent actionEvent) throws IOException {
+        Screens.open("/Tasfia/viewHealthArticle.fxml", "Health Articles");
     }
 
-    @javafx.fxml.FXML
-    public void doctorListButtonOnAction(ActionEvent actionEvent) {
-        loadScene("DoctorList.fxml", actionEvent);
+    @FXML
+    public void backToLoginButtonOnAction(ActionEvent actionEvent) throws IOException {
+        LoginController.showLogin(welcomeLabel.getScene(), "");
     }
 }

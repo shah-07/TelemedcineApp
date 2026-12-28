@@ -13,29 +13,29 @@
       <ImageView fitHeight="150.0" fitWidth="200.0" layoutX="44.0" layoutY="46.0" pickOnBounds="true" preserveRatio="true" />
       <ImageView fx:id="doctorProfileImage" fitHeight="71.0" fitWidth="81.0" layoutX="34.0" layoutY="24.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../java/Image/Presentation1.jpg" />
+            <Image url="@../Image/Presentation1.jpg" />
          </image>
       </ImageView>
       <Line endX="-89.0" endY="384.0" layoutX="250.0" layoutY="114.0" startX="-89.0" startY="-122.5" strokeWidth="3.0" />
-      <Label fx:id="loginSuccessLabel" layoutX="443.0" layoutY="14.0" prefHeight="30.0" prefWidth="142.0" text="Login Successfull" textFill="#21b959">
+      <Label fx:id="loginSuccessLabel" layoutX="400.0" layoutY="14.0" prefHeight="30.0" prefWidth="180.0" text="Login Successful" textFill="#21b959">
          <font>
             <Font size="18.0" />
          </font>
       </Label>
-      <Label fx:id="welcomeLabel" layoutX="288.0" layoutY="200.0" prefHeight="64.0" prefWidth="175.0" text="Welcome">
+      <Label fx:id="welcomeLabel" layoutX="180.0" layoutY="200.0" prefHeight="64.0" prefWidth="420.0" text="Welcome">
          <font>
             <Font name="System Bold" size="36.0" />
          </font>
       </Label>
-      <Label fx:id="nameLabel" layoutX="51.0" layoutY="104.0" text="Mr.abc" />
-      <Button fx:id="generateInvoiceButton" layoutX="20.0" layoutY="188.0" mnemonicParsing="false" onAction="#generateInvoiceButtonOnAction" prefHeight="25.0" prefWidth="117.0" text="Generate Invoice" />
-      <Button fx:id="doctorPayoutButton" layoutX="23.0" layoutY="269.0" mnemonicParsing="false" onAction="#doctorPayoutButtonOnAction" text="Doctor Payout" />
-      <Button fx:id="generateReportButton" layoutX="18.0" layoutY="306.0" mnemonicParsing="false" onAction="#generateReportButtonOnAction" text="Generate Report" />
-      <Button fx:id="refundRequestButton" layoutX="20.0" layoutY="343.0" mnemonicParsing="false" onAction="#refundRequestButtonOnAction" prefHeight="25.0" prefWidth="117.0" text="Refund Requests" />
-      <Button fx:id="transactionDataButton" layoutX="26.0" layoutY="376.0" mnemonicParsing="false" onAction="#transactionDataButtonOnAction" text="Transaction Data" />
-      <Button fx:id="feeManagerButton" layoutX="16.0" layoutY="411.0" mnemonicParsing="false" onAction="#feeManagerButtonOnAction" text="Doctor Fee Manager" />
-      <Button fx:id="paymentHistoryButton" layoutX="11.0" layoutY="159.0" mnemonicParsing="false" onAction="#paymentButtonOnAction" prefHeight="25.0" prefWidth="117.0" text="Payment History" />
-      <Button fx:id="paymentButton" layoutX="27.0" layoutY="232.0" mnemonicParsing="false" onAction="#paymentButtonOnAction" prefHeight="25.0" prefWidth="85.0" text="Payment" />
-      <Button fx:id="logOutButton" layoutX="53.0" layoutY="455.0" mnemonicParsing="false" onAction="#logOutButtonOnAction" text="Log Out" />
+      <Label fx:id="nameLabel" layoutX="14.0" layoutY="104.0" text="Mr.abc" />
+      <Button fx:id="paymentButton" layoutX="8.0" layoutY="150.0" prefHeight="27.0" prefWidth="146.0" mnemonicParsing="false" onAction="#paymentButtonOnAction" text="Payment" />
+      <Button fx:id="paymentHistoryButton" layoutX="8.0" layoutY="186.0" prefHeight="27.0" prefWidth="146.0" mnemonicParsing="false" onAction="#payemtHistoryButtonOnAction" text="Payment History" />
+      <Button fx:id="refundRequestButton" layoutX="8.0" layoutY="222.0" prefHeight="27.0" prefWidth="146.0" mnemonicParsing="false" onAction="#refundRequestButtonOnAction" text="Refund Requests" />
+      <Button fx:id="doctorPayoutButton" layoutX="8.0" layoutY="258.0" prefHeight="27.0" prefWidth="146.0" mnemonicParsing="false" onAction="#doctorPayoutButtonOnAction" text="Doctor Payout" />
+      <Button fx:id="feeManagerButton" layoutX="8.0" layoutY="294.0" prefHeight="27.0" prefWidth="146.0" mnemonicParsing="false" onAction="#feeManagerButtonOnAction" text="Doctor Fees" />
+      <Button fx:id="generateInvoiceButton" layoutX="8.0" layoutY="330.0" prefHeight="27.0" prefWidth="146.0" mnemonicParsing="false" onAction="#generateInvoiceButtonOnAction" text="Generate Invoice" />
+      <Button fx:id="transactionDataButton" layoutX="8.0" layoutY="366.0" prefHeight="27.0" prefWidth="146.0" mnemonicParsing="false" onAction="#transactionDataButtonOnAction" text="Transaction Data" />
+      <Button fx:id="generateReportButton" layoutX="8.0" layoutY="402.0" prefHeight="27.0" prefWidth="146.0" mnemonicParsing="false" onAction="#generateReportButtonOnAction" text="Generate Report" />
+      <Button fx:id="logOutButton" layoutX="8.0" layoutY="438.0" prefHeight="27.0" prefWidth="146.0" mnemonicParsing="false" onAction="#logOutButtonOnAction" text="Log Out" />
    </children>
 </AnchorPane>

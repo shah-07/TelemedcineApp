@@ -6,19 +6,15 @@
 
 <AnchorPane prefHeight="450.0" prefWidth="650.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Imtia.CompletedConsultationController">
    <children>
-      <Label layoutX="20.0" layoutY="20.0" text="Completed Consultations">
+      <Label layoutX="20.0" layoutY="18.0" text="Completed Consultations">
          <font>
             <Font name="System Bold" size="20.0" />
          </font>
       </Label>
-      <TableView fx:id="viewPrescriptionTV" layoutX="20.0" layoutY="65.0" prefHeight="340.0" prefWidth="620.0">
-         <columns>
-            <TableColumn fx:id="dateTC" prefWidth="95.0" text="Date" />
-            <TableColumn fx:id="doctorTC" prefWidth="140.0" text="Doctor" />
-            <TableColumn fx:id="diagnosisTC" prefWidth="115.0" text="Diagnosis" />
-            <TableColumn fx:id="medicinesTC" prefWidth="140.0" text="Medicines" />
-            <TableColumn fx:id="notesTC" prefWidth="125.0" text="Notes" />
-         </columns>
-      </TableView>
+      <Label layoutX="20.0" layoutY="399.0" text="Rate the doctor:" />
+      <ComboBox fx:id="ratingCB" layoutX="150.0" layoutY="395.0" prefWidth="100.0" />
+      <TableView fx:id="consultationsTV" layoutX="20.0" layoutY="60.0" prefHeight="320.0" prefWidth="610.0" />
+      <Button layoutX="270.0" layoutY="393.0" mnemonicParsing="false" onAction="#rateButtonOA" prefHeight="30.0" prefWidth="120.0" text="Save Rating" />
+      <Label fx:id="messageLabel" layoutX="405.0" layoutY="398.0" prefWidth="225.0" wrapText="true" />
    </children>
 </AnchorPane>

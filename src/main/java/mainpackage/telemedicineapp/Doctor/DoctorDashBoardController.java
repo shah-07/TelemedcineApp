@@ -1,8 +1,9 @@
 package mainpackage.telemedicineapp.Doctor;
 
+import mainpackage.telemedicineapp.telemedicineapp.Permissions;
+import Ashik.AccessControlSettingsView;
 import mainpackage.telemedicineapp.telemedicineapp.Session;
 import Imtia.Appointment;
-import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.*;
@@ -11,6 +12,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 
 import java.io.IOException;
+import java.time.LocalDate;
 
 public class DoctorDashBoardController {
 
@@ -51,7 +53,6 @@ public class DoctorDashBoardController {
 
 
 
-    ObservableList<Appointment> appointmentList = GenericFileManager.readAll(Appointment.class, "Appointment.bin");
     int appointmentNumber = 0;
 
     @javafx.fxml.FXML
@@ -71,9 +72,10 @@ public class DoctorDashBoardController {
         setupHoverEffect(generatePrescriptionButton);
 
     }
+    // Visits of today that are still waiting
     private void appointmentNum(){
-        for (Appointment a: appointmentList){
-            if(!a.isSeen() && Session.doctorCanSee(a.getDoctorId())){
+        for (Appointment a: GenericFileManager.readAll(Appointment.class, "Appointment.bin")){
+            if(!a.isSeen() && a.getAppointmentDate().equals(LocalDate.now()) && Session.doctorCanSee(a.getDoctorId())){
                 appointmentNumber++;
             }
         }
@@ -142,6 +144,7 @@ public class DoctorDashBoardController {
 
     @javafx.fxml.FXML
     public void patientsSeenButtonOA(ActionEvent actionEvent) throws IOException{
+        if (!Permissions.check(AccessControlSettingsView::isCanAccessPatientInformation)) return;
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/mainpackage/telemedicineapp/Doctor/patientsSeenView.fxml"));
         Parent root = loader.load();
         PatientsSeenController controller = loader.getController();
@@ -169,6 +172,12 @@ public class DoctorDashBoardController {
     }
 
     @javafx.fxml.FXML
+    public void messagesButtonOA(ActionEvent actionEvent) throws IOException {
+        Node node = FXMLLoader.load(getClass().getResource("/Imtia/Messages.fxml"));
+        anchorPaneForPartialWindows.getChildren().setAll(node);
+    }
+
+    @javafx.fxml.FXML
     public void logOutButtonOA(ActionEvent actionEvent) throws IOException {
         Session.logOut();
         Node node = FXMLLoader.load(getClass().getResource("/mainpackage.telemedicineapp/loginView.fxml"));
@@ -177,6 +186,7 @@ public class DoctorDashBoardController {
 
     @javafx.fxml.FXML
     public void generatePrescriptionButtonOA (ActionEvent actionEvent) throws IOException{
+        if (!Permissions.check(AccessControlSettingsView::isCanViewPrescription)) return;
     Node node = FXMLLoader.load(getClass().getResource("/mainpackage/telemedicineapp/Doctor/generatePrescriptionView.fxml"));
     anchorPaneForPartialWindows.getChildren().setAll(node);
 

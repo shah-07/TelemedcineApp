@@ -1,49 +1,45 @@
 package Imtia;
 
+import Ashik.ReplyFAQSView;
+import mainpackage.telemedicineapp.Doctor.GenericFileManager;
+import mainpackage.telemedicineapp.telemedicineapp.Screens;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
+import javafx.fxml.FXML;
+import javafx.scene.control.*;
 
-public class PatientFAQController
-{
-    @javafx.fxml.FXML
-    private TextField howDoTF;
-    @javafx.fxml.FXML
-    private TextField canIResTF;
-    @javafx.fxml.FXML
-    private TextField whereCanTF;
-    @javafx.fxml.FXML
-    private TextField askQuestionTF;
-    @javafx.fxml.FXML
-    private Label alertL;
+import java.time.LocalDate;
 
-    @javafx.fxml.FXML
+public class PatientFAQController {
+
+    @FXML
+    private TableView<ReplyFAQSView> faqTV;
+    @FXML
+    private TextArea answerTA;
+    @FXML
+    private TextField questionTF;
+    @FXML
+    private Label messageLabel;
+
+    @FXML
     public void initialize() {
+        Screens.addColumn(faqTV, "Question (click one to see the answer)", 590, ReplyFAQSView::getQuestion);
+        faqTV.setItems(GenericFileManager.readAll(ReplyFAQSView.class, "FAQ.bin").filtered(q -> q.getStatus().equals("Answered")));
+        faqTV.getSelectionModel().selectedItemProperty().addListener((obs, oldQuestion, question) ->
+                answerTA.setText(question == null ? "" : question.getAnswer()));
+        answerTA.setEditable(false);
     }
 
-    @javafx.fxml.FXML
-    public void canIResOA(ActionEvent actionEvent) {
-        canIResTF.setText(
-                "Yes, go to your appointment list, select the appointment, and choose reschedule or cancel."
-        );
-    }
-
-    @javafx.fxml.FXML
-    public void howDoOA(ActionEvent actionEvent) {
-        howDoTF.setText(
-                "Open the app or website, select a doctor, give necessary info, choose a time, and confirm your booking."
-        );
-    }
-
-    @javafx.fxml.FXML
-    public void whereCanOA(ActionEvent actionEvent) {
-        whereCanTF.setText(
-                "You can check your lab results in the ‘Reports’ section of the app or website."
-        );
-    }
-
-    @javafx.fxml.FXML
-    public void sendOA(ActionEvent actionEvent) {
-
+    @FXML
+    public void sendButtonOA(ActionEvent actionEvent) {
+        if (questionTF.getText().isBlank()) {
+            messageLabel.setText("Please enter a question");
+            return;
+        }
+        ObservableList<ReplyFAQSView> questions = GenericFileManager.readAll(ReplyFAQSView.class, "FAQ.bin");
+        questions.add(new ReplyFAQSView(questionTF.getText().trim(), LocalDate.now(), "Pending", null));
+        GenericFileManager.writeAll(questions, "FAQ.bin");
+        questionTF.clear();
+        messageLabel.setText("Question sent. It appears in the list when it is answered.");
     }
 }

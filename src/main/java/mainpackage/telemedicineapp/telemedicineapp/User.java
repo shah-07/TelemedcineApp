@@ -9,6 +9,7 @@ public abstract class User implements Serializable {
     private String password;
     private final int id;
     private final LocalDate dateOfBirth;
+    private final LocalDate createdOn = LocalDate.now(); // empty on older accounts
     private boolean turnedOff, mustChangePassword; // both false on accounts saved before these existed
 
     public User(String name, int id, String password, LocalDate dateOfBirth) {
@@ -34,6 +35,12 @@ public abstract class User implements Serializable {
         this.mustChangePassword = mustChangePassword;
     }
 
+    // Shown in lists where someone chooses a person
+    @Override
+    public String toString() {
+        return name + " (" + id + ")";
+    }
+
     public LocalDate getDateOfBirth() {
         return dateOfBirth;
     }
@@ -52,5 +59,9 @@ public abstract class User implements Serializable {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public LocalDate getCreatedOn() {
+        return createdOn;
     }
 }

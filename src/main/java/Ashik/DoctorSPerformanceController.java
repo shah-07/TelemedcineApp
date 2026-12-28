@@ -1,63 +1,46 @@
 package Ashik;
 
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
-import javafx.event.ActionEvent;
+import mainpackage.telemedicineapp.Doctor.GenericFileManager;
+import mainpackage.telemedicineapp.Doctor.Prescription;
+import mainpackage.telemedicineapp.telemedicineapp.Accounts;
+import mainpackage.telemedicineapp.telemedicineapp.Screens;
+import mainpackage.telemedicineapp.telemedicineapp.User;
 import javafx.fxml.FXML;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
-import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.control.*;
+
+import java.util.List;
 
 public class DoctorSPerformanceController {
 
     @FXML
-    private TableView<DoctorPerformance> doctorTableView;
+    private DatePicker fromDP;
     @FXML
-    private TableColumn<DoctorPerformance, String> doctorsNameCol;
+    private DatePicker toDP;
     @FXML
-    private TableColumn<DoctorPerformance, Double> avgRatingCol;
-    @FXML
-    private TableColumn<DoctorPerformance, Integer> feedbackCountCol;
-    @FXML
-    private TableColumn<DoctorPerformance, Integer> consultationFeeCol;
-    @FXML
-    private TextField statusTextField;
-
-
-    private final ObservableList<DoctorPerformance> allDoctors = FXCollections.observableArrayList(
-            new DoctorPerformance("Dr. Ashik Hossain", 4.5, 25, 120),
-            new DoctorPerformance("Dr. Tasfia Rahman", 4.7, 30, 150),
-            new DoctorPerformance("Dr. X", 4.2, 20, 100)
-    );
+    private TableView<DoctorPerformance> doctorsTV;
 
     @FXML
     public void initialize() {
-        // Bind table columns to DoctorPerformance properties
-        doctorsNameCol.setCellValueFactory (new PropertyValueFactory<>("doctorName"));
-        avgRatingCol.setCellValueFactory( new PropertyValueFactory<>("avgRating"));
-        feedbackCountCol.setCellValueFactory( new PropertyValueFactory<>("feedbackCount"));
-        consultationFeeCol.setCellValueFactory(new PropertyValueFactory<>("consultationCount"));
-
-        doctorTableView.setItems(allDoctors);
+        Screens.addColumn(doctorsTV, "Doctor", 220, DoctorPerformance::getDoctorName);
+        Screens.addColumn(doctorsTV, "Avg. Rating", 110, d -> d.getFeedbackCount() == 0 ? "-" : String.format("%.1f", d.getAvgRating()));
+        Screens.addColumn(doctorsTV, "Ratings", 110, DoctorPerformance::getFeedbackCount);
+        Screens.addColumn(doctorsTV, "Visits", 110, DoctorPerformance::getConsultationCount);
+        fromDP.valueProperty().addListener((obs, oldDate, newDate) -> showDoctors());
+        toDP.valueProperty().addListener((obs, oldDate, newDate) -> showDoctors());
+        showDoctors();
     }
 
-    @FXML
-    public void searchReportButton(ActionEvent actionEvent) {
-        String searchText = statusTextField.getText().trim().toLowerCase();
-
-        if (searchText.isEmpty()) {
-            doctorTableView.setItems(allDoctors);
-            return;
+    // Counts visits and patient ratings. Empty dates mean any date.
+    private void showDoctors() {
+        List<Prescription> visits = GenericFileManager.readAll(Prescription.class, "Prescription.bin").stream()
+                .filter(p -> fromDP.getValue() == null || !p.getDate().isBefore(fromDP.getValue()))
+                .filter(p -> toDP.getValue() == null || !p.getDate().isAfter(toDP.getValue())).toList();
+        doctorsTV.getItems().clear();
+        for (User doctor : Accounts.active(Accounts.Role.DOCTOR)) {
+            List<Prescription> own = visits.stream().filter(p -> p.getDoctorId() != null && p.getDoctorId() == doctor.getId()).toList();
+            List<Prescription> rated = own.stream().filter(p -> p.getRating() > 0).toList();
+            double average = rated.stream().mapToInt(Prescription::getRating).average().orElse(0);
+            doctorsTV.getItems().add(new DoctorPerformance(doctor.getName(), average, rated.size(), own.size()));
         }
-
-        ObservableList<DoctorPerformance> filteredList = FXCollections.observableArrayList();
-        for (DoctorPerformance doc : allDoctors) {
-            if (doc.getDoctorName().toLowerCase().contains(searchText)) {
-                filteredList.add(doc);
-            }
-        }
-
-        doctorTableView.setItems(filteredList);
     }
 }

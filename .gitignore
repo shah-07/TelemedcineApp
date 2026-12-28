@@ -41,6 +41,8 @@ build/
 *.bin.unreadable-*
 *.bin.tmp
 
-### Patient and IT Admin accounts ###
-Patient.bin
-ItAdmin.bin
+### App data (the sample files already in the repository stay tracked) ###
+*.bin
+!src/test/resources/*.bin
+backup/
+exports/

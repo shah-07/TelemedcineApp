@@ -1,68 +1,43 @@
 package Tasfia;
 
+import mainpackage.telemedicineapp.Doctor.Doctor;
+import mainpackage.telemedicineapp.telemedicineapp.Accounts;
+import mainpackage.telemedicineapp.telemedicineapp.Logs;
+import mainpackage.telemedicineapp.telemedicineapp.User;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 
 public class DoctorFeeStructureController {
 
     @FXML
-    private TextArea confirmationPreviewTextArea;
+    private ComboBox<User> doctorCB;
     @FXML
-    private TextField doctorNameTextField;
+    private TextField currentFeeTF;
     @FXML
-    private Label feeUpdatedSuccessfullyLabel;
+    private TextField newFeeTF;
     @FXML
-    private TextField newFeeAmountTextField;
-
-    private String doctorName;
-    private double doctorFee;
+    private Label messageLabel;
 
     @FXML
     public void initialize() {
-        feeUpdatedSuccessfullyLabel.setVisible(false); // Label hidden at start
+        currentFeeTF.setEditable(false);
+        doctorCB.getItems().addAll(Accounts.active(Accounts.Role.DOCTOR));
+        doctorCB.valueProperty().addListener((obs, oldDoctor, doctor) -> currentFeeTF.setText(String.valueOf(((Doctor) doctor).getFee())));
     }
 
     @FXML
-    public void updateButtonOnAction(ActionEvent actionEvent) {
-        String name = doctorNameTextField.getText().trim();
-        String feeText = newFeeAmountTextField.getText().trim();
-
-        if (name.isEmpty() || feeText.isEmpty()) {
-            confirmationPreviewTextArea.setText("Please enter doctor name and fee!");
+    public void saveButtonOnAction(ActionEvent actionEvent) {
+        if (doctorCB.getValue() == null || !newFeeTF.getText().matches("[1-9][0-9]{0,5}")) {
+            messageLabel.setText("Please choose a doctor and enter the fee in digits");
             return;
         }
-
-        try {
-            double fee = Double.parseDouble(feeText);
-
-            doctorName = name;
-            doctorFee = fee;
-
-            confirmationPreviewTextArea.setText("Preview:\nDoctor: " + doctorName + "\nFee: " + doctorFee + " BDT");
-            feeUpdatedSuccessfullyLabel.setVisible(false); // Hide success message until confirmed
-
-        } catch (NumberFormatException e) {
-            confirmationPreviewTextArea.setText("Invalid fee amount! Please enter a number.");
-        }
-    }
-
-    @FXML
-    public void confirmFeeAndDoctorButtonOnAction(ActionEvent actionEvent) {
-        if (doctorName != null && !doctorName.isEmpty()) {
-            feeUpdatedSuccessfullyLabel.setText("Fee updated successfully for " + doctorName);
-            feeUpdatedSuccessfullyLabel.setVisible(true);
-
-            // Optionally clear fields
-            doctorNameTextField.clear();
-            newFeeAmountTextField.clear();
-            confirmationPreviewTextArea.clear();
-        } else {
-            confirmationPreviewTextArea.setText("Please update doctor info before confirming!");
-        }
+        Doctor doctor = (Doctor) doctorCB.getValue();
+        doctor.setFee(Double.parseDouble(newFeeTF.getText()));
+        Accounts.setDoctorFee(doctor.getId(), doctor.getFee());
+        Logs.add("Account", "Fee of " + doctor.getName() + " changed to " + doctor.getFee());
+        currentFeeTF.setText(String.valueOf(doctor.getFee()));
+        newFeeTF.clear();
+        messageLabel.setText("Saved. New bookings with " + doctor.getName() + " cost " + doctor.getFee());
     }
 }
-
-

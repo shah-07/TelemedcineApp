@@ -7,6 +7,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import mainpackage.telemedicineapp.telemedicineapp.Accounts;
+import mainpackage.telemedicineapp.telemedicineapp.Logs;
 import mainpackage.telemedicineapp.telemedicineapp.Session;
 import mainpackage.telemedicineapp.telemedicineapp.User;
 
@@ -86,6 +87,7 @@ public class ManageUserAccountViewController {
         if (user == null || !confirmed("Reset password", "Reset the password of " + user.getName() + "? The current password will stop working.")) return;
 
         ProfileCreateForUserViewController.showNewPassword("Password reset for " + user.getName(), Accounts.resetPassword(user.getId()));
+        Logs.add("Account", "Password reset for " + user.getName());
         successMessageLabel.setText("Password reset for " + user.getName());
         showUsers();
     }
@@ -99,6 +101,7 @@ public class ManageUserAccountViewController {
 
         try {
             Accounts.setTurnedOff(user.getId(), turnOff, Session.getAdmin().getId());
+            Logs.add("Account", user.getName() + (turnOff ? " turned off" : " turned on"));
             successMessageLabel.setText(user.getName() + (turnOff ? " is now turned off" : " is now active"));
         } catch (IllegalArgumentException e) {
             errorMessageLabel.setText(e.getMessage());

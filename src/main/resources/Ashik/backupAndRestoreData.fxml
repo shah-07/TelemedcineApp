@@ -1,29 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.*?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Ashik.BackupAndRestoreDataController">
+<AnchorPane prefHeight="300.0" prefWidth="650.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Ashik.BackupAndRestoreDataController">
    <children>
-      <Label layoutX="171.0" layoutY="24.0" text="Backup and Restore System ">
+      <Label layoutX="20.0" layoutY="18.0" text="Backup and Restore">
          <font>
-            <Font size="20.0" />
+            <Font name="System Bold" size="20.0" />
          </font>
       </Label>
-      <Label layoutX="47.0" layoutY="70.0" text="Last Backup " />
-      <TextField fx:id="lastBackupTextField" layoutX="141.0" layoutY="66.0" />
-      <Button layoutX="87.0" layoutY="121.0" mnemonicParsing="false" onAction="#startBackupButtonOnAction" text="Start Backup " />
-      <Button layoutX="196.0" layoutY="121.0" mnemonicParsing="false" onAction="#restoreBackupButtonOnAction" text="Restore Backup" />
-      <Label fx:id="confirmLabel" layoutX="71.0" layoutY="190.0" prefHeight="21.0" prefWidth="250.0" text="Are you sure you want to continue ?">
-         <font>
-            <Font size="15.0" />
-         </font>
-      </Label>
-      <Button layoutX="104.0" layoutY="233.0" mnemonicParsing="false" onAction="#confirmButtonOnAction" text="Confirm" />
-      <Button layoutX="219.0" layoutY="233.0" mnemonicParsing="false" onAction="#cancelButtonOnAction" text="Cancel" />
-      <Label fx:id="statusLabel" layoutX="121.0" layoutY="300.0" prefHeight="42.0" prefWidth="306.0" text="Label" />
+      <Label layoutX="20.0" layoutY="74.0" text="Last backup:" />
+      <TextField fx:id="lastBackupTF" layoutX="150.0" layoutY="70.0" prefWidth="220.0" />
+      <Button layoutX="150.0" layoutY="115.0" mnemonicParsing="false" onAction="#backupButtonOnAction" prefHeight="30.0" prefWidth="130.0" text="Back Up Now" />
+      <Button layoutX="295.0" layoutY="115.0" mnemonicParsing="false" onAction="#restoreButtonOnAction" prefHeight="30.0" prefWidth="110.0" text="Restore" />
+      <Label fx:id="messageLabel" layoutX="20.0" layoutY="170.0" prefWidth="600.0" wrapText="true" />
    </children>
 </AnchorPane>

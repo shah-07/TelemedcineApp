@@ -1,69 +1,54 @@
 package Ashik;
 
-import javafx.collections.FXCollections;
+import mainpackage.telemedicineapp.telemedicineapp.Accounts;
+import mainpackage.telemedicineapp.telemedicineapp.Logs;
+import mainpackage.telemedicineapp.telemedicineapp.Permissions;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
+import javafx.scene.control.*;
 
 public class AccessControlSettingsViewController {
 
     @FXML
-    private CheckBox othersCheckBox;
-    @FXML
-    private Label successfulLabel;
+    private ComboBox<String> roleCB;
     @FXML
     private CheckBox viewReportCheckBox;
     @FXML
-    private CheckBox accessPatientInformationCheckBox;
-    @FXML
     private CheckBox editReportCheckBox;
     @FXML
-    private CheckBox symptomCheckerCheckBox;
+    private CheckBox patientInformationCheckBox;
     @FXML
     private CheckBox viewPrescriptionCheckBox;
     @FXML
-    private ComboBox<String> roleComboBox;
+    private CheckBox symptomCheckerCheckBox;
+    @FXML
+    private Label messageLabel;
 
     @FXML
     public void initialize() {
-        roleComboBox.getItems().addAll("Doctor", "Lab Technician", "Pharmacist", "Patient", "CEO", "Accountant", "Guest User");
+        roleCB.getItems().add(Permissions.GUEST);
+        for (Accounts.Role role : Accounts.Role.values()) {
+            if (role != Accounts.Role.IT_ADMIN) roleCB.getItems().add(role.toString());
+        }
+        roleCB.valueProperty().addListener((obs, oldRole, role) -> {
+            AccessControlSettingsView settings = Permissions.forRole(role);
+            viewReportCheckBox.setSelected(settings.isCanViewReport());
+            editReportCheckBox.setSelected(settings.isCanEditReport());
+            patientInformationCheckBox.setSelected(settings.isCanAccessPatientInformation());
+            viewPrescriptionCheckBox.setSelected(settings.isCanViewPrescription());
+            symptomCheckerCheckBox.setSelected(settings.isCanUseSymptomChecker());
+        });
     }
 
     @FXML
     public void saveChangesButtonOnAction(ActionEvent actionEvent) {
-        String selectedRole = roleComboBox.getValue();
-        if (selectedRole == null) {
-            successfulLabel.setText("Please select a role");
+        if (roleCB.getValue() == null) {
+            messageLabel.setText("Please choose a role");
             return;
         }
-
-        AccessControlSettingsView settings = new AccessControlSettingsView(
-                selectedRole,
-                viewReportCheckBox.isSelected(),
-                accessPatientInformationCheckBox.isSelected(),
-                symptomCheckerCheckBox.isSelected(),
-                editReportCheckBox.isSelected(),
-                viewPrescriptionCheckBox.isSelected(),
-                othersCheckBox.isSelected()
-        );
-
-        boolean success = savePermissionsToDatabase(settings);
-
-        if (success) {
-            successfulLabel.setText("Access control setting updated successfully");
-        } else {
-            successfulLabel.setText("Failed to update access control setting");
-        }
-    }
-
-    private boolean savePermissionsToDatabase(AccessControlSettingsView settings) {
-        System.out.println("Saving settings for role: " + settings.getRole());
-        return true;
+        Permissions.save(new AccessControlSettingsView(roleCB.getValue(), viewReportCheckBox.isSelected(), patientInformationCheckBox.isSelected(),
+                symptomCheckerCheckBox.isSelected(), editReportCheckBox.isSelected(), viewPrescriptionCheckBox.isSelected()));
+        Logs.add("Account", "Access of " + roleCB.getValue() + " changed");
+        messageLabel.setText("Saved for " + roleCB.getValue());
     }
 }
-
-
-
-

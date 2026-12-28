@@ -3,24 +3,24 @@ package Ashik;
 import java.io.Serializable;
 
 public class AccessControlSettingsView implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private String role;
     private boolean canViewReport;
     private boolean canAccessPatientInformation;
     private boolean canUseSymptomChecker;
     private boolean canEditReport;
     private boolean canViewPrescription;
-    private boolean others;
 
     public AccessControlSettingsView(String role, boolean canViewReport, boolean canAccessPatientInformation,
                                      boolean canUseSymptomChecker, boolean canEditReport,
-                                     boolean canViewPrescription, boolean others) {
+                                     boolean canViewPrescription) {
         this.role = role;
         this.canViewReport = canViewReport;
         this.canAccessPatientInformation = canAccessPatientInformation;
         this.canUseSymptomChecker = canUseSymptomChecker;
         this.canEditReport = canEditReport;
         this.canViewPrescription = canViewPrescription;
-        this.others = others;
     }
 
     // Getters and setters
@@ -42,6 +42,4 @@ public class AccessControlSettingsView implements Serializable {
     public boolean isCanViewPrescription() { return canViewPrescription; }
     public void setCanViewPrescription(boolean canViewPrescription) { this.canViewPrescription = canViewPrescription; }
 
-    public boolean isOthers() { return others; }
-    public void setOthers(boolean others) { this.others = others; }
 }

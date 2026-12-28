@@ -1,5 +1,7 @@
 package mainpackage.telemedicineapp.LabTechnician;
 
+import mainpackage.telemedicineapp.telemedicineapp.Permissions;
+import Ashik.AccessControlSettingsView;
 import mainpackage.telemedicineapp.telemedicineapp.Session;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
@@ -113,6 +115,7 @@ public class LabTechnicianDashboardController
 
     @javafx.fxml.FXML
     public void completedLabTestsButtonOA(ActionEvent actionEvent) throws IOException{
+        if (!Permissions.check(AccessControlSettingsView::isCanViewReport)) return;
 
         Node node = FXMLLoader.load(getClass().getResource("/mainpackage/telemedicineapp/LabTechnician/completedTestsView.fxml"));
         anchorPaneForPartialWindow.getChildren().setAll(node);
@@ -121,6 +124,7 @@ public class LabTechnicianDashboardController
 
     @javafx.fxml.FXML
     public void generateReportButtonOA(ActionEvent actionEvent) throws IOException{
+        if (!Permissions.check(AccessControlSettingsView::isCanViewReport)) return;
 
         Node node = FXMLLoader.load(getClass().getResource("/mainpackage/telemedicineapp/LabTechnician/generateReportView.fxml"));
         anchorPaneForPartialWindow.getChildren().setAll(node);
@@ -153,6 +157,7 @@ public class LabTechnicianDashboardController
 
     @javafx.fxml.FXML
     public void labTestRequestButtonOA(ActionEvent actionEvent) throws IOException{
+        if (!Permissions.check(AccessControlSettingsView::isCanAccessPatientInformation)) return;
 
         Node node = FXMLLoader.load(getClass().getResource("/mainpackage/telemedicineapp/LabTechnician/labTestRequestView.fxml"));
         anchorPaneForPartialWindow.getChildren().setAll(node);
@@ -178,6 +183,7 @@ public class LabTechnicianDashboardController
 
     @javafx.fxml.FXML
     public void markTestsAsSeenButtonOA(ActionEvent actionEvent) throws IOException{
+        if (!Permissions.check(AccessControlSettingsView::isCanEditReport)) return;
 
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/mainpackage/telemedicineapp/LabTechnician/markAsCompleteView.fxml"));
         Parent root = loader.load();

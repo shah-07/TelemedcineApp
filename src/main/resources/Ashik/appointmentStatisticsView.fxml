@@ -1,35 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.chart.BarChart?>
-<?import javafx.scene.chart.CategoryAxis?>
-<?import javafx.scene.chart.NumberAxis?>
-<?import javafx.scene.chart.PieChart?>
-<?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextField?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="486.0" prefWidth="661.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Ashik.AppointmentStatisticsViewController">
+<AnchorPane prefHeight="480.0" prefWidth="650.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Ashik.AppointmentStatisticsViewController">
    <children>
-      <Label layoutX="206.0" layoutY="21.0" text="Appointment Statistics">
+      <Label layoutX="20.0" layoutY="18.0" text="Appointment Statistics">
          <font>
-            <Font size="20.0" />
+            <Font name="System Bold" size="20.0" />
          </font>
       </Label>
-      <Label layoutX="37.0" layoutY="80.0" text="View Stats" />
-      <ComboBox fx:id="statsComboBox" layoutX="107.0" layoutY="76.0" prefWidth="150.0" />
-      <Label layoutX="28.0" layoutY="129.0" text="Total Appointments" />
-      <TextField fx:id="totalAppointmentTextField" layoutX="157.0" layoutY="125.0" />
-      <PieChart layoutX="40.0" layoutY="177.0" prefHeight="179.0" prefWidth="290.0" title="Daily appointments distribution" />
-      <BarChart layoutX="343.0" layoutY="207.0" prefHeight="229.0" prefWidth="290.0" title="Weekly Comparison Chart ">
-        <xAxis>
-          <CategoryAxis side="BOTTOM" />
-        </xAxis>
-        <yAxis>
-          <NumberAxis side="LEFT" />
-        </yAxis>
+      <Label layoutX="20.0" layoutY="64.0" text="Show:" />
+      <ComboBox fx:id="periodCB" layoutX="150.0" layoutY="60.0" prefWidth="150.0" />
+      <Label layoutX="330.0" layoutY="64.0" text="Total:" />
+      <TextField fx:id="totalTF" layoutX="460.0" layoutY="60.0" prefWidth="100.0" />
+      <PieChart fx:id="statusChart" animated="false" layoutX="10.0" layoutY="110.0" prefHeight="350.0" prefWidth="310.0" title="By status" />
+      <BarChart fx:id="doctorChart" animated="false" layoutX="325.0" layoutY="110.0" legendVisible="false" prefHeight="350.0" prefWidth="315.0" title="By doctor">
+         <xAxis><CategoryAxis side="BOTTOM" /></xAxis>
+         <yAxis><NumberAxis side="LEFT" /></yAxis>
       </BarChart>
-      <Label layoutX="18.0" layoutY="428.0" prefHeight="30.0" prefWidth="349.0" text="Successfull message" />
    </children>
 </AnchorPane>

@@ -1,7 +1,10 @@
 package mainpackage.telemedicineapp.telemedicineapp;
 
+import Ashik.CEODashboard;
 import Ashik.ItAdminDashboard;
 import Imtia.Patient;
+import Imtia.Pharmacist;
+import Tasfia.Accountant;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import mainpackage.telemedicineapp.Doctor.Doctor;
@@ -18,9 +21,12 @@ public class Accounts {
     private static final int MIN_PASSWORD_LENGTH = 6;
     private static final String TEMPORARY_CHARACTERS = "abcdefghjkmnpqrstuvwxyz23456789"; // no look-alikes such as l and 1
 
-    // Each role has its own number of digits in the ID, so an ID also tells us the role
+    // Each role has its own range of IDs, so an ID also tells us the role
     public enum Role {
-        IT_ADMIN("IT Admin", "ItAdmin.bin", ItAdminDashboard.class, 101, 999),
+        IT_ADMIN("IT Admin", "ItAdmin.bin", ItAdminDashboard.class, 101, 199),
+        PHARMACIST("Pharmacist", "Pharmacist.bin", Pharmacist.class, 201, 299),
+        ACCOUNTANT("Accountant", "Accountant.bin", Accountant.class, 301, 399),
+        CEO("CEO", "CEO.bin", CEODashboard.class, 401, 499),
         DOCTOR("Doctor", "Doctor.bin", Doctor.class, 1001, 9999),
         LAB_TECHNICIAN("Lab Technician", "LabTechnician.bin", LabTechnician.class, 10001, 99999),
         PATIENT("Patient", "Patient.bin", Patient.class, 100001, 999999);
@@ -101,6 +107,9 @@ public class Accounts {
             case DOCTOR -> new Doctor(name.trim(), id, hash, dateOfBirth, detail.trim());
             case LAB_TECHNICIAN -> new LabTechnician(name.trim(), id, hash, dateOfBirth, detail.trim());
             case IT_ADMIN -> new ItAdminDashboard(name.trim(), id, hash, dateOfBirth, detail.trim());
+            case PHARMACIST -> new Pharmacist(name.trim(), id, hash, dateOfBirth, detail.trim());
+            case ACCOUNTANT -> new Accountant(name.trim(), id, hash, dateOfBirth, detail.trim());
+            case CEO -> new CEODashboard(name.trim(), id, hash, dateOfBirth, detail.trim());
             case PATIENT -> throw new IllegalArgumentException("Patients sign up themselves");
         };
         user.setMustChangePassword(true);
@@ -135,6 +144,17 @@ public class Accounts {
         ObservableList<User> users = loadWith(id);
         find(users, id).setTurnedOff(turnedOff);
         save(Role.of(id), users);
+    }
+
+    public static void setDoctorFee(int id, double fee) {
+        ObservableList<User> doctors = load(Role.DOCTOR);
+        ((Doctor) find(doctors, id)).setFee(fee);
+        save(Role.DOCTOR, doctors);
+    }
+
+    // People who can log in, of one role
+    public static List<User> active(Role role) {
+        return load(role).stream().filter(u -> !u.isTurnedOff()).toList();
     }
 
     // Staff passwords used to be saved as plain text. This hashes any that still are.
