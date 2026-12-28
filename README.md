@@ -73,6 +73,6 @@ mvn test
 
 ## Team
 
-[shah-07](https://github.com/shah-07), [imtia66](https://github.com/imtia66), [ashik-tac](https://github.com/ashik-tac), [sabiha--tasfia](https://github.com/sabiha--tasfia)
+[shah-07](https://github.com/shah-07), [Imtia66](https://github.com/Imtia66), [ashik-tac](https://github.com/ashik-tac), [sabiha-tasfia](https://github.com/sabiha-tasfia)
 
 This is a study project with made-up data. Do not use it for real patients.
