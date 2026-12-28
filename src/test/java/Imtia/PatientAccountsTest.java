@@ -1,6 +1,7 @@
 package Imtia;
 
 import mainpackage.telemedicineapp.Doctor.GenericFileManager;
+import mainpackage.telemedicineapp.telemedicineapp.Accounts;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -30,17 +31,17 @@ class PatientAccountsTest {
         assertEquals(100001, first.getId());
         assertEquals(100002, second.getId());
         assertEquals("Rina", first.getName());
-        assertEquals("Karim", PatientAccounts.logIn(100002, "secret2").getName());
-        assertEquals("Female", PatientAccounts.logIn(100001, "secret1").getGender());
+        assertEquals("Karim", Accounts.logIn(100002, "secret2").getName());
+        assertEquals("Female", ((Patient) Accounts.logIn(100001, "secret1")).getGender());
     }
 
     @Test
     void wrongPasswordOrUnknownIdIsRefused() {
         PatientAccounts.signUp("Rina", BIRTHDAY, "Female", "secret1");
 
-        assertNull(PatientAccounts.logIn(100001, "secret2"));
-        assertNull(PatientAccounts.logIn(100001, ""));
-        assertNull(PatientAccounts.logIn(100099, "secret1"));
+        assertNull(Accounts.logIn(100001, "secret2"));
+        assertNull(Accounts.logIn(100001, ""));
+        assertNull(Accounts.logIn(100099, "secret1"));
     }
 
     @Test

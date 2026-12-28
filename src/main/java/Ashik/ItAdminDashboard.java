@@ -5,6 +5,8 @@ import java.io.Serializable;
 import java.time.LocalDate;
 
 public class ItAdminDashboard extends User implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private String position;
 
     public ItAdminDashboard(String name, int id, String password, LocalDate dateOfBirth, String position) {

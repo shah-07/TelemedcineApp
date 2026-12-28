@@ -4,73 +4,71 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.control.Alert;
-import javafx.scene.control.TextField;
+import javafx.scene.control.Label;
+import javafx.scene.layout.AnchorPane;
+import mainpackage.telemedicineapp.telemedicineapp.LoginController;
+import mainpackage.telemedicineapp.telemedicineapp.Session;
 
 import java.io.IOException;
 
 public class ItAdminDashboardController {
 
     @FXML
-    private TextField nameTextField;
+    private Label nameLabel;
+    @FXML
+    private Label idLabel;
+    @FXML
+    private AnchorPane anchorPaneForPartialWindows;
 
     @FXML
     public void initialize() {
-        nameTextField.setText("WELCOME IT ADMIN");
+        nameLabel.setText(Session.getAdmin().getName());
+        idLabel.setText("ID: " + Session.getAdmin().getId());
     }
 
-
-    @FXML
-    public void createProfileButton(ActionEvent actionEvent) {
-        showInfo("Open 'Create Profile' page for doctors, pharmacists, and lab technicians.");
-    }
-
-    @FXML
-    public void accountStatusButton(ActionEvent actionEvent) {
-        showInfo("Open 'User Account Status' management page.");
+    private void open(String fxmlFile) throws IOException {
+        Node node = FXMLLoader.load(getClass().getResource("/Ashik/" + fxmlFile));
+        anchorPaneForPartialWindows.getChildren().setAll(node);
     }
 
     @FXML
-    public void faqButton(ActionEvent actionEvent) {
-        showInfo("Open 'Reply to FAQs' page.");
+    public void createProfileButton(ActionEvent actionEvent) throws IOException {
+        open("profileCreateForUserView.fxml");
+    }
+
+    // Passwords are reset from the same list, so both buttons open it
+    @FXML
+    public void accountStatusButton(ActionEvent actionEvent) throws IOException {
+        open("manageUserAccountView.fxml");
     }
 
     @FXML
-    public void accessControllerButton(ActionEvent actionEvent) {
-        showInfo("Open 'Access Control Settings' page.");
+    public void faqButton(ActionEvent actionEvent) throws IOException {
+        open("replyFAQ'sView.fxml");
     }
 
     @FXML
-    public void systemPerformanceButton(ActionEvent actionEvent) {
-        showInfo("Open 'System Performance and Uptime' dashboard.");
+    public void accessControllerButton(ActionEvent actionEvent) throws IOException {
+        open("accessControlSettingsView.fxml");
     }
 
     @FXML
-    public void resetPasswordButton(ActionEvent actionEvent) {
-        showInfo("Open 'Reset User Password' page.");
+    public void systemPerformanceButton(ActionEvent actionEvent) throws IOException {
+        open("systemPerformanceView.fxml");
     }
 
     @FXML
-    public void systemDataButton(ActionEvent actionEvent) {
-        showInfo("Open 'Backup and Restore System Data' page.");
+    public void systemDataButton(ActionEvent actionEvent) throws IOException {
+        open("backupAndRestoreData.fxml");
     }
 
     @FXML
-    public void systemLogsButton(ActionEvent actionEvent) {
-        showInfo("Open 'View and Export System Logs' page.");
+    public void systemLogsButton(ActionEvent actionEvent) throws IOException {
+        open("viewAndExportSystemLogsView.fxml");
     }
 
     @FXML
     public void logOutButtonOnAction(ActionEvent actionEvent) throws IOException {
-        Parent root = FXMLLoader.load(getClass().getResource("/mainpackage.telemedicineapp/loginView.fxml"));
-        ((Node) actionEvent.getSource()).getScene().setRoot(root);
-    }
-
-    private void showInfo(String message) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
+        LoginController.showLogin(anchorPaneForPartialWindows.getScene(), "");
     }
 }

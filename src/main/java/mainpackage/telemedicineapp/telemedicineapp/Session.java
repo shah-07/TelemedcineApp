@@ -1,5 +1,6 @@
 package mainpackage.telemedicineapp.telemedicineapp;
 
+import Ashik.ItAdminDashboard;
 import Imtia.Patient;
 import mainpackage.telemedicineapp.Doctor.Doctor;
 
@@ -21,6 +22,10 @@ public class Session {
 
     public static Doctor getDoctor() {
         return user instanceof Doctor doctor ? doctor : null;
+    }
+
+    public static ItAdminDashboard getAdmin() {
+        return user instanceof ItAdminDashboard admin ? admin : null;
     }
 
     // Older records have no doctor. They stay visible to every doctor, so nothing disappears.

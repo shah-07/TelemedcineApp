@@ -41,5 +41,6 @@ build/
 *.bin.unreadable-*
 *.bin.tmp
 
-### Patient accounts ###
+### Patient and IT Admin accounts ###
 Patient.bin
+ItAdmin.bin

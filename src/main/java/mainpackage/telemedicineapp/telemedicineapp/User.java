@@ -9,12 +9,29 @@ public abstract class User implements Serializable {
     private String password;
     private final int id;
     private final LocalDate dateOfBirth;
+    private boolean turnedOff, mustChangePassword; // both false on accounts saved before these existed
 
     public User(String name, int id, String password, LocalDate dateOfBirth) {
         this.name = name;
         this.id = id;
         this.password = password;
         this.dateOfBirth = dateOfBirth;
+    }
+
+    public boolean isTurnedOff() {
+        return turnedOff;
+    }
+
+    public void setTurnedOff(boolean turnedOff) {
+        this.turnedOff = turnedOff;
+    }
+
+    public boolean mustChangePassword() {
+        return mustChangePassword;
+    }
+
+    public void setMustChangePassword(boolean mustChangePassword) {
+        this.mustChangePassword = mustChangePassword;
     }
 
     public LocalDate getDateOfBirth() {

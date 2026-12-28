@@ -39,7 +39,7 @@ public class PatientCreateAppointmentController
                 return null; // the list is not editable
             }
         });
-        doctorCB.setItems(GenericFileManager.readAll(Doctor.class, "Doctor.bin"));
+        doctorCB.setItems(GenericFileManager.readAll(Doctor.class, "Doctor.bin").filtered(doctor -> !doctor.isTurnedOff()));
         doctorCB.valueProperty().addListener((obs, oldValue, newValue) -> showFreeTimes());
         dateDP.valueProperty().addListener((obs, oldValue, newValue) -> showFreeTimes());
     }

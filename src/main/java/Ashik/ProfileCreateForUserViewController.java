@@ -1,130 +1,63 @@
 package Ashik;
 
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.scene.control.cell.PropertyValueFactory;
+import mainpackage.telemedicineapp.telemedicineapp.Accounts;
+import mainpackage.telemedicineapp.telemedicineapp.Accounts.Role;
 
 public class ProfileCreateForUserViewController {
 
     @FXML
-    private Label successfulLabel;
-    @FXML
-    private TextField emailTextField;
+    private ComboBox<Role> roleComboBox;
     @FXML
     private TextField nameTextField;
     @FXML
-    private ComboBox<String> roleComboBox;
+    private DatePicker dateOfBirthDP;
     @FXML
-    private TableColumn<ProfileCreateForUserView, Double> feesCol;
+    private Label detailLabel;
     @FXML
-    private TextField liscenceTextField;
+    private TextField detailTextField;
     @FXML
-    private TextField numberTextField;
+    private Label successMessageLabel;
     @FXML
-    private TextField feesTextField;
-    @FXML
-    private TableColumn<ProfileCreateForUserView, String> nameCol;
-    @FXML
-    private TableColumn<ProfileCreateForUserView, String> emailCol;
-    @FXML
-    private ComboBox<String> specialistComboBox;
-    @FXML
-    private TableColumn<ProfileCreateForUserView, String> roleCol;
-    @FXML
-    private TableColumn<ProfileCreateForUserView, String> specialistCol;
-    @FXML
-    private TableView<ProfileCreateForUserView> createProfileforUserTableView;
-    @FXML
-    private ComboBox<String> statusComboBox;
-
-    private ObservableList<ProfileCreateForUserView> pendingRequests;
-    @FXML
-    private TableColumn<ProfileCreateForUserView, String> statusCol;
+    private Label errorMessageLabel;
 
     @FXML
     public void initialize() {
-        // Table column setup
-        nameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
-        emailCol.setCellValueFactory(new PropertyValueFactory<>("email"));
-        roleCol.setCellValueFactory(new PropertyValueFactory<>("role"));
-        specialistCol.setCellValueFactory(new PropertyValueFactory<>("specialist"));
-        feesCol.setCellValueFactory(new PropertyValueFactory<>("fees"));
-        statusCol.setCellValueFactory(new PropertyValueFactory<>("status"));
-
-        // Role and specialist options
-        roleComboBox.getItems().addAll("Doctor", "Pharmacist", "Lab Technician");
-        specialistComboBox.getItems().addAll("Cardiologist", "Dermatologist", "Pathologist");
-
-        // Status options
-        statusComboBox.getItems().addAll("Pending", "Approved", "Rejected");
-        statusComboBox.setValue("Pending");
-
-        // Dummy data
-        pendingRequests = FXCollections.observableArrayList(
-                new ProfileCreateForUserView ( "Dr. John", "john@mail.com", "Doctor", "Cardiologist", 500, "Pending"),
-                new ProfileCreateForUserView("Alex", "alex@mail.com", "Pharmacist", null, 0, "Pending")
-        );
-        createProfileforUserTableView.setItems(pendingRequests);
+        roleComboBox.getItems().addAll(Role.DOCTOR, Role.LAB_TECHNICIAN, Role.IT_ADMIN);
+        roleComboBox.valueProperty().addListener((obs, oldValue, newValue) ->
+                detailLabel.setText(newValue == Role.DOCTOR ? "Specialization:" : "Position:"));
     }
 
     @FXML
     public void createProfileButtonOnAction(ActionEvent actionEvent) {
-        String name = nameTextField.getText();
-        String email = emailTextField.getText();
-        String role = roleComboBox.getValue();
-        String specialist = specialistComboBox.getValue();
-        String status = statusComboBox.getValue();
-        double fees = 0;
-
-        if (name.isEmpty() || email.isEmpty() || role == null || status == null) {
-            successfulLabel.setText("Please fill all required fields");
+        successMessageLabel.setText("");
+        errorMessageLabel.setText("");
+        Accounts.NewPassword account;
+        try {
+            account = Accounts.create(roleComboBox.getValue(), nameTextField.getText(), dateOfBirthDP.getValue(), detailTextField.getText());
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            errorMessageLabel.setText(e.getMessage());
             return;
         }
 
-        if ("Doctor".equals(role)) {
-            if (specialist == null || liscenceTextField.getText().isEmpty() || numberTextField.getText().isEmpty()) {
-                successfulLabel.setText("Please provide all doctor details");
-                return;
-            }
-            try {
-                fees = Double.parseDouble(feesTextField.getText());
-            } catch (NumberFormatException e) {
-                successfulLabel.setText("Invalid fees value");
-                return;
-            }
-        }
-
-        ProfileCreateForUserView newProfile =
-                new ProfileCreateForUserView(name, email, role, specialist, (int) fees, status);
-        pendingRequests.add(newProfile);
-        createProfileforUserTableView.refresh();
-        successfulLabel.setText("Profile request created successfully for " + role);
+        showNewPassword("Account created for " + nameTextField.getText().trim(), account);
+        successMessageLabel.setText("Account " + account.id() + " created for " + nameTextField.getText().trim());
+        nameTextField.clear();
+        dateOfBirthDP.setValue(null);
+        detailTextField.clear();
     }
 
-    @Deprecated
-    public void approveUser(ActionEvent actionEvent) {
-        ProfileCreateForUserView selected = createProfileforUserTableView.getSelectionModel().getSelectedItem();
-        if (selected == null) {
-            successfulLabel.setText("Select a user to approve");
-            return;
-        }
-        selected.setStatus("Approved");
-        createProfileforUserTableView.refresh();
-        successfulLabel.setText("User approved successfully");
-    }
-
-    @Deprecated
-    public void rejectUser(ActionEvent actionEvent) {
-        ProfileCreateForUserView selected = createProfileforUserTableView.getSelectionModel().getSelectedItem();
-        if (selected == null) {
-            successfulLabel.setText("Select a user to reject");
-            return;
-        }
-        selected.setStatus("Rejected");
-        createProfileforUserTableView.refresh();
-        successfulLabel.setText("User rejected successfully");
+    // The temporary password is shown only here. It is in a text field so it can be copied.
+    static void showNewPassword(String header, Accounts.NewPassword account) {
+        TextField passwordTextField = new TextField(account.password());
+        passwordTextField.setEditable(false);
+        Alert alert = new Alert(Alert.AlertType.INFORMATION, "ID: " + account.id()
+                + "\nGive this person their ID and the temporary password below. It is not shown again. They choose their own at the next login.");
+        alert.setHeaderText(header);
+        alert.getDialogPane().setExpandableContent(passwordTextField);
+        alert.getDialogPane().setExpanded(true);
+        alert.showAndWait();
     }
 }

@@ -19,10 +19,15 @@ public class Passwords {
     }
 
     public static boolean matches(String password, String storedHash) {
+        if (!isHash(storedHash)) return false;
         String[] parts = storedHash.split(":");
         byte[] salt = Base64.getDecoder().decode(parts[1]);
         byte[] expected = Base64.getDecoder().decode(parts[2]);
         return MessageDigest.isEqual(expected, derive(password, salt, Integer.parseInt(parts[0])));
+    }
+
+    public static boolean isHash(String text) {
+        return text.matches("[0-9]+:[A-Za-z0-9+/=]{24}:[A-Za-z0-9+/=]{44}");
     }
 
     private static byte[] derive(String password, byte[] salt, int iterations) {
