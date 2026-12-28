@@ -1,7 +1,6 @@
 package mainpackage.telemedicineapp.telemedicineapp;
 
-import mainpackage.telemedicineapp.Doctor.GenericFileManager;
-
+import mainpackage.telemedicineapp.SahParan.Doctor.GenericFileManager;
 import java.io.IOException;
 import java.nio.file.*;
 import java.time.*;

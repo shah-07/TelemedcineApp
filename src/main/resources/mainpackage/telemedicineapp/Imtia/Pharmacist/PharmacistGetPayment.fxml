@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" prefHeight="650.0" prefWidth="770.0" fx:controller="mainpackage.telemedicineapp.Imtia.Pharmacist.PharmacistGetPaymentController">
+   <children>
+      <Label layoutX="20.0" layoutY="18.0" text="Pending Medicine Bills">
+         <font>
+            <Font name="System Bold" size="20.0"/>
+         </font>
+      </Label>
+      <Label layoutX="20.0" layoutY="568.0" text="Reminder:"/>
+      <TextField fx:id="textTF" layoutX="150.0" layoutY="564.0" prefWidth="280.0"/>
+      <TableView fx:id="billsTV" layoutX="20.0" layoutY="60.0" prefHeight="489.0" prefWidth="730.0"/>
+      <Button layoutX="445.0" layoutY="562.0" mnemonicParsing="false" onAction="#sendOA" prefHeight="30.0" prefWidth="100.0" text="Send"/>
+      <Label fx:id="messageLabel" layoutX="150.0" layoutY="604.0" prefWidth="420.0" wrapText="true"/>
+   </children>
+</AnchorPane>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" prefHeight="650.0" prefWidth="770.0" fx:controller="mainpackage.telemedicineapp.Ashik.ITAdmin.SystemPerformanceViewController">
+   <children>
+      <Label layoutX="20.0" layoutY="18.0" text="System Performance">
+         <font>
+            <Font name="System Bold" size="20.0"/>
+         </font>
+      </Label>
+      <Label layoutX="20.0" layoutY="64.0" text="Running for:"/>
+      <TextField fx:id="uptimeTF" layoutX="150.0" layoutY="60.0" prefWidth="160.0"/>
+      <Label layoutX="20.0" layoutY="100.0" text="Memory used:"/>
+      <TextField fx:id="memoryTF" layoutX="150.0" layoutY="96.0" prefWidth="160.0"/>
+      <Label layoutX="330.0" layoutY="64.0" text="Active accounts:"/>
+      <TextField fx:id="accountsTF" layoutX="460.0" layoutY="60.0" prefWidth="160.0"/>
+      <Label layoutX="330.0" layoutY="100.0" text="Last updated:"/>
+      <TextField fx:id="updatedTF" layoutX="460.0" layoutY="96.0" prefWidth="160.0"/>
+      <Button layoutX="20.0" layoutY="133.0" mnemonicParsing="false" onAction="#refreshButton" prefHeight="30.0" prefWidth="110.0" text="Refresh"/>
+      <LineChart fx:id="loginChart" animated="false" layoutX="20.0" layoutY="175.0" legendVisible="false" prefHeight="455.0" prefWidth="730.0" title="Logins in the last 7 days">
+         <xAxis><CategoryAxis side="BOTTOM"/></xAxis>
+         <yAxis><NumberAxis side="LEFT"/></yAxis>
+      </LineChart>
+   </children>
+</AnchorPane>

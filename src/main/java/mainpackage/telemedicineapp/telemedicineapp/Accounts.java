@@ -1,15 +1,15 @@
 package mainpackage.telemedicineapp.telemedicineapp;
 
-import Ashik.CEODashboard;
-import Ashik.ItAdminDashboard;
-import Imtia.Patient;
-import Imtia.Pharmacist;
-import Tasfia.Accountant;
+import mainpackage.telemedicineapp.Ashik.CEO.CEODashboard;
+import mainpackage.telemedicineapp.Ashik.ITAdmin.ItAdminDashboard;
+import mainpackage.telemedicineapp.Imtia.Patient.Patient;
+import mainpackage.telemedicineapp.Imtia.Pharmacist.Pharmacist;
+import mainpackage.telemedicineapp.SahParan.Doctor.Doctor;
+import mainpackage.telemedicineapp.SahParan.Doctor.GenericFileManager;
+import mainpackage.telemedicineapp.SahParan.LabTechnician.LabTechnician;
+import mainpackage.telemedicineapp.Tasfia.Accountant.Accountant;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import mainpackage.telemedicineapp.Doctor.Doctor;
-import mainpackage.telemedicineapp.Doctor.GenericFileManager;
-import mainpackage.telemedicineapp.LabTechnician.LabTechnician;
 
 import java.security.SecureRandom;
 import java.time.LocalDate;

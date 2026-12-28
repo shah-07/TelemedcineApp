@@ -1,6 +1,6 @@
 package mainpackage.telemedicineapp.telemedicineapp;
 
-import mainpackage.telemedicineapp.Doctor.DummyObjectCreator;
+import mainpackage.telemedicineapp.SahParan.Doctor.DummyObjectCreator;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
@@ -19,8 +19,8 @@ public class MainApplicationClass extends Application {
             Platform.runLater(() -> new Alert(Alert.AlertType.ERROR,
                     "Please check what you entered. Times should look like 09:00 and numbers should have digits only.").showAndWait());
         });
-        //FXMLLoader fxmlLoader = new FXMLLoader(MainApplicationClass.class.getResource("/mainpackage/telemedicineapp/LabTechnician/labTechnicianDashboardView.fxml"));
-        FXMLLoader fxmlLoader = new FXMLLoader(MainApplicationClass.class.getResource("/mainpackage.telemedicineapp/loginView.fxml"));
+        //FXMLLoader fxmlLoader = new FXMLLoader(MainApplicationClass.class.getResource("/mainpackage/telemedicineapp/SahParan/LabTechnician/labTechnicianDashboardView.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(MainApplicationClass.class.getResource("/mainpackage/telemedicineapp/telemedicineapp/loginView.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
         stage.setTitle("Telemedicine App");
         stage.setScene(scene);

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" prefHeight="650.0" prefWidth="770.0" fx:controller="mainpackage.telemedicineapp.Imtia.Patient.PatientBookTestController">
+   <children>
+      <Label layoutX="20.0" layoutY="18.0" text="Book a Test">
+         <font>
+            <Font name="System Bold" size="20.0"/>
+         </font>
+      </Label>
+      <Label layoutX="20.0" layoutY="64.0" text="Test:"/>
+      <ComboBox fx:id="testTypeCB" layoutX="150.0" layoutY="60.0" prefWidth="190.0"/>
+      <Label layoutX="20.0" layoutY="102.0" text="Date:"/>
+      <DatePicker fx:id="dateDP" layoutX="150.0" layoutY="98.0" prefWidth="190.0"/>
+      <Label layoutX="20.0" layoutY="140.0" text="Time:"/>
+      <ComboBox fx:id="timeCB" layoutX="150.0" layoutY="136.0" prefWidth="190.0"/>
+      <TableView fx:id="testsTV" layoutX="20.0" layoutY="215.0" prefHeight="415.0" prefWidth="730.0"/>
+      <Button layoutX="150.0" layoutY="174.0" mnemonicParsing="false" onAction="#bookButtonOA" prefHeight="30.0" prefWidth="120.0" text="Book Test"/>
+      <Label fx:id="messageLabel" layoutX="290.0" layoutY="180.0" prefWidth="340.0" wrapText="true"/>
+   </children>
+</AnchorPane>

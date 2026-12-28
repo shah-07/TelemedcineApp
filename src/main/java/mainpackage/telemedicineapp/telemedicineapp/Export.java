@@ -1,11 +1,11 @@
 package mainpackage.telemedicineapp.telemedicineapp;
 
-import Ashik.ViewAndExportSystemLogsView;
+import mainpackage.telemedicineapp.Ashik.ITAdmin.ViewAndExportSystemLogsView;
+import mainpackage.telemedicineapp.SahParan.Doctor.GenericFileManager;
 import com.itextpdf.kernel.pdf.PdfDocument;
 import com.itextpdf.kernel.pdf.PdfWriter;
 import com.itextpdf.layout.Document;
 import com.itextpdf.layout.element.Paragraph;
-import mainpackage.telemedicineapp.Doctor.GenericFileManager;
 
 import java.io.IOException;
 import java.nio.file.*;

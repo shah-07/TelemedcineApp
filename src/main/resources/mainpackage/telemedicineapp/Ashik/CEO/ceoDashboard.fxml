@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" prefHeight="650.0" prefWidth="1000.0" fx:controller="mainpackage.telemedicineapp.Ashik.CEO.CeoDashboardController">
+   <children>
+      <Label layoutX="41.0" layoutY="18.0" prefHeight="33.0" prefWidth="220.0" text="CEO Dashboard ">
+         <font>
+            <Font size="18.0"/>
+         </font>
+      </Label>
+      <Label layoutX="28.0" layoutY="59.0" text="Name"/>
+      <TextField fx:id="nameTextField" layoutX="69.0" layoutY="55.0" prefWidth="150.0"/>
+      <Button fx:id="appointmentStatisticsButton" layoutX="10.0" layoutY="107.0" mnemonicParsing="false" onAction="#appointmentStatisticButton" text="Appointment Statistics" prefWidth="208.0" prefHeight="30.0"/>
+      <Button fx:id="activeUserButton" layoutX="10.0" layoutY="147.0" mnemonicParsing="false" onAction="#activeUserButton" text="Active Users" prefWidth="208.0" prefHeight="30.0"/>
+      <Button fx:id="revenueFromCunsultationButton" layoutX="10.0" layoutY="187.0" mnemonicParsing="false" onAction="#revenueButton" text="Revenue From Consultation" prefWidth="208.0" prefHeight="30.0"/>
+      <Button fx:id="doctorsPerfomanceButton" layoutX="10.0" layoutY="227.0" mnemonicParsing="false" onAction="#doctorPerfomanceButton" text="Doctors' Performance" prefWidth="208.0" prefHeight="30.0"/>
+      <Button fx:id="systemAndMajorIssuesButton" layoutX="10.0" layoutY="267.0" mnemonicParsing="false" onAction="#systemandMajorIssuesButton" text="System and Major Issues" prefWidth="208.0" prefHeight="30.0"/>
+      <Button fx:id="alertAndComplaintButton" layoutX="10.0" layoutY="347.0" mnemonicParsing="false" onAction="#alertAndComplaintButton" text="Alerts and Complaints" prefWidth="208.0" prefHeight="30.0"/>
+      <Button fx:id="auditButton" layoutX="10.0" layoutY="387.0" mnemonicParsing="false" onAction="#auditButton" text="Audit Logs" prefWidth="208.0" prefHeight="30.0"/>
+      <Button fx:id="growthTrendButton" layoutX="10.0" layoutY="307.0" mnemonicParsing="false" onAction="#growthTrendButton" text="User Growth Trends" prefWidth="208.0" prefHeight="30.0"/>
+      <Line endY="650.0" layoutX="228.0" layoutY="0.0"/>
+      <Button fx:id="logOutButton" layoutX="10.0" layoutY="427.0" mnemonicParsing="false" onAction="#logOutButtonOnAction" text="Log out" prefWidth="208.0" prefHeight="30.0"/>
+   <AnchorPane fx:id="anchorPaneForPartialWindows" layoutX="230.0" layoutY="0.0" prefWidth="770.0" prefHeight="650.0"><children><Label fx:id="welcomeLabel" layoutX="0.0" layoutY="200.0" prefHeight="35.0" prefWidth="770.0" text="WELCOME  CEO" alignment="CENTER">
+         <font>
+            <Font size="24.0"/>
+         </font>
+      </Label>
+      </children></AnchorPane></children>
+</AnchorPane>

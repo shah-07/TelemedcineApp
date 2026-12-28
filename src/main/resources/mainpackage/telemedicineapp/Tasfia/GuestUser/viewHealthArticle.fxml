@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" prefHeight="650.0" prefWidth="770.0" fx:controller="mainpackage.telemedicineapp.Tasfia.GuestUser.ViewHealthArticleController">
+   <children>
+      <Label layoutX="0.0" layoutY="24.0" prefHeight="35.0" prefWidth="770.0" text="Health Articles or FAQs" alignment="CENTER">
+         <font>
+            <Font size="24.0"/>
+         </font>
+      </Label>
+      <TextField fx:id="searchTextField" layoutX="87.0" layoutY="91.0" promptText="Search Article"/>
+      <TableView fx:id="listOfArticleTableView" layoutX="138.0" layoutY="246.0" prefHeight="384.0" prefWidth="463.0">
+        <columns>
+          <TableColumn fx:id="listOfArticleTableCol" prefWidth="462.0" text="Display list of articles"/>
+          <TableColumn minWidth="0.0" prefWidth="0.0" text="C2"/>
+        </columns>
+      </TableView>
+      <Button layoutX="349.0" layoutY="162.0" mnemonicParsing="false" onAction="#readMoreButtonOnAction" text="Read More"/>
+      <TextArea fx:id="shortDescriptionTextArea" layoutX="349.0" layoutY="86.0" prefHeight="60.0" prefWidth="200.0" promptText="Show Short Description" wrapText="true"/>
+      <Button layoutX="349.0" layoutY="203.0" mnemonicParsing="false" onAction="#shareButtonOnAction" text="Share / Bookmark"/>
+   </children>
+</AnchorPane>

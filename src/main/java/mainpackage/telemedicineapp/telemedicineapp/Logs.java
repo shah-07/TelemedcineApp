@@ -1,8 +1,8 @@
 package mainpackage.telemedicineapp.telemedicineapp;
 
-import Ashik.ViewAndExportSystemLogsView;
+import mainpackage.telemedicineapp.Ashik.ITAdmin.ViewAndExportSystemLogsView;
+import mainpackage.telemedicineapp.SahParan.Doctor.GenericFileManager;
 import javafx.collections.ObservableList;
-import mainpackage.telemedicineapp.Doctor.GenericFileManager;
 
 import java.time.LocalDate;
 import java.util.List;

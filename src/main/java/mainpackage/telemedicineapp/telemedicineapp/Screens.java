@@ -2,11 +2,10 @@ package mainpackage.telemedicineapp.telemedicineapp;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
+import javafx.scene.Node;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
-import javafx.stage.Stage;
+import javafx.scene.layout.AnchorPane;
 
 import java.io.IOException;
 import java.util.function.Function;
@@ -14,13 +13,10 @@ import java.util.function.Function;
 // Small helpers used by many screens
 public class Screens {
 
-    // Opens a screen in its own window. Close the window to go back to the dashboard.
-    public static void open(String fxmlFile, String title) throws IOException {
-        Parent root = FXMLLoader.load(Screens.class.getResource(fxmlFile));
-        Stage stage = new Stage();
-        stage.setTitle(title);
-        stage.setScene(new Scene(root));
-        stage.show();
+    // Shows a screen in the empty area next to the menu of a dashboard
+    public static void show(AnchorPane area, String fxmlFile) throws IOException {
+        Node screen = FXMLLoader.load(Screens.class.getResource(fxmlFile));
+        area.getChildren().setAll(screen);
     }
 
     // Adds a column that shows one value of each record
@@ -32,5 +28,6 @@ public class Screens {
             return new SimpleStringProperty(text == null ? "" : text.toString());
         });
         table.getColumns().add(column);
+        table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN); // fill the whole width
     }
 }

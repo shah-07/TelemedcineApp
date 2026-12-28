@@ -63,13 +63,28 @@ mvn test
 - PDF and CSV files go to `exports/`, and backups go to `backup/`.
 - Files named `*.bin.unreadable-...` are old data files the app could not read. They can be deleted.
 
-| Folder in `src/main/java` | What is in it |
-|---|---|
-| `mainpackage/telemedicineapp/telemedicineapp` | Start, login, accounts, shared helpers |
-| `mainpackage/telemedicineapp/Doctor` and `LabTechnician` | Doctor and lab screens, saving files |
-| `Imtia` | Patient and pharmacist screens |
-| `Tasfia` | Accountant and guest screens, bills |
-| `Ashik` | CEO and IT Admin screens |
+## Folders
+
+`src/main/java` and `src/main/resources` have the same structure:
+
+```
+mainpackage/telemedicineapp
+├── Ashik
+│   ├── CEO
+│   └── ITAdmin
+├── Imtia
+│   ├── Patient
+│   └── Pharmacist
+├── SahParan
+│   ├── Doctor
+│   └── LabTechnician
+├── Tasfia
+│   ├── Accountant
+│   └── GuestUser
+└── telemedicineapp      start, login, accounts and shared helpers
+```
+
+Full pages are 1000 x 650. Screens inside a dashboard are 770 x 650.
 
 ## Team
 
