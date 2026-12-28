@@ -13,6 +13,8 @@ public class Prescription implements Serializable {
     private LocalDate date;
     private LocalTime time;
     private boolean prescribed = false;
+    private Integer doctorId, patientId; // empty on records made before patients had accounts
+    private String doctorName;
 
     public Prescription(String name, String gender, int age, ArrayList<String> medicines, String diagnosis, LocalDate date, LocalTime time, String notes) {
         this.name = name;
@@ -23,6 +25,30 @@ public class Prescription implements Serializable {
         this.date = date;
         this.time = time;
         this.notes = notes;
+    }
+
+    public Integer getDoctorId() {
+        return doctorId;
+    }
+
+    public void setDoctorId(Integer doctorId) {
+        this.doctorId = doctorId;
+    }
+
+    public Integer getPatientId() {
+        return patientId;
+    }
+
+    public void setPatientId(Integer patientId) {
+        this.patientId = patientId;
+    }
+
+    public String getDoctorName() {
+        return doctorName;
+    }
+
+    public void setDoctorName(String doctorName) {
+        this.doctorName = doctorName;
     }
 
     public ArrayList<String> getMedicines() {

@@ -1,5 +1,6 @@
 package mainpackage.telemedicineapp.Doctor;
 
+import mainpackage.telemedicineapp.telemedicineapp.Session;
 import javafx.collections.*;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
@@ -109,6 +110,7 @@ public class PatientsSeenController
         prescriptionList = GenericFileManager.readAll(Prescription.class, "Prescription.bin");
         patientsTV.getItems().clear(); // old rows no longer belong to the list that gets saved
         for (Prescription p : prescriptionList){
+            if (!Session.doctorCanSee(p.getDoctorId())) continue;
             if (!p.isPrescribed()){
                 patientsTV.getItems().add(p);
             }

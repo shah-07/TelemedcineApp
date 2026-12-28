@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="450.0" prefWidth="650.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Imtia.PatientAppointmentsController">
+   <children>
+      <Label layoutX="20.0" layoutY="20.0" text="My Appointments">
+         <font>
+            <Font name="System Bold" size="20.0" />
+         </font>
+      </Label>
+      <TableView fx:id="appointmentsTV" layoutX="20.0" layoutY="65.0" prefHeight="280.0" prefWidth="620.0">
+         <columns>
+            <TableColumn fx:id="dateTC" prefWidth="95.0" text="Date" />
+            <TableColumn fx:id="timeTC" prefWidth="65.0" text="Time" />
+            <TableColumn fx:id="doctorTC" prefWidth="160.0" text="Doctor" />
+            <TableColumn fx:id="reasonTC" prefWidth="200.0" text="Reason" />
+            <TableColumn fx:id="statusTC" prefWidth="90.0" text="Status" />
+         </columns>
+      </TableView>
+      <Button layoutX="20.0" layoutY="360.0" mnemonicParsing="false" onAction="#cancelAppointmentButtonOA" prefHeight="34.0" prefWidth="230.0" text="Cancel Selected Appointment" />
+      <Label fx:id="successMessageLabel" layoutX="265.0" layoutY="368.0" prefWidth="375.0" textFill="#008000" wrapText="true" />
+      <Label fx:id="errorMessageLabel" layoutX="265.0" layoutY="368.0" prefWidth="375.0" textFill="#ff0000" wrapText="true" />
+   </children>
+</AnchorPane>

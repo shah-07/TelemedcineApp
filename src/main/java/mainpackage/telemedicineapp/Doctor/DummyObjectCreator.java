@@ -2,7 +2,6 @@ package mainpackage.telemedicineapp.Doctor;
 
 import Imtia.Appointment;
 import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import mainpackage.telemedicineapp.LabTechnician.LabTechnician;
 
 import java.io.*;
@@ -15,28 +14,9 @@ public class DummyObjectCreator {
     @SafeVarargs
     private static <T> void createIfMissing(Class<T> clazz, String fileName, T... samples) {
         GenericFileManager.readAll(clazz, fileName); // moves an unreadable file out of the way
-        if (!new File(fileName).exists()) {
+        if (!GenericFileManager.dataFile(fileName).toFile().exists()) {
             GenericFileManager.writeAll(FXCollections.observableArrayList(samples), fileName);
         }
-    }
-
-    // Patients cannot book real appointments yet, so doctors would soon have nothing to start.
-    // When nothing is upcoming, move the sample appointment to today. Other records are not touched.
-    private static void keepSampleAppointmentUpcoming(Appointment sample) {
-        ObservableList<Appointment> appointments = GenericFileManager.readAll(Appointment.class, "Appointment.bin");
-        Appointment oldSample = null;
-        for (Appointment a : appointments) {
-            if (a.isSeen()) continue;
-            if (LocalDateTime.of(a.getAppointmentDate(), a.getAppointmentTime()).isAfter(LocalDateTime.now())) return;
-            if (a.getId() == sample.getId()) oldSample = a;
-        }
-        if (oldSample == null) {
-            appointments.add(sample);
-        } else {
-            oldSample.setAppointmentDate(sample.getAppointmentDate());
-            oldSample.setAppointmentTime(sample.getAppointmentTime());
-        }
-        GenericFileManager.writeAll(appointments, "Appointment.bin");
     }
 
     public void createDummyObjects() throws IOException {
@@ -65,7 +45,6 @@ public class DummyObjectCreator {
         createIfMissing(LabTechnician.class, "LabTechnician.bin", lab1, lab2);
 
         createIfMissing(Appointment.class, "Appointment.bin", a1, a2, a3);
-        keepSampleAppointmentUpcoming(a3);
 
         ArrayList<String> testList = new ArrayList<String>();
         testList.add("CBC");

@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.*?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="450.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Imtia.CompletedConsultationController">
+<AnchorPane prefHeight="450.0" prefWidth="650.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Imtia.CompletedConsultationController">
    <children>
-      <TableView fx:id="viewPrescriptionTV" layoutX="14.0" layoutY="103.0" prefHeight="200.0" prefWidth="742.0">
-        <columns>
-          <TableColumn fx:id="consultsIDTC" prefWidth="278.3999938964844" text="Consults ID" />
-          <TableColumn fx:id="patientnameTC" prefWidth="227.20001220703125" text="Patient Name" />
-            <TableColumn fx:id="prescriptionfileTC" prefWidth="227.20001220703125" text="Prescription File" />
-        </columns>
-      </TableView>
-      <Label layoutX="319.0" layoutY="32.0" text="View Prescription">
+      <Label layoutX="20.0" layoutY="20.0" text="Completed Consultations">
          <font>
-            <Font name="System Bold" size="14.0" />
+            <Font name="System Bold" size="20.0" />
          </font>
       </Label>
+      <TableView fx:id="viewPrescriptionTV" layoutX="20.0" layoutY="65.0" prefHeight="340.0" prefWidth="620.0">
+         <columns>
+            <TableColumn fx:id="dateTC" prefWidth="95.0" text="Date" />
+            <TableColumn fx:id="doctorTC" prefWidth="140.0" text="Doctor" />
+            <TableColumn fx:id="diagnosisTC" prefWidth="115.0" text="Diagnosis" />
+            <TableColumn fx:id="medicinesTC" prefWidth="140.0" text="Medicines" />
+            <TableColumn fx:id="notesTC" prefWidth="125.0" text="Notes" />
+         </columns>
+      </TableView>
    </children>
 </AnchorPane>

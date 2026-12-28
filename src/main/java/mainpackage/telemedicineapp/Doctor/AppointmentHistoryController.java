@@ -1,5 +1,6 @@
 package mainpackage.telemedicineapp.Doctor;
 
+import mainpackage.telemedicineapp.telemedicineapp.Session;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.scene.control.*;
@@ -67,6 +68,7 @@ public class AppointmentHistoryController
         }
 
         for (Prescription a : prescriptionList) {
+            if (!Session.doctorCanSee(a.getDoctorId())) continue;
             if ((dateDP.getValue().equals(a.getDate()) && ((a.getTime().equals(fromTime) || a.getTime().isAfter(fromTime)) && (a.getTime().equals(toTime) || a.getTime().isBefore(toTime)))) && a.isPrescribed()) {
                 appointmentTV.getItems().add(a);
                 found = true;

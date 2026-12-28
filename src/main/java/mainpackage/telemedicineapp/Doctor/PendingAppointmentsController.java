@@ -1,5 +1,6 @@
 package mainpackage.telemedicineapp.Doctor;
 
+import mainpackage.telemedicineapp.telemedicineapp.Session;
 import Imtia.Appointment;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -71,6 +72,7 @@ public class PendingAppointmentsController
         }
 
         for (Appointment a : appointmentList) {
+            if (!Session.doctorCanSee(a.getDoctorId())) continue;
             if ((a.getAppointmentDate().equals(date) &&
                     !a.getAppointmentTime().isBefore(fromTime) &&
                     !a.getAppointmentTime().isAfter(toTime)) && !a.isSeen()) {

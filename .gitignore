@@ -40,3 +40,6 @@ build/
 ### App data backups and temporary files ###
 *.bin.unreadable-*
 *.bin.tmp
+
+### Patient accounts ###
+Patient.bin

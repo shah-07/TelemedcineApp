@@ -6,6 +6,8 @@ import javafx.scene.Node;
 
 import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
+import mainpackage.telemedicineapp.telemedicineapp.LoginController;
+import mainpackage.telemedicineapp.telemedicineapp.Session;
 
 
 import java.io.IOException;
@@ -24,6 +26,19 @@ public class PatientDashBoardController
 
     @javafx.fxml.FXML
     public void initialize() {
+        nameL.setText(Session.getPatient().getName());
+        idL.setText("ID: " + Session.getPatient().getId());
+    }
+
+    @javafx.fxml.FXML
+    public void myAppointmentsButtonOA(ActionEvent actionEvent) throws IOException {
+        Node node = FXMLLoader.load(getClass().getResource("/Imtia/PatientAppointments.fxml"));
+        anchorPaneForPartialWindows.getChildren().setAll(node);
+    }
+
+    @javafx.fxml.FXML
+    public void logOutButtonOA(ActionEvent actionEvent) throws IOException {
+        LoginController.showLogin(dashBoardAnchorPane.getScene(), "");
     }
 
     @javafx.fxml.FXML

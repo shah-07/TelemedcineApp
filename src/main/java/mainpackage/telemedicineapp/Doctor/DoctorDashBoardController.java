@@ -1,5 +1,6 @@
 package mainpackage.telemedicineapp.Doctor;
 
+import mainpackage.telemedicineapp.telemedicineapp.Session;
 import Imtia.Appointment;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -72,7 +73,7 @@ public class DoctorDashBoardController {
     }
     private void appointmentNum(){
         for (Appointment a: appointmentList){
-            if(!a.isSeen()){
+            if(!a.isSeen() && Session.doctorCanSee(a.getDoctorId())){
                 appointmentNumber++;
             }
         }
@@ -169,6 +170,7 @@ public class DoctorDashBoardController {
 
     @javafx.fxml.FXML
     public void logOutButtonOA(ActionEvent actionEvent) throws IOException {
+        Session.logOut();
         Node node = FXMLLoader.load(getClass().getResource("/mainpackage.telemedicineapp/loginView.fxml"));
         dashBoardAnchorPane.getChildren().setAll(node);
     }

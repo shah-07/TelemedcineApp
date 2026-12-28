@@ -1,20 +1,23 @@
 package mainpackage.telemedicineapp.telemedicineapp;
 
+import Imtia.Patient;
+import Imtia.PatientAccounts;
 import mainpackage.telemedicineapp.Doctor.Doctor;
 import mainpackage.telemedicineapp.Doctor.DoctorDashBoardController;
+import mainpackage.telemedicineapp.Doctor.GenericFileManager;
 import mainpackage.telemedicineapp.LabTechnician.LabTechnician;
 import mainpackage.telemedicineapp.LabTechnician.LabTechnicianDashboardController;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
 
-import java.io.EOFException;
-import java.io.FileInputStream;
-import java.io.ObjectInputStream;
+import java.io.IOException;
 
 public class LoginController
 {
@@ -33,100 +36,86 @@ public class LoginController
     public void initialize() {
     }
 
+    // The number of digits in the ID tells us the role: doctor 4, lab technician 5, patient 6
     @javafx.fxml.FXML
     public void loginButtonOA(ActionEvent actionEvent) {
-
-        if ((userIdTF.getText().length() == 4)){
-            Doctor foundDoctor = null;
-            boolean found = false;
-            try {
-                FileInputStream fis = new FileInputStream("Doctor.bin");
-                ObjectInputStream ois = new ObjectInputStream(fis);
-
-                while (true){
-                    Doctor d = (Doctor) ois.readObject();
-                    if ((Integer.parseInt(userIdTF.getText()) == d.getId()) && passwordPF.getText().equals(d.getPassword())){
-                        found = true;
-                        foundDoctor =d;
-                        break;
-                    }
-                }
-            }
-            catch (EOFException e1){
-                errorMessageLabel.setText("User ID and Password Doesn't match");
-            }
-            catch (Exception e2){
-                errorMessageLabel.setText("Error");
-                e2.printStackTrace();
-            }
-            if (found){
-                try{
-
-                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/mainpackage/telemedicineapp/Doctor/doctorDashBoardView.fxml"));
-                    Node node = loader.load();
-                    DoctorDashBoardController nextController = loader.getController();
-                    nextController.setDoctorName(foundDoctor.getName());
-                    nextController.setSpecialized(foundDoctor.getSpecialized());
-                    nextController.populateFields();
-                    loginAnchor.getChildren().setAll(node);
-                }
-
-                catch (Exception e) {
-                    errorMessageLabel.setText("Could not open the dashboard");
-                    e.printStackTrace();
-                }
-
-
-            }
+        errorMessageLabel.setText("");
+        String idText = userIdTF.getText().trim();
+        User user = null;
+        if (idText.matches("[0-9]{4,6}")) {
+            int id = Integer.parseInt(idText);
+            user = switch (idText.length()) {
+                case 4 -> findStaff(Doctor.class, "Doctor.bin", id);
+                case 5 -> findStaff(LabTechnician.class, "LabTechnician.bin", id);
+                default -> PatientAccounts.logIn(id, passwordPF.getText());
+            };
         }
-
-        else if ((userIdTF.getText().length() == 5)){
-            LabTechnician foundTechnician = null;
-            boolean found = false;
-            try {
-                FileInputStream fis = new FileInputStream("LabTechnician.bin");
-                ObjectInputStream ois = new ObjectInputStream(fis);
-
-                while (true){
-                    LabTechnician l = (LabTechnician) ois.readObject();
-                    if ((Integer.parseInt(userIdTF.getText()) == l.getId()) && passwordPF.getText().equals(l.getPassword())){
-                        found = true;
-                        foundTechnician = l;
-                        break;
-                    }
-                }
-            }
-            catch (EOFException e1){
-                errorMessageLabel.setText("User ID and Password Doesn't match");
-            }
-            catch (Exception e2){
-                errorMessageLabel.setText("Error");
-                e2.printStackTrace();
-            }
-            if (found){
-                try{
-
-                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/mainpackage/telemedicineapp/LabTechnician/labTechnicianDashboardView.fxml"));
-                    Node node = loader.load();
-                    LabTechnicianDashboardController nextController = loader.getController();
-                    nextController.setTechnicianName(foundTechnician.getName());
-                    nextController.setTechnicianPosition(foundTechnician.getPosition());
-                    nextController.populateFields();
-                    loginAnchor.getChildren().setAll(node);
-                }
-
-                catch (Exception e) {
-                    errorMessageLabel.setText("Could not open the dashboard");
-                    e.printStackTrace();
-                }
-            }
-        }
-        else{
+        if (user == null) {
             errorMessageLabel.setText("User ID and Password Doesn't match");
+            return;
         }
 
+        Session.logIn(user);
+        try {
+            openDashboard(user);
+        } catch (Exception e) {
+            Session.logOut();
+            errorMessageLabel.setText("Could not open the dashboard");
+            e.printStackTrace();
+        }
+    }
 
+    private <T extends User> T findStaff(Class<T> role, String fileName, int id) {
+        for (T user : GenericFileManager.readAll(role, fileName)) {
+            if (user.getId() == id && user.getPassword().equals(passwordPF.getText())) {
+                return user;
+            }
+        }
+        return null;
+    }
+
+    private void openDashboard(User user) throws IOException {
+        if (user instanceof Doctor doctor) {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/mainpackage/telemedicineapp/Doctor/doctorDashBoardView.fxml"));
+            Node node = loader.load();
+            DoctorDashBoardController nextController = loader.getController();
+            nextController.setDoctorName(doctor.getName());
+            nextController.setSpecialized(doctor.getSpecialized());
+            nextController.populateFields();
+            loginAnchor.getChildren().setAll(node);
+        } else if (user instanceof LabTechnician technician) {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/mainpackage/telemedicineapp/LabTechnician/labTechnicianDashboardView.fxml"));
+            Node node = loader.load();
+            LabTechnicianDashboardController nextController = loader.getController();
+            nextController.setTechnicianName(technician.getName());
+            nextController.setTechnicianPosition(technician.getPosition());
+            nextController.populateFields();
+            loginAnchor.getChildren().setAll(node);
+        } else if (user instanceof Patient) {
+            showInWindow(loginAnchor.getScene(), FXMLLoader.load(getClass().getResource("/Imtia/PatientDashBoard.fxml")));
+        }
+    }
+
+    @javafx.fxml.FXML
+    public void signUpButtonOA(ActionEvent actionEvent) throws IOException {
+        showInWindow(loginAnchor.getScene(), FXMLLoader.load(getClass().getResource("/Imtia/PatientSignUp.fxml")));
+    }
+
+    // Opens the login page. The ID is filled in after a sign-up, otherwise pass an empty text.
+    public static void showLogin(Scene scene, String userId) throws IOException {
+        Session.logOut();
+        FXMLLoader loader = new FXMLLoader(LoginController.class.getResource("/mainpackage.telemedicineapp/loginView.fxml"));
+        Parent root = loader.load();
+        LoginController controller = loader.getController();
+        controller.userIdTF.setText(userId);
+        showInWindow(scene, root);
+    }
+
+    // Replaces the whole page and resizes the window, because pages have different sizes
+    private static void showInWindow(Scene scene, Parent root) {
+        scene.setRoot(root);
+        if (scene.getWindow() != null) {
+            scene.getWindow().sizeToScene();
+        }
     }
 }
-
-

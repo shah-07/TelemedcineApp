@@ -13,6 +13,8 @@ public class Appointment implements Serializable {
     private LocalDate appointmentDate;
     private LocalTime appointmentTime;
     private boolean seen = false, prescribed = false, completed = false;
+    private Integer doctorId, patientId; // empty on records made before patients had accounts
+    private String doctorName;
 
     public Appointment(String name,String gender,String reason,int id ,int age, int bill, LocalDate appointmentDate, LocalTime appointmentTime) {
         this.name = name;
@@ -23,6 +25,30 @@ public class Appointment implements Serializable {
         this.bill = bill;
         this.appointmentDate = appointmentDate;
         this.appointmentTime = appointmentTime;
+    }
+
+    public Integer getDoctorId() {
+        return doctorId;
+    }
+
+    public void setDoctorId(Integer doctorId) {
+        this.doctorId = doctorId;
+    }
+
+    public Integer getPatientId() {
+        return patientId;
+    }
+
+    public void setPatientId(Integer patientId) {
+        this.patientId = patientId;
+    }
+
+    public String getDoctorName() {
+        return doctorName;
+    }
+
+    public void setDoctorName(String doctorName) {
+        this.doctorName = doctorName;
     }
 
     public String getGender() {

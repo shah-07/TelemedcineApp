@@ -1,0 +1,31 @@
+package mainpackage.telemedicineapp.telemedicineapp;
+
+import Imtia.Patient;
+import mainpackage.telemedicineapp.Doctor.Doctor;
+
+// Remembers who is logged in, so each screen can show only that person's records
+public class Session {
+    private static User user;
+
+    public static void logIn(User loggedInUser) {
+        user = loggedInUser;
+    }
+
+    public static void logOut() {
+        user = null;
+    }
+
+    public static Patient getPatient() {
+        return user instanceof Patient patient ? patient : null;
+    }
+
+    public static Doctor getDoctor() {
+        return user instanceof Doctor doctor ? doctor : null;
+    }
+
+    // Older records have no doctor. They stay visible to every doctor, so nothing disappears.
+    public static boolean doctorCanSee(Integer doctorId) {
+        Doctor doctor = getDoctor();
+        return doctorId == null || (doctor != null && doctorId == doctor.getId());
+    }
+}
