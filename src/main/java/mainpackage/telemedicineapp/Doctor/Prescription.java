@@ -15,6 +15,8 @@ public class Prescription implements Serializable {
     private boolean prescribed = false;
     private Integer doctorId, patientId; // empty on records made before patients had accounts
     private String doctorName;
+    private boolean dispensed; // the pharmacist has given the medicines
+    private int rating; // 1 to 5 from the patient, 0 means not rated
 
     public Prescription(String name, String gender, int age, ArrayList<String> medicines, String diagnosis, LocalDate date, LocalTime time, String notes) {
         this.name = name;
@@ -126,5 +128,21 @@ public class Prescription implements Serializable {
 
     public void setTime(LocalTime time) {
         this.time = time;
+    }
+
+    public boolean isDispensed() {
+        return dispensed;
+    }
+
+    public void setDispensed(boolean dispensed) {
+        this.dispensed = dispensed;
+    }
+
+    public int getRating() {
+        return rating;
+    }
+
+    public void setRating(int rating) {
+        this.rating = rating;
     }
 }

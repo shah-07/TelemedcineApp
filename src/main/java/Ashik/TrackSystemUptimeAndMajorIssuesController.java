@@ -1,52 +1,32 @@
 package Ashik;
 
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
+import mainpackage.telemedicineapp.Doctor.GenericFileManager;
+import mainpackage.telemedicineapp.LabTechnician.Issue;
+import mainpackage.telemedicineapp.telemedicineapp.Screens;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.scene.control.cell.PropertyValueFactory;
-
-import java.time.LocalDate;
 
 public class TrackSystemUptimeAndMajorIssuesController {
 
     @FXML
-    private TextField uptimePercentageTextField;
-
+    private TextField uptimeTF;
     @FXML
-    private TextArea issueDetailsTextArea;
-
+    private TableView<Issue> issuesTV;
     @FXML
-    private TableColumn<TrackSystemUptimeAndMajorIssues, LocalDate> dateCol;
+    private TextArea detailsTA;
 
-    @FXML
-    private TableColumn<TrackSystemUptimeAndMajorIssues, String> issueSummaryCol;
-
-    @FXML
-    private TableColumn<TrackSystemUptimeAndMajorIssues, String> detailsCol;
-
-    @FXML
-    private TableView<TrackSystemUptimeAndMajorIssues> majorIssuesTableView;
-
-    private ObservableList<TrackSystemUptimeAndMajorIssues> issuesList = FXCollections.observableArrayList();
-
+    // Issues are reported by the lab technicians
     @FXML
     public void initialize() {
-        dateCol.setCellValueFactory(new PropertyValueFactory<>("date"));
-        issueSummaryCol.setCellValueFactory(new PropertyValueFactory<>("issueSummary"));
-        detailsCol.setCellValueFactory(new PropertyValueFactory<>("details"));
-
-        issuesList.add(new TrackSystemUptimeAndMajorIssues(LocalDate.of(2025, 8, 10), "Server Down", "Server was down for 2 hours"));
-        issuesList.add(new TrackSystemUptimeAndMajorIssues(LocalDate.of(2025, 8, 12), "Database Lag", "Database response was slow"));
-
-        majorIssuesTableView.setItems(issuesList);
-
-        uptimePercentageTextField.setText("99.8%");
-
-        majorIssuesTableView.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
-            if (newSelection != null) {
-                issueDetailsTextArea.setText(newSelection.getDetails());
-            }
-        });
+        uptimeTF.setText(SystemPerformanceViewController.uptime());
+        uptimeTF.setEditable(false);
+        detailsTA.setEditable(false);
+        Screens.addColumn(issuesTV, "Date", 100, Issue::getDate);
+        Screens.addColumn(issuesTV, "Urgency", 90, Issue::getUrgencyLevel);
+        Screens.addColumn(issuesTV, "Reported by", 130, Issue::getReporterName);
+        Screens.addColumn(issuesTV, "Issue", 265, Issue::getDescription);
+        issuesTV.setPlaceholder(new Label("No issues reported"));
+        issuesTV.setItems(GenericFileManager.readAll(Issue.class, "Issue.bin"));
+        issuesTV.getSelectionModel().selectedItemProperty().addListener((obs, oldIssue, issue) -> detailsTA.setText(issue.getDescription()));
     }
 }

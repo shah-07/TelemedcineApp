@@ -1,72 +1,59 @@
 package Tasfia;
 
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
+import mainpackage.telemedicineapp.telemedicineapp.Accounts;
+import mainpackage.telemedicineapp.telemedicineapp.Export;
+import mainpackage.telemedicineapp.telemedicineapp.User;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 
-import java.time.LocalDate;
+import java.io.IOException;
+import java.util.List;
 
 public class GenerateInvoiceController {
 
     @FXML
-    private DatePicker startDateDatePicker;
-
+    private ComboBox<User> doctorCB;
     @FXML
-    private DatePicker endDateDatePicker;
-
+    private DatePicker fromDP;
     @FXML
-    private TextField doctorNameTextField;
-
+    private DatePicker toDP;
     @FXML
-    private TextArea showInvoiceTextArea;
-
-    private ObservableList<DoctorInvoiceRecord> invoiceRecords;
+    private TextArea invoiceTA;
+    @FXML
+    private Label messageLabel;
 
     @FXML
     public void initialize() {
-        // Sample invoice records
-        invoiceRecords = FXCollections.observableArrayList(
-                new DoctorInvoiceRecord("Dr. Tasfia", LocalDate.of(2025, 8, 1), 5000),
-                new DoctorInvoiceRecord("Dr. Rahman", LocalDate.of(2025, 8, 2), 3000),
-                new DoctorInvoiceRecord("Dr. Karim", LocalDate.of(2025, 8, 3), 4000)
-        );
+        doctorCB.getItems().addAll(Accounts.active(Accounts.Role.DOCTOR));
     }
 
+    // Paid visits of the chosen doctor. Empty dates mean any date.
     @FXML
-    public void generateButtonOnAction(ActionEvent actionEvent) {
-        String doctorNameFilter = doctorNameTextField.getText().trim().toLowerCase();
-        LocalDate startDate = startDateDatePicker.getValue();
-        LocalDate endDate = endDateDatePicker.getValue();
-
-        StringBuilder invoiceText = new StringBuilder();
-        double totalAmount = 0;
-
-        for (DoctorInvoiceRecord record : invoiceRecords) {
-            boolean matchesDoctor = doctorNameFilter.isEmpty() || record.getDoctorName().toLowerCase().contains(doctorNameFilter);
-            boolean matchesDate = (startDate == null || !record.getDate().isBefore(startDate)) &&
-                    (endDate == null || !record.getDate().isAfter(endDate));
-            if (matchesDoctor && matchesDate) {
-                invoiceText.append(record.getDoctorName())
-                        .append(" | ")
-                        .append(record.getDate())
-                        .append(" | ")
-                        .append(record.getAmount())
-                        .append("\n");
-                totalAmount += record.getAmount();
-            }
+    public void previewButtonOnAction(ActionEvent actionEvent) {
+        invoiceTA.clear();
+        messageLabel.setText("");
+        if (doctorCB.getValue() == null) {
+            messageLabel.setText("Please choose a doctor");
+            return;
         }
-
-        invoiceText.append("\nTotal Amount: ").append(totalAmount);
-        showInvoiceTextArea.setText(invoiceText.toString());
+        String doctorName = doctorCB.getValue().getName();
+        double total = 0;
+        StringBuilder text = new StringBuilder("Invoice for " + doctorName + "\n\n");
+        for (Bill b : Bills.all()) {
+            if (!b.getStatus().equals(Bill.PAID) || !doctorName.equals(b.getDoctorName())) continue;
+            if (fromDP.getValue() != null && b.getPaidDate().isBefore(fromDP.getValue())) continue;
+            if (toDP.getValue() != null && b.getPaidDate().isAfter(toDP.getValue())) continue;
+            text.append(b.getPaidDate()).append("  |  ").append(b.getPatientName()).append("  |  ").append(b.getAmount()).append("\n");
+            total += b.getAmount();
+        }
+        invoiceTA.setText(text + "\nTotal: " + total);
     }
 
     @FXML
-    public void downloadPdfButtonOnAction(ActionEvent actionEvent) {
-        // Placeholder: PDF export requires library like iText or PDFBox
-        System.out.println("PDF download not implemented yet.");
+    public void pdfButtonOnAction(ActionEvent actionEvent) throws IOException {
+        previewButtonOnAction(actionEvent);
+        if (invoiceTA.getText().isEmpty()) return;
+        messageLabel.setText("Saved to " + Export.pdf("invoice.pdf", "Telemedicine App", List.of(invoiceTA.getText().split("\n"))));
     }
 }

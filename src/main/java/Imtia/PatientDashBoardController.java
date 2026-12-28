@@ -1,5 +1,6 @@
 package Imtia;
 
+import Ashik.AccessControlSettingsView;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -7,6 +8,7 @@ import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
 import mainpackage.telemedicineapp.telemedicineapp.LoginController;
+import mainpackage.telemedicineapp.telemedicineapp.Permissions;
 import mainpackage.telemedicineapp.telemedicineapp.Session;
 
 
@@ -37,6 +39,12 @@ public class PatientDashBoardController
     }
 
     @javafx.fxml.FXML
+    public void messagesButtonOA(ActionEvent actionEvent) throws IOException {
+        Node node = FXMLLoader.load(getClass().getResource("/Imtia/Messages.fxml"));
+        anchorPaneForPartialWindows.getChildren().setAll(node);
+    }
+
+    @javafx.fxml.FXML
     public void logOutButtonOA(ActionEvent actionEvent) throws IOException {
         LoginController.showLogin(dashBoardAnchorPane.getScene(), "");
     }
@@ -55,6 +63,7 @@ public class PatientDashBoardController
 
     @javafx.fxml.FXML
     public void completedConsultationButtonOA(ActionEvent actionEvent) throws IOException {
+        if (!Permissions.check(AccessControlSettingsView::isCanViewPrescription)) return;
         Node node = FXMLLoader.load(getClass().getResource("/Imtia/CompletedConsultation.fxml"));
         anchorPaneForPartialWindows.getChildren().setAll(node);
     }

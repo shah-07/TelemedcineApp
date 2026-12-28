@@ -1,38 +1,43 @@
 package Imtia;
 
+import mainpackage.telemedicineapp.telemedicineapp.Screens;
 import javafx.event.ActionEvent;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.fxml.FXML;
+import javafx.scene.control.*;
 
-import java.util.ArrayList;
+import java.time.LocalDate;
 
-public class PharmacistUpdatePriceController
-{
-    @javafx.fxml.FXML
-    private Label successL;
-    @javafx.fxml.FXML
-    private TextField medicineTF;
-    @javafx.fxml.FXML
-    private TextField updatedPriceTF;
+public class PharmacistUpdatePriceController {
 
-    ArrayList<PharmacistUpdatePriceControllerModel> medicines = new ArrayList<>();
+    @FXML
+    private ComboBox<String> medicineCB;
+    @FXML
+    private TextField priceTF;
+    @FXML
+    private TableView<Medicine> stockTV;
+    @FXML
+    private Label messageLabel;
 
-    @javafx.fxml.FXML
+    @FXML
     public void initialize() {
-        medicines.add(new PharmacistUpdatePriceControllerModel("Paracetamol", 10.0));
-        medicines.add(new PharmacistUpdatePriceControllerModel("Aspirin", 15.0));
-        medicines.add(new PharmacistUpdatePriceControllerModel("Amoxicillin", 25.0));
-        medicines.add(new PharmacistUpdatePriceControllerModel("Napa", 12.0));
-
+        Screens.addColumn(stockTV, "Medicine", 200, Medicine::getName);
+        Screens.addColumn(stockTV, "Quantity", 90, Medicine::getQuantity);
+        Screens.addColumn(stockTV, "Price", 90, Medicine::getPrice);
+        Screens.addColumn(stockTV, "Expires", 150, m -> m.getExpiryDate() + (m.getExpiryDate().isAfter(LocalDate.now()) ? "" : " (expired)"));
+        stockTV.setItems(Pharmacy.stock());
+        for (Medicine medicine : stockTV.getItems()) {
+            medicineCB.getItems().add(medicine.getName());
+        }
     }
 
-    @javafx.fxml.FXML
+    @FXML
     public void saveOA(ActionEvent actionEvent) {
-
-
+        if (medicineCB.getValue() == null || !priceTF.getText().matches("[0-9]{1,6}([.][0-9]{1,2})?")) {
+            messageLabel.setText("Please choose a medicine and enter the price as a number");
+            return;
+        }
+        Pharmacy.updatePrice(medicineCB.getValue(), Double.parseDouble(priceTF.getText()));
+        messageLabel.setText(medicineCB.getValue() + " now costs " + priceTF.getText());
+        stockTV.setItems(Pharmacy.stock());
     }
-
 }
-

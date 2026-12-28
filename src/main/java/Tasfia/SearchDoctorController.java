@@ -1,77 +1,71 @@
 package Tasfia;
 
+import mainpackage.telemedicineapp.Doctor.Doctor;
+import mainpackage.telemedicineapp.telemedicineapp.Accounts;
+import mainpackage.telemedicineapp.telemedicineapp.Screens;
+import mainpackage.telemedicineapp.telemedicineapp.User;
 import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
-import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.control.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class SearchDoctorController {
 
     @FXML
-    private TableColumn<DoctorRecord, String> doctorListTableCol;
-
+    private TextField nameTF;
     @FXML
-    private TableColumn<DoctorRecord, String> departmentTableCol;
-
+    private ComboBox<String> departmentCB;
     @FXML
-    private TableColumn<DoctorRecord, String> timeTableCol;
-
+    private TableView<Doctor> doctorsTV;
     @FXML
-    private TableColumn<DoctorRecord, Double> feeTableCol;
+    private Label messageLabel;
 
-    @FXML
-    private TableView<DoctorRecord> searchDoctorTableView;
-
-    @FXML
-    private TextField doctorNameTextField;
-
-    @FXML
-    private ComboBox<String> departmentComboBox;
-
-    private ObservableList<DoctorRecord> doctorRecords;
+    private final List<Doctor> doctors = new ArrayList<>();
 
     @FXML
     public void initialize() {
-        // TableColumn setup
-        doctorListTableCol.setCellValueFactory(new PropertyValueFactory<>("doctorName"));
-        departmentTableCol.setCellValueFactory(new PropertyValueFactory<>("department"));
-        timeTableCol.setCellValueFactory(new PropertyValueFactory<>("time"));
-        feeTableCol.setCellValueFactory(new PropertyValueFactory<>("fee"));
+        Screens.addColumn(doctorsTV, "Doctor", 200, Doctor::getName);
+        Screens.addColumn(doctorsTV, "Department", 170, Doctor::getSpecialized);
+        Screens.addColumn(doctorsTV, "Hours", 120, d -> "09:00 - 17:00");
+        Screens.addColumn(doctorsTV, "Fee", 95, Doctor::getFee);
+        doctorsTV.setPlaceholder(new Label("No doctors found"));
+        departmentCB.getItems().add("All");
+        for (User user : Accounts.active(Accounts.Role.DOCTOR)) {
+            Doctor doctor = (Doctor) user;
+            doctors.add(doctor);
+            if (!departmentCB.getItems().contains(doctor.getSpecialized())) departmentCB.getItems().add(doctor.getSpecialized());
+        }
+        departmentCB.setValue("All");
+        departmentCB.valueProperty().addListener((obs, oldValue, newValue) -> showDoctors());
+        nameTF.textProperty().addListener((obs, oldValue, newValue) -> showDoctors());
+        showDoctors();
+    }
 
-        // Sample doctor records
-        doctorRecords = FXCollections.observableArrayList(
-                new DoctorRecord("Dr. Tasfia", "Cardiology", "10:00 AM - 2:00 PM", 500),
-                new DoctorRecord("Dr. Rahman", "Neurology", "2:00 PM - 6:00 PM", 600),
-                new DoctorRecord("Dr. Karim", "Dermatology", "9:00 AM - 1:00 PM", 400)
-        );
+    private void showDoctors() {
+        String name = nameTF.getText().trim().toLowerCase();
+        String department = departmentCB.getValue();
+        doctorsTV.setItems(FXCollections.observableArrayList(doctors.stream()
+                .filter(d -> d.getName().toLowerCase().contains(name))
+                .filter(d -> department.equals("All") || department.equals(d.getSpecialized())).toList()));
+    }
 
-        searchDoctorTableView.setItems(doctorRecords);
-
-        // ComboBox setup
-        departmentComboBox.setItems(FXCollections.observableArrayList(
-                "All", "Cardiology", "Neurology", "Dermatology"
-        ));
-        departmentComboBox.getSelectionModel().selectFirst();
+    @FXML
+    public void profileButtonOnAction(ActionEvent actionEvent) {
+        Doctor doctor = doctorsTV.getSelectionModel().getSelectedItem();
+        if (doctor == null) {
+            messageLabel.setText("Please select a doctor");
+            return;
+        }
+        Alert alert = new Alert(Alert.AlertType.INFORMATION, doctor.getSpecialized() + "\nVisits: 09:00 - 17:00\nFee: " + doctor.getFee());
+        alert.setHeaderText(doctor.getName());
+        alert.showAndWait();
     }
 
     @FXML
     public void bookButtonOnAction(ActionEvent actionEvent) {
-        DoctorRecord selectedDoctor = searchDoctorTableView.getSelectionModel().getSelectedItem();
-        if (selectedDoctor != null) {
-            System.out.println("Booking appointment with: " + selectedDoctor.getDoctorName());
-        }
-    }
-
-    @FXML
-    public void doctorProfileButtonOnAction(ActionEvent actionEvent) {
-        DoctorRecord selectedDoctor = searchDoctorTableView.getSelectionModel().getSelectedItem();
-        if (selectedDoctor != null) {
-            System.out.println("Opening profile of: " + selectedDoctor.getDoctorName());
-        }
+        messageLabel.setText("Please sign up on the login page first, then book there.");
     }
 }

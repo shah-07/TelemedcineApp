@@ -1,49 +1,58 @@
 package Imtia;
 
+import Tasfia.Bill;
+import mainpackage.telemedicineapp.telemedicineapp.Screens;
+import mainpackage.telemedicineapp.telemedicineapp.Session;
 import javafx.event.ActionEvent;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
+import javafx.fxml.FXML;
+import javafx.scene.control.*;
 
 public class PatientOrderMedicineController {
-    @javafx.fxml.FXML
-    private TextField inputMedicineNameTF;
-    @javafx.fxml.FXML
-    private TextField addressTF;
-    @javafx.fxml.FXML
-    private TextField phoneNumberTF;
-    @javafx.fxml.FXML
-    private Label alertL;
 
-    @javafx.fxml.FXML
+    @FXML
+    private ComboBox<String> medicineCB;
+    @FXML
+    private TextField quantityTF;
+    @FXML
+    private TextField addressTF;
+    @FXML
+    private TextField phoneTF;
+    @FXML
+    private TableView<MedicineOrder> ordersTV;
+    @FXML
+    private Label messageLabel;
+
+    @FXML
     public void initialize() {
+        for (Medicine medicine : Pharmacy.available()) {
+            medicineCB.getItems().add(medicine.getName());
+        }
+        Screens.addColumn(ordersTV, "Date", 100, MedicineOrder::getDate);
+        Screens.addColumn(ordersTV, "Medicine", 220, MedicineOrder::getMedicine);
+        Screens.addColumn(ordersTV, "Quantity", 100, MedicineOrder::getQuantity);
+        Screens.addColumn(ordersTV, "Status", 150, MedicineOrder::getStatus);
+        ordersTV.setPlaceholder(new Label("You have no orders yet"));
+        showOrders();
     }
 
+    private void showOrders() {
+        int patientId = Session.getPatient().getId();
+        ordersTV.setItems(Pharmacy.orders().filtered(o -> o.getPatientId() == patientId));
+    }
 
-    @javafx.fxml.FXML
-    public void oderOA(ActionEvent actionEvent) {
-        String medicine = inputMedicineNameTF.getText();
-        String address = addressTF.getText();
-        String phone = phoneNumberTF.getText();
-        if(medicine.isEmpty() || address.isEmpty() || phone.isEmpty()) {
-            showAlert("Error", "Please fill all fields");
+    @FXML
+    public void orderButtonOA(ActionEvent actionEvent) {
+        if (medicineCB.getValue() == null || addressTF.getText().isBlank() || !quantityTF.getText().matches("[0-9]{1,4}") || !phoneTF.getText().matches("[0-9+ -]{6,}")) {
+            messageLabel.setText("Please fill in all the fields. Quantity and phone need digits.");
             return;
         }
-
-        showAlert("Success", "Order placed for: " + medicine);
-
-
-        inputMedicineNameTF.clear();
-        addressTF.clear();
-        phoneNumberTF.clear();
+        try {
+            Bill bill = Pharmacy.order(Session.getPatient(), medicineCB.getValue(), Integer.parseInt(quantityTF.getText()), addressTF.getText(), phoneTF.getText());
+            messageLabel.setText("Ordered. The bill of " + bill.getAmount() + " is under Payment.");
+            quantityTF.clear();
+            showOrders();
+        } catch (IllegalArgumentException e) {
+            messageLabel.setText(e.getMessage());
+        }
     }
-    private void showAlert(String title, String message) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
-    }
-
-
-    }
+}

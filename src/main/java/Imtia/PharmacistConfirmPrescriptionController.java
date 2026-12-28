@@ -1,54 +1,47 @@
 package Imtia;
 
-import javafx.collections.FXCollections;
+import mainpackage.telemedicineapp.Doctor.GenericFileManager;
+import mainpackage.telemedicineapp.Doctor.Prescription;
+import mainpackage.telemedicineapp.telemedicineapp.Screens;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
-import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.fxml.FXML;
+import javafx.scene.control.*;
 
-import java.util.ArrayList;
+public class PharmacistConfirmPrescriptionController {
 
-public class PharmacistConfirmPrescriptionController
-{
-    @javafx.fxml.FXML
-    private TableColumn<PharmacistConfirmPrescriptionModel,String> timeTC;
-    @javafx.fxml.FXML
-    private TextField timeTF;
-    @javafx.fxml.FXML
-    private DatePicker dateDP;
-    @javafx.fxml.FXML
-    private TableColumn<PharmacistConfirmPrescriptionModel,String> dateTC;
-    @javafx.fxml.FXML
-    private TableView<PharmacistConfirmPrescriptionModel> confirmPrescriptionTV;
-    @javafx.fxml.FXML
-    private TextField nameTF;
-    @javafx.fxml.FXML
-    private TableColumn<PharmacistConfirmPrescriptionModel,String> nameTC;
+    @FXML
+    private TableView<Prescription> prescriptionsTV;
+    @FXML
+    private Label messageLabel;
 
+    private ObservableList<Prescription> prescriptions;
 
-    private ObservableList<PharmacistConfirmPrescriptionModel> dataList;
-
-
-    @javafx.fxml.FXML
+    @FXML
     public void initialize() {
-
-        dateTC.setCellValueFactory(new PropertyValueFactory<>("date"));
-        timeTC.setCellValueFactory(new PropertyValueFactory<>("time"));
-        nameTC.setCellValueFactory(new PropertyValueFactory<>("name"));
-
-
-        dataList = FXCollections.observableArrayList();
-
-
-        confirmPrescriptionTV.setItems(dataList);
-
+        Screens.addColumn(prescriptionsTV, "Date", 95, Prescription::getDate);
+        Screens.addColumn(prescriptionsTV, "Patient", 125, Prescription::getName);
+        Screens.addColumn(prescriptionsTV, "Doctor", 130, Prescription::getDoctorName);
+        Screens.addColumn(prescriptionsTV, "Medicines", 180, p -> String.join(", ", p.getMedicines()));
+        prescriptionsTV.setPlaceholder(new Label("No prescriptions are waiting"));
+        showPrescriptions();
     }
 
-    @javafx.fxml.FXML
-    public void confirmOA(ActionEvent actionEvent) {
+    private void showPrescriptions() {
+        prescriptions = GenericFileManager.readAll(Prescription.class, "Prescription.bin");
+        prescriptionsTV.setItems(prescriptions.filtered(p -> p.isPrescribed() && !p.isDispensed()));
+    }
 
+    @FXML
+    public void confirmButtonOA(ActionEvent actionEvent) {
+        Prescription selected = prescriptionsTV.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            messageLabel.setText("Please select a prescription");
+            return;
+        }
+        selected.setDispensed(true);
+        GenericFileManager.writeAll(prescriptions, "Prescription.bin");
+        messageLabel.setText("Medicines given to " + selected.getName());
+        showPrescriptions();
     }
 }

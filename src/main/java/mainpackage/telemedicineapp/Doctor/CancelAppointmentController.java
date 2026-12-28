@@ -1,5 +1,6 @@
 package mainpackage.telemedicineapp.Doctor;
 
+import Tasfia.Bills;
 import mainpackage.telemedicineapp.telemedicineapp.Session;
 import Imtia.Appointment;
 import javafx.collections.*;
@@ -110,6 +111,7 @@ public class CancelAppointmentController
             appointmentsTV.getItems().remove(selectedAppointment);
             successMessageLabel.setText("Appointment cancel successfully");
             GenericFileManager.writeAll(appointmentList, "Appointment.bin");
+            Bills.appointmentCancelled(selectedAppointment.getId());
         }
     }
 }

@@ -1,66 +1,25 @@
 package Ashik;
 
-import javafx.event.ActionEvent;
+import mainpackage.telemedicineapp.telemedicineapp.Accounts;
 import javafx.fxml.FXML;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 
 public class UserSOverviewController {
 
     @FXML
-    private TextField usernameTextField;
+    private TextField doctorsTF;
     @FXML
-    private TextField passwordTextField;
+    private TextField patientsTF;
     @FXML
-    private TextField activeDoctorTextField;
-    @FXML
-    private TextField activePatientTextField;
-
-    private UserSOverview overview;
+    private TextField allTF;
 
     @FXML
     public void initialize() {
-        activeDoctorTextField.setEditable(false);
-        activePatientTextField.setEditable(false);
-    }
-
-    @FXML
-    public void loginButtonOnAction(ActionEvent actionEvent) {
-        String username = usernameTextField.getText().trim();
-        String password = passwordTextField.getText().trim();
-
-        if (username.isEmpty() || password.isEmpty()) {
-            activeDoctorTextField.setText("");
-            activePatientTextField.setText("");
-            System.out.println("Please enter username and password.");
-            return;
-        }
-
-        if (!authenticateCEO(username, password)) {
-            activeDoctorTextField.setText("");
-            activePatientTextField.setText("");
-            System.out.println("Invalid username or password.");
-            return;
-        }
-
-        int activeDoctors = fetchActiveDoctorsCount();
-        int activePatients = fetchActivePatientsCount();
-
-        overview = new UserSOverview(username, password, activeDoctors, activePatients);
-
-        activeDoctorTextField.setText(String.valueOf(activeDoctors));
-        activePatientTextField.setText(String.valueOf(activePatients));
-        System.out.println("Login successful!! Active user counts displayed.");
-    }
-
-    private boolean authenticateCEO(String username, String password) {
-        return username.equals("ceo") && password.equals("ceo123");
-    }
-
-    private int fetchActiveDoctorsCount() {
-        return 15; // Example value
-    }
-
-    private int fetchActivePatientsCount() {
-        return 120; // Example value
+        doctorsTF.setText(String.valueOf(Accounts.active(Accounts.Role.DOCTOR).size()));
+        patientsTF.setText(String.valueOf(Accounts.active(Accounts.Role.PATIENT).size()));
+        allTF.setText(String.valueOf(Accounts.all().size()));
+        doctorsTF.setEditable(false);
+        patientsTF.setEditable(false);
+        allTF.setEditable(false);
     }
 }

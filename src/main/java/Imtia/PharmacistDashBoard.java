@@ -3,7 +3,12 @@ package Imtia;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
+import mainpackage.telemedicineapp.telemedicineapp.LoginController;
+import mainpackage.telemedicineapp.telemedicineapp.Permissions;
+import mainpackage.telemedicineapp.telemedicineapp.Session;
+import Ashik.AccessControlSettingsView;
 
 import java.io.IOException;
 
@@ -11,12 +16,20 @@ public class PharmacistDashBoard
 {
 
     @javafx.fxml.FXML
+    private Label welcomeLabel;
+    @javafx.fxml.FXML
     private AnchorPane dashBoardAnchorPane;
     @javafx.fxml.FXML
     private AnchorPane anchorPaneForPartialWindows;
 
     @javafx.fxml.FXML
     public void initialize() {
+        welcomeLabel.setText("Welcome, " + Session.getUser().getName());
+    }
+
+    @javafx.fxml.FXML
+    public void logOutButton(ActionEvent actionEvent) throws IOException {
+        LoginController.showLogin(dashBoardAnchorPane.getScene(), "");
     }
 
     @javafx.fxml.FXML
@@ -45,6 +58,7 @@ public class PharmacistDashBoard
 
     @javafx.fxml.FXML
     public void communicateButton(ActionEvent actionEvent) throws IOException{
+        if (!Permissions.check(AccessControlSettingsView::isCanAccessPatientInformation)) return;
         Node node = FXMLLoader.load(getClass().getResource("/Imtia/PharmacistCommunication.fxml"));
         anchorPaneForPartialWindows.getChildren().setAll(node);
     }
@@ -57,6 +71,7 @@ public class PharmacistDashBoard
 
     @javafx.fxml.FXML
     public void takeOrderButton(ActionEvent actionEvent)throws IOException {
+        if (!Permissions.check(AccessControlSettingsView::isCanViewPrescription)) return;
         Node node = FXMLLoader.load(getClass().getResource("/Imtia/PharmacistConfirmPrescription.fxml"));
         anchorPaneForPartialWindows.getChildren().setAll(node);
     }

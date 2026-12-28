@@ -7,6 +7,8 @@ import java.io.Serializable;
 import java.time.LocalDate;
 
 public class Accountant extends User implements Serializable {
+    private static final long serialVersionUID = 1L;
+
         private String department;
 
         public Accountant(String name, int id, String password, LocalDate dateOfBirth, String department) {
@@ -24,10 +26,4 @@ public class Accountant extends User implements Serializable {
         this.department = department;
     }
 
-    @Override
-    public String toString() {
-        return "Accountant{" +
-                "department='" + department + '\'' +
-                '}';
-    }
 }

@@ -1,83 +1,40 @@
 package Tasfia;
 
+import mainpackage.telemedicineapp.telemedicineapp.Screens;
 import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
-import javafx.scene.text.Text;
-import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.control.*;
 
-import java.time.LocalDate;
-import java.util.stream.Collectors;
+import java.util.List;
 
 public class ViewPaymentHistoryController {
 
     @FXML
-    private TableColumn<PaymentHistoryRecord, Integer> patientIdTableCol;
-
+    private TextField searchTF;
     @FXML
-    private TableColumn<PaymentHistoryRecord, String> patientNameTableCol;
-
+    private TableView<Bill> billsTV;
     @FXML
-    private TableColumn<PaymentHistoryRecord, Double> AmountCol;
-
-    @FXML
-    private TableColumn<PaymentHistoryRecord, String> statusCol;
-
-    @FXML
-    private TableColumn<PaymentHistoryRecord, LocalDate> dateCol;
-
-    @FXML
-    private TableView<PaymentHistoryRecord> paymentHistoryTableView;
-
-    @FXML
-    private TextField patientNameTextField;
-
-    @FXML
-    private TextField idTextField;
-
-    @FXML
-    private Text recordLabel;
-
-    private ObservableList<PaymentHistoryRecord> paymentRecords;
+    private Label messageLabel;
 
     @FXML
     public void initialize() {
-        // TableColumn setup
-        patientIdTableCol.setCellValueFactory(new PropertyValueFactory<>("patientId"));
-        patientNameTableCol.setCellValueFactory(new PropertyValueFactory<>("patientName"));
-        AmountCol.setCellValueFactory(new PropertyValueFactory<>("amount"));
-        statusCol.setCellValueFactory(new PropertyValueFactory<>("status"));
-        dateCol.setCellValueFactory(new PropertyValueFactory<>("date"));
-
-        // Sample data
-        paymentRecords = FXCollections.observableArrayList(
-                new PaymentHistoryRecord(1, "Alice", 500, "Paid", LocalDate.of(2025, 8, 1)),
-                new PaymentHistoryRecord(2, "Bob", 300, "Pending", LocalDate.of(2025, 8, 2)),
-                new PaymentHistoryRecord(3, "Charlie", 400, "Paid", LocalDate.of(2025, 8, 3))
-        );
-
-        paymentHistoryTableView.setItems(paymentRecords);
-
-        recordLabel.setText("Total Records: " + paymentRecords.size());
+        Screens.addColumn(billsTV, "Paid on", 95, Bill::getPaidDate);
+        Screens.addColumn(billsTV, "Patient ID", 80, Bill::getPatientId);
+        Screens.addColumn(billsTV, "Patient", 110, Bill::getPatientName);
+        Screens.addColumn(billsTV, "Amount", 75, Bill::getAmount);
+        Screens.addColumn(billsTV, "Method", 110, Bill::getMethod);
+        Screens.addColumn(billsTV, "Status", 125, Bill::getStatus);
+        billsTV.setPlaceholder(new Label("No payments found"));
+        searchTF.textProperty().addListener((obs, oldValue, newValue) -> showPayments());
+        showPayments();
     }
 
-    @FXML
-    public void searchButtonOnAction(ActionEvent actionEvent) {
-        String nameFilter = patientNameTextField.getText().trim().toLowerCase();
-        String idFilter = idTextField.getText().trim();
-
-        ObservableList<PaymentHistoryRecord> filtered = FXCollections.observableArrayList(
-                paymentRecords.stream()
-                        .filter(r -> (nameFilter.isEmpty() || r.getPatientName().toLowerCase().contains(nameFilter)) &&
-                                (idFilter.isEmpty() || Integer.toString(r.getPatientId()).equals(idFilter)))
-                        .collect(Collectors.toList())
-        );
-
-        paymentHistoryTableView.setItems(filtered);
-        recordLabel.setText("Total Records: " + filtered.size());
+    private void showPayments() {
+        String search = searchTF.getText().trim().toLowerCase();
+        List<Bill> paid = Bills.all().stream()
+                .filter(b -> b.getPaidDate() != null)
+                .filter(b -> b.getPatientName().toLowerCase().contains(search) || Integer.toString(b.getPatientId()).contains(search)).toList();
+        billsTV.setItems(FXCollections.observableArrayList(paid));
+        messageLabel.setText("Total records: " + paid.size());
     }
 }

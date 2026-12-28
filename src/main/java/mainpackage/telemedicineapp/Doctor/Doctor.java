@@ -9,6 +9,7 @@ public class Doctor extends User implements Serializable{
     private static final long serialVersionUID = 1595885809942990561L;
 
     private String specialized;
+    private double fee; // 0 until the accountant sets one
 
     public String getSpecialized() {
         return specialized;
@@ -22,5 +23,13 @@ public class Doctor extends User implements Serializable{
         super(name, id, password, dateOfBirth);
         this.specialized = specialized;
 
+    }
+
+    public double getFee() {
+        return fee > 0 ? fee : 500;
+    }
+
+    public void setFee(double fee) {
+        this.fee = fee;
     }
 }

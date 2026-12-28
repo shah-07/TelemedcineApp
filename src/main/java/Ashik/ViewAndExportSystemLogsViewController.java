@@ -1,83 +1,56 @@
 package Ashik;
 
+import mainpackage.telemedicineapp.telemedicineapp.Export;
+import mainpackage.telemedicineapp.telemedicineapp.Logs;
+import mainpackage.telemedicineapp.telemedicineapp.Screens;
 import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.scene.control.cell.PropertyValueFactory;
 
-import java.time.LocalDate;
-import java.util.stream.Collectors;
+import java.io.IOException;
 
 public class ViewAndExportSystemLogsViewController {
 
     @FXML
-    private DatePicker startingDateDP;
+    private DatePicker fromDP;
     @FXML
-    private DatePicker endingDateDP;
+    private DatePicker toDP;
     @FXML
-    private ComboBox<String> typeComboBox;
+    private ComboBox<String> typeCB;
     @FXML
-    private TextField usernameTextField;
+    private TextField userTF;
     @FXML
-    private Label successfulLabel;
+    private TableView<ViewAndExportSystemLogsView> logsTV;
     @FXML
-    private TableView<ViewAndExportSystemLogsView> exportSystemTableView;
-    @FXML
-    private TableColumn<ViewAndExportSystemLogsView, LocalDate> dateCol;
-    @FXML
-    private TableColumn<ViewAndExportSystemLogsView, String> actiontypeCol;
-    @FXML
-    private TableColumn<ViewAndExportSystemLogsView, String> userCol;
-    @FXML
-    private TableColumn<ViewAndExportSystemLogsView, String> descriptionCol;
-
-    private ObservableList<ViewAndExportSystemLogsView> allLogs;
+    private Label messageLabel;
 
     @FXML
     public void initialize() {
-        dateCol.setCellValueFactory(new PropertyValueFactory<>("date"));
-        actiontypeCol.setCellValueFactory(new PropertyValueFactory<>("actionType"));
-        userCol.setCellValueFactory(new PropertyValueFactory<>("user"));
-        descriptionCol.setCellValueFactory(new PropertyValueFactory<>("description"));
-
-        typeComboBox.setItems(FXCollections.observableArrayList("Login", "Error", "Transaction"));
-
-        allLogs = FXCollections.observableArrayList(
-                new ViewAndExportSystemLogsView(LocalDate.now().minusDays(1), "Login", "ceo", "CEO logged in"),
-                new ViewAndExportSystemLogsView(LocalDate.now(), "Transaction", "doctor1", "Consultation completed"),
-                new ViewAndExportSystemLogsView(LocalDate.now().minusDays(2), "Error", "system", "Database error")
-        );
-
-        exportSystemTableView.setItems(allLogs);
+        Screens.addColumn(logsTV, "Date", 95, ViewAndExportSystemLogsView::getDate);
+        Screens.addColumn(logsTV, "User", 130, ViewAndExportSystemLogsView::getUser);
+        Screens.addColumn(logsTV, "Type", 90, ViewAndExportSystemLogsView::getActionType);
+        Screens.addColumn(logsTV, "Description", 270, ViewAndExportSystemLogsView::getDescription);
+        logsTV.setPlaceholder(new Label("Nothing found"));
+        typeCB.getItems().add("All");
+        typeCB.getItems().addAll(Logs.all().stream().map(ViewAndExportSystemLogsView::getActionType).distinct().sorted().toList());
+        typeCB.setValue("All");
+        filterButton(null);
     }
 
     @FXML
-    public void applyFilterButtonOnAction(ActionEvent actionEvent) {
-        LocalDate startDate = startingDateDP.getValue();
-        LocalDate endDate = endingDateDP.getValue();
-        String typeFilter = typeComboBox.getValue();
-        String usernameFilter = usernameTextField.getText().trim().toLowerCase();
-
-        ObservableList<ViewAndExportSystemLogsView> filteredLogs = allLogs.stream()
-                .filter(log -> (startDate == null || !log.getDate().isBefore(startDate)) &&
-                        (endDate == null || !log.getDate().isAfter(endDate)) &&
-                        (typeFilter == null || log.getActionType().equals(typeFilter)) &&
-                        (usernameFilter.isEmpty() || log.getUser().toLowerCase().contains(usernameFilter)))
-                .collect(Collectors.toCollection(FXCollections::observableArrayList));
-
-        exportSystemTableView.setItems(filteredLogs);
-        successfulLabel.setText("Filter applied: " + filteredLogs.size() + " logs found");
+    public void filterButton(ActionEvent actionEvent) {
+        String type = typeCB.getValue().equals("All") ? "" : typeCB.getValue();
+        logsTV.setItems(FXCollections.observableArrayList(Logs.find(fromDP.getValue(), toDP.getValue(), type, userTF.getText().trim())));
     }
 
     @FXML
-    public void exportCsvButtonOnAction(ActionEvent actionEvent) {
-        successfulLabel.setText("CSV file generated successfully (simulation)");
+    public void csvButton(ActionEvent actionEvent) throws IOException {
+        messageLabel.setText("Saved to " + Export.csv("system_logs.csv", Export.logRows(logsTV.getItems())));
     }
 
     @FXML
-    public void exportPdfButtonOnAction(ActionEvent actionEvent) {
-        successfulLabel.setText("PDF file generated successfully (simulation)");
+    public void pdfButton(ActionEvent actionEvent) throws IOException {
+        messageLabel.setText("Saved to " + Export.pdf("system_logs.pdf", "System Logs", Export.lines(Export.logRows(logsTV.getItems()))));
     }
 }

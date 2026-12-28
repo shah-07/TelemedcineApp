@@ -1,7 +1,10 @@
 package mainpackage.telemedicineapp.telemedicineapp;
 
+import Ashik.CEODashboard;
 import Ashik.ItAdminDashboard;
 import Imtia.Patient;
+import Imtia.Pharmacist;
+import Tasfia.Accountant;
 import mainpackage.telemedicineapp.Doctor.Doctor;
 import mainpackage.telemedicineapp.Doctor.DoctorDashBoardController;
 import mainpackage.telemedicineapp.LabTechnician.LabTechnician;
@@ -65,6 +68,7 @@ public class LoginController
             }
             Session.logIn(user);
             openDashboard(user);
+            Logs.add("Login", "Logged in");
         } catch (Exception e) {
             Session.logOut();
             errorMessageLabel.setText("Could not open the dashboard");
@@ -93,12 +97,23 @@ public class LoginController
             showInWindow(loginAnchor.getScene(), FXMLLoader.load(getClass().getResource("/Imtia/PatientDashBoard.fxml")));
         } else if (user instanceof ItAdminDashboard) {
             showInWindow(loginAnchor.getScene(), FXMLLoader.load(getClass().getResource("/Ashik/itAdminDashboard.fxml")));
+        } else if (user instanceof Pharmacist) {
+            showInWindow(loginAnchor.getScene(), FXMLLoader.load(getClass().getResource("/Imtia/PharmacistDashBoard.fxml")));
+        } else if (user instanceof Accountant) {
+            showInWindow(loginAnchor.getScene(), FXMLLoader.load(getClass().getResource("/Tasfia/accountantDashBoard.fxml")));
+        } else if (user instanceof CEODashboard) {
+            showInWindow(loginAnchor.getScene(), FXMLLoader.load(getClass().getResource("/Ashik/ceoDashboard.fxml")));
         }
     }
 
     @javafx.fxml.FXML
     public void signUpButtonOA(ActionEvent actionEvent) throws IOException {
         showInWindow(loginAnchor.getScene(), FXMLLoader.load(getClass().getResource("/Imtia/PatientSignUp.fxml")));
+    }
+
+    @javafx.fxml.FXML
+    public void guestButtonOA(ActionEvent actionEvent) throws IOException {
+        showInWindow(loginAnchor.getScene(), FXMLLoader.load(getClass().getResource("/Tasfia/guestUserDashboard.fxml")));
     }
 
     @javafx.fxml.FXML

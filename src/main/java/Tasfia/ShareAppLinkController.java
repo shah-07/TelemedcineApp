@@ -19,7 +19,7 @@ public class ShareAppLinkController {
     @FXML
     public void initialize() {
         // Set default app link
-        displayAppLinkTextField.setText("https://www.telemedicineapp.com/download");
+        displayAppLinkTextField.setText("https://github.com/shah-07/TelemedcineApp");
 
         // Setup sharing methods
         sharingMethodComboBox.getItems().addAll("Email", "WhatsApp", "Facebook", "Twitter");
@@ -28,13 +28,11 @@ public class ShareAppLinkController {
 
     @FXML
     public void shareNowButtonOnAction(ActionEvent actionEvent) {
-        String method = sharingMethodComboBox.getSelectionModel().getSelectedItem();
-        String link = displayAppLinkTextField.getText();
-
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Share App Link");
+        ClipboardContent content = new ClipboardContent();
+        content.putString("Try the Telemedicine App: " + displayAppLinkTextField.getText());
+        Clipboard.getSystemClipboard().setContent(content);
+        Alert alert = new Alert(Alert.AlertType.INFORMATION, "The message was copied. Paste it into " + sharingMethodComboBox.getValue() + " to share it.");
         alert.setHeaderText(null);
-        alert.setContentText("App link \"" + link + "\" shared via " + method + "!");
         alert.showAndWait();
     }
 

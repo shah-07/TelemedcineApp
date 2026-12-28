@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="450.0" prefWidth="590.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Imtia.MessagesController">
+   <children>
+      <Label layoutX="20.0" layoutY="18.0" text="Messages">
+         <font>
+            <Font name="System Bold" size="20.0" />
+         </font>
+      </Label>
+      <TextArea fx:id="textTA" layoutX="20.0" layoutY="350.0" prefHeight="70.0" wrapText="true" prefWidth="550.0" />
+      <TableView fx:id="messagesTV" layoutX="20.0" layoutY="60.0" prefHeight="275.0" prefWidth="550.0" />
+   </children>
+</AnchorPane>

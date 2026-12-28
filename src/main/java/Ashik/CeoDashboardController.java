@@ -1,13 +1,12 @@
 package Ashik;
 
+import mainpackage.telemedicineapp.telemedicineapp.Permissions;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
+import mainpackage.telemedicineapp.telemedicineapp.LoginController;
+import mainpackage.telemedicineapp.telemedicineapp.Screens;
+import mainpackage.telemedicineapp.telemedicineapp.Session;
 
 import java.io.IOException;
 
@@ -21,59 +20,53 @@ public class CeoDashboardController {
     @FXML
     public void initialize() {
         welcomeLabel.setText("WELCOME CEO");
+        nameTextField.setText(Session.getUser().getName());
+        nameTextField.setEditable(false);
     }
 
     @FXML
-    public void appointmentStatisticButton(ActionEvent actionEvent) {
-        showInfo("Appointment Statistics", "Showing overall appointment statistics.");
+    public void appointmentStatisticButton(ActionEvent actionEvent) throws IOException {
+        Screens.open("/Ashik/appointmentStatisticsView.fxml", "Appointment Statistics");
     }
 
     @FXML
-    public void activeUserButton(ActionEvent actionEvent) {
-        showInfo("Active Users", "Monitoring active doctors and patients.");
+    public void activeUserButton(ActionEvent actionEvent) throws IOException {
+        Screens.open("/Ashik/usersOverview.fxml", "Active Users");
     }
 
     @FXML
-    public void revenueButton(ActionEvent actionEvent) {
-        showInfo("Revenue Report", "Displaying revenue generated from consultations.");
+    public void revenueButton(ActionEvent actionEvent) throws IOException {
+        if (!Permissions.check(AccessControlSettingsView::isCanViewReport)) return;
+        Screens.open("/Ashik/revenueGenerated.fxml", "Revenue");
     }
 
     @FXML
-    public void doctorPerfomanceButton(ActionEvent actionEvent) {
-        showInfo("Doctors' Performance", "Showing doctors' performance reports.");
+    public void doctorPerfomanceButton(ActionEvent actionEvent) throws IOException {
+        Screens.open("/Ashik/doctor'sPerformance.fxml", "Doctors' Performance");
     }
 
     @FXML
-    public void systemandMajorIssuesButton(ActionEvent actionEvent) {
-        showInfo("System & Issues", "Tracking system uptime and major issues.");
+    public void systemandMajorIssuesButton(ActionEvent actionEvent) throws IOException {
+        Screens.open("/Ashik/trackSystemUptimeAndMajorIssues.fxml", "System and Major Issues");
     }
 
     @FXML
-    public void growthTrendButton(ActionEvent actionEvent) {
-        showInfo("Growth Trends", "Displaying user growth trends.");
+    public void growthTrendButton(ActionEvent actionEvent) throws IOException {
+        Screens.open("/Ashik/userGrowthTrends.fxml", "User Growth Trends");
     }
 
     @FXML
-    public void alertAndComplaintButton(ActionEvent actionEvent) {
-        showInfo("Alerts & Complaints", "Showing alerts about system failures or complaints.");
+    public void alertAndComplaintButton(ActionEvent actionEvent) throws IOException {
+        Screens.open("/Ashik/criticalAlert.fxml", "Alerts and Complaints");
     }
 
     @FXML
-    public void auditButton(ActionEvent actionEvent) {
-        showInfo("Audit Logs", "Viewing and downloading audit logs.");
+    public void auditButton(ActionEvent actionEvent) throws IOException {
+        Screens.open("/Ashik/auditLogs.fxml", "Audit Logs");
     }
 
     @FXML
     public void logOutButtonOnAction(ActionEvent actionEvent) throws IOException {
-        Parent root = FXMLLoader.load(getClass().getResource("/mainpackage.telemedicineapp/loginView.fxml"));
-        ((Node) actionEvent.getSource()).getScene().setRoot(root);
-    }
-
-    private void showInfo(String title, String message) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
+        LoginController.showLogin(welcomeLabel.getScene(), "");
     }
 }

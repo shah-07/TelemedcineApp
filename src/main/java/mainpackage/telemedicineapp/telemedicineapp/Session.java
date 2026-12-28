@@ -16,6 +16,10 @@ public class Session {
         user = null;
     }
 
+    public static User getUser() {
+        return user;
+    }
+
     public static Patient getPatient() {
         return user instanceof Patient patient ? patient : null;
     }

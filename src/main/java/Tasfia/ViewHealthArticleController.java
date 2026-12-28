@@ -34,9 +34,9 @@ public class ViewHealthArticleController {
 
         // Sample articles
         articles = FXCollections.observableArrayList(
-                new HealthArticle("Healthy Eating", "Tips for balanced diet", "Full article content on healthy eating..."),
-                new HealthArticle("Exercise Benefits", "Why exercise is important", "Full article content on exercise..."),
-                new HealthArticle("Mental Health", "How to reduce stress", "Full article content on mental health...")
+                new HealthArticle("Healthy Eating", "Tips for balanced diet", "Fill half of your plate with vegetables and fruit. Choose whole grains, drink enough water, and keep sugar and salt low."),
+                new HealthArticle("Exercise Benefits", "Why exercise is important", "Try to move for 30 minutes on most days. Walking, cycling or swimming helps your heart, your sleep and your mood."),
+                new HealthArticle("Mental Health", "How to reduce stress", "Sleep well, take short breaks and talk to people you trust. If you feel low for more than two weeks, please see a doctor.")
         );
 
         listOfArticleTableView.setItems(articles);

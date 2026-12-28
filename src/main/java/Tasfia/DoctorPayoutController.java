@@ -1,69 +1,51 @@
 package Tasfia;
 
+import mainpackage.telemedicineapp.telemedicineapp.Logs;
+import mainpackage.telemedicineapp.telemedicineapp.Screens;
 import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
-import javafx.scene.control.cell.PropertyValueFactory;
-
-import java.time.LocalDate;
-import java.util.stream.Collectors;
+import javafx.scene.control.*;
 
 public class DoctorPayoutController {
 
     @FXML
-    private TableView<DoctorPayoutRecord> payoutManagementTableView;
-
+    private TextField nameTF;
     @FXML
-    private TextField doctorNameTextField;
-
+    private TableView<Bill> billsTV;
     @FXML
-    private TableColumn<DoctorPayoutRecord, String> statusTableColumn;
-
-    @FXML
-    private TableColumn<DoctorPayoutRecord, Double> amountTableColumn;
-
-    @FXML
-    private TableColumn<DoctorPayoutRecord, String> doctorsNameTableColumn;
-
-    @FXML
-    private TableColumn<DoctorPayoutRecord, LocalDate> dateTableColumn;
-
-    private ObservableList<DoctorPayoutRecord> payoutRecords;
+    private Label messageLabel;
 
     @FXML
     public void initialize() {
-        // TableColumn setup
-        doctorsNameTableColumn.setCellValueFactory(new PropertyValueFactory<>("doctorName"));
-        amountTableColumn.setCellValueFactory(new PropertyValueFactory<>("amount"));
-        statusTableColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
-        dateTableColumn.setCellValueFactory(new PropertyValueFactory<>("date"));
+        Screens.addColumn(billsTV, "Doctor", 170, Bill::getDoctorName);
+        Screens.addColumn(billsTV, "Patient", 130, Bill::getPatientName);
+        Screens.addColumn(billsTV, "Amount", 90, Bill::getAmount);
+        Screens.addColumn(billsTV, "Status", 90, Bill::getPayoutStatus);
+        Screens.addColumn(billsTV, "Paid out on", 115, Bill::getPaidOutDate);
+        billsTV.setPlaceholder(new Label("No paid visits yet"));
+        nameTF.textProperty().addListener((obs, oldValue, newValue) -> showPayouts());
+        showPayouts();
+    }
 
-        // Sample data
-        payoutRecords = FXCollections.observableArrayList(
-                new DoctorPayoutRecord("Dr. Tasfia", 5000, "Paid", LocalDate.of(2025,8,1)),
-                new DoctorPayoutRecord("Dr. Rahman", 3000, "Pending", LocalDate.of(2025,8,2)),
-                new DoctorPayoutRecord("Dr. Karim", 4000, "Paid", LocalDate.of(2025,8,3))
-        );
-
-        payoutManagementTableView.setItems(payoutRecords);
+    // A doctor is paid for a visit after the patient has paid for it
+    private void showPayouts() {
+        String name = nameTF.getText().trim().toLowerCase();
+        billsTV.setItems(FXCollections.observableArrayList(Bills.all().stream()
+                .filter(b -> b.getType().equals(Bill.CONSULTATION) && b.getStatus().equals(Bill.PAID))
+                .filter(b -> b.getDoctorName().toLowerCase().contains(name)).toList()));
     }
 
     @FXML
-    public void searchButtonOnAction(ActionEvent actionEvent) {
-        String searchText = doctorNameTextField.getText().trim().toLowerCase();
-        if (searchText.isEmpty()) {
-            payoutManagementTableView.setItems(payoutRecords);
-        } else {
-            ObservableList<DoctorPayoutRecord> filtered = FXCollections.observableArrayList(
-                    payoutRecords.stream()
-                            .filter(r -> r.getDoctorName().toLowerCase().contains(searchText))
-                            .collect(Collectors.toList())
-            );
-            payoutManagementTableView.setItems(filtered);
+    public void payButtonOnAction(ActionEvent actionEvent) {
+        Bill bill = billsTV.getSelectionModel().getSelectedItem();
+        if (bill == null || bill.getPaidOutDate() != null) {
+            messageLabel.setText("Please select a pending payout");
+            return;
         }
+        Bills.payDoctor(bill.getId());
+        Logs.add("Payment", "Paid " + bill.getAmount() + " to " + bill.getDoctorName());
+        messageLabel.setText("Paid " + bill.getAmount() + " to " + bill.getDoctorName());
+        showPayouts();
     }
 }

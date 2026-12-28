@@ -23,52 +23,57 @@
             <Font size="13.0" />
          </font>
       </Label>
-      <Button alignment="BASELINE_LEFT" layoutX="4.0" layoutY="110.0" mnemonicParsing="false" onAction="#paymentButtonOA" prefHeight="27.0" prefWidth="225.0" style="-fx-background-color: transparent;" text="Payment">
+      <Button alignment="BASELINE_LEFT" layoutX="4.0" layoutY="100.0" mnemonicParsing="false" onAction="#paymentButtonOA" prefHeight="27.0" prefWidth="225.0" style="-fx-background-color: transparent;" text="Payment">
          <font>
             <Font name="System Bold" size="13.0" />
          </font>
       </Button>
-      <Button alignment="BASELINE_LEFT" layoutX="4.0" layoutY="143.0" mnemonicParsing="false" onAction="#viewDoctorButtonOA" prefHeight="27.0" prefWidth="225.0" style="-fx-background-color: transparent;" text="Book Appointment">
+      <Button alignment="BASELINE_LEFT" layoutX="4.0" layoutY="131.0" mnemonicParsing="false" onAction="#viewDoctorButtonOA" prefHeight="27.0" prefWidth="225.0" style="-fx-background-color: transparent;" text="Book Appointment">
          <font>
             <Font name="System Bold" size="13.0" />
          </font>
       </Button>
-      <Button alignment="BASELINE_LEFT" layoutX="4.0" layoutY="176.0" mnemonicParsing="false" onAction="#myAppointmentsButtonOA" prefHeight="27.0" prefWidth="225.0" style="-fx-background-color: transparent;" text="My Appointments">
+      <Button alignment="BASELINE_LEFT" layoutX="4.0" layoutY="162.0" mnemonicParsing="false" onAction="#myAppointmentsButtonOA" prefHeight="27.0" prefWidth="225.0" style="-fx-background-color: transparent;" text="My Appointments">
          <font>
             <Font name="System Bold" size="13.0" />
          </font>
       </Button>
-      <Button alignment="BASELINE_LEFT" layoutX="4.0" layoutY="209.0" mnemonicParsing="false" onAction="#completedConsultationButtonOA" prefHeight="27.0" prefWidth="225.0" style="-fx-background-color: transparent;" text="Completed Consultations">
+      <Button alignment="BASELINE_LEFT" layoutX="4.0" layoutY="193.0" mnemonicParsing="false" onAction="#completedConsultationButtonOA" prefHeight="27.0" prefWidth="225.0" style="-fx-background-color: transparent;" text="Completed Consultations">
          <font>
             <Font name="System Bold" size="13.0" />
          </font>
       </Button>
-      <Button alignment="BASELINE_LEFT" layoutX="4.0" layoutY="242.0" mnemonicParsing="false" onAction="#consultNowButtonOA" prefHeight="27.0" prefWidth="225.0" style="-fx-background-color: transparent;" text="Consult Now">
+      <Button alignment="BASELINE_LEFT" layoutX="4.0" layoutY="224.0" mnemonicParsing="false" onAction="#consultNowButtonOA" prefHeight="27.0" prefWidth="225.0" style="-fx-background-color: transparent;" text="Consult Now">
          <font>
             <Font name="System Bold" size="13.0" />
          </font>
       </Button>
-      <Button alignment="BASELINE_LEFT" layoutX="4.0" layoutY="275.0" mnemonicParsing="false" onAction="#faqButtonOA" prefHeight="27.0" prefWidth="225.0" style="-fx-background-color: transparent;" text="FAQ / Help">
+      <Button alignment="BASELINE_LEFT" layoutX="4.0" layoutY="255.0" mnemonicParsing="false" onAction="#faqButtonOA" prefHeight="27.0" prefWidth="225.0" style="-fx-background-color: transparent;" text="FAQ / Help">
          <font>
             <Font name="System Bold" size="13.0" />
          </font>
       </Button>
-      <Button alignment="BASELINE_LEFT" layoutX="4.0" layoutY="308.0" mnemonicParsing="false" onAction="#orderMedicineButtonOA" prefHeight="27.0" prefWidth="225.0" style="-fx-background-color: transparent;" text="Order Medicines">
+      <Button alignment="BASELINE_LEFT" layoutX="4.0" layoutY="286.0" mnemonicParsing="false" onAction="#orderMedicineButtonOA" prefHeight="27.0" prefWidth="225.0" style="-fx-background-color: transparent;" text="Order Medicines">
          <font>
             <Font name="System Bold" size="13.0" />
          </font>
       </Button>
-      <Button alignment="BASELINE_LEFT" layoutX="4.0" layoutY="341.0" mnemonicParsing="false" onAction="#bookTextButtonOA" prefHeight="27.0" prefWidth="225.0" style="-fx-background-color: transparent;" text="Book a Test">
+      <Button alignment="BASELINE_LEFT" layoutX="4.0" layoutY="317.0" mnemonicParsing="false" onAction="#bookTextButtonOA" prefHeight="27.0" prefWidth="225.0" style="-fx-background-color: transparent;" text="Book a Test">
          <font>
             <Font name="System Bold" size="13.0" />
          </font>
       </Button>
-      <Button alignment="BASELINE_LEFT" layoutX="4.0" layoutY="374.0" mnemonicParsing="false" onAction="#getLatestButtonOA" prefHeight="27.0" prefWidth="225.0" style="-fx-background-color: transparent;" text="Get latest health campaign info">
+      <Button alignment="BASELINE_LEFT" layoutX="4.0" layoutY="348.0" mnemonicParsing="false" onAction="#getLatestButtonOA" prefHeight="27.0" prefWidth="225.0" style="-fx-background-color: transparent;" text="Get latest health campaign info">
          <font>
             <Font name="System Bold" size="13.0" />
          </font>
       </Button>
-      <Button alignment="BASELINE_LEFT" layoutX="4.0" layoutY="407.0" mnemonicParsing="false" onAction="#logOutButtonOA" prefHeight="27.0" prefWidth="225.0" style="-fx-background-color: transparent;" text="Log Out">
+      <Button alignment="BASELINE_LEFT" layoutX="4.0" layoutY="379.0" mnemonicParsing="false" onAction="#messagesButtonOA" prefHeight="27.0" prefWidth="225.0" style="-fx-background-color: transparent;" text="Messages">
+         <font>
+            <Font name="System Bold" size="13.0" />
+         </font>
+      </Button>
+      <Button alignment="BASELINE_LEFT" layoutX="4.0" layoutY="410.0" mnemonicParsing="false" onAction="#logOutButtonOA" prefHeight="27.0" prefWidth="225.0" style="-fx-background-color: transparent;" text="Log Out">
          <font>
             <Font name="System Bold" size="13.0" />
          </font>

@@ -1,32 +1,33 @@
 package Imtia;
 
+import mainpackage.telemedicineapp.telemedicineapp.Accounts;
+import mainpackage.telemedicineapp.telemedicineapp.User;
 import javafx.event.ActionEvent;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
+import javafx.fxml.FXML;
+import javafx.scene.control.*;
 
-public class PharmacistShareUpdateToDoctorController
-{
-    @javafx.fxml.FXML
-    private TextField notesTF;
-    @javafx.fxml.FXML
-    private TextField doctorNameTF;
-    @javafx.fxml.FXML
-    private Label alertL;
+public class PharmacistShareUpdateToDoctorController {
 
-    @javafx.fxml.FXML
+    @FXML
+    private ComboBox<User> doctorCB;
+    @FXML
+    private TextArea notesTA;
+    @FXML
+    private Label messageLabel;
+
+    @FXML
     public void initialize() {
-        alertL.setText("");
+        doctorCB.getItems().addAll(Accounts.active(Accounts.Role.DOCTOR));
     }
 
-    @javafx.fxml.FXML
+    @FXML
     public void sendOA(ActionEvent actionEvent) {
-        String doctorName = doctorNameTF.getText();
-        String notes = notesTF.getText();
-
-
-        PharmacistShareUpdateToDoctorModel update = new PharmacistShareUpdateToDoctorModel(doctorName, notes);
-
-
-        alertL.setText("Update sent to Dr. " + update.getDoctorName());
+        if (doctorCB.getValue() == null || notesTA.getText().isBlank()) {
+            messageLabel.setText("Please choose a doctor and enter a message");
+            return;
+        }
+        Messages.send(doctorCB.getValue().getId(), notesTA.getText());
+        messageLabel.setText("Sent to " + doctorCB.getValue().getName());
+        notesTA.clear();
     }
 }

@@ -1,99 +1,46 @@
 package Ashik;
 
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
+import mainpackage.telemedicineapp.Doctor.GenericFileManager;
+import mainpackage.telemedicineapp.telemedicineapp.Screens;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.scene.control.cell.PropertyValueFactory;
-
-import java.time.LocalDate;
-import java.util.stream.Collectors;
 
 public class ReplyFAQSViewController {
 
     @FXML
-    private TextArea selectedQuestionTA;
+    private TableView<ReplyFAQSView> faqTV;
+    @FXML
+    private TextArea questionTA;
     @FXML
     private TextArea answerTA;
     @FXML
-    private Label answerSubmittedLabel;
-    @FXML
-    private TableColumn<ReplyFAQSView, String> questionCol;
-    @FXML
-    private TableColumn<ReplyFAQSView, LocalDate> dateCol;
-    @FXML
-    private TableColumn<ReplyFAQSView, String> statusCol;
-    @FXML
-    private DatePicker toDateDP;
-    @FXML
-    private DatePicker fromDateDP;
-    @FXML
-    private TableView<ReplyFAQSView> FAQTableView;
-
-    private ObservableList<ReplyFAQSView> faqList;
+    private Label messageLabel;
 
     @FXML
     public void initialize() {
-        questionCol.setCellValueFactory(new PropertyValueFactory<>("question"));
-        dateCol.setCellValueFactory(new PropertyValueFactory<>("date"));
-        statusCol.setCellValueFactory(new PropertyValueFactory<>("status"));
-
-
-        faqList = FXCollections.observableArrayList(
-                new ReplyFAQSView("What are your clinic hours?", LocalDate.of(2025, 8, 10), "Pending", null),
-                new ReplyFAQSView("Do you offer home visits?", LocalDate.of(2025, 8, 12), "Answered", "Yes, with prior appointment."),
-                new ReplyFAQSView("What payment methods are accepted?", LocalDate.of(2025, 8, 14), "Pending", null)
-        );
-
-        FAQTableView.setItems(faqList);
-
-
-        FAQTableView.getSelectionModel().selectedItemProperty().addListener((obs, oldSel, newSel) -> {
-            if (newSel != null) {
-                selectedQuestionTA.setText(newSel.getQuestion());
-                answerTA.clear();
-                answerSubmittedLabel.setText("");
-            }
+        Screens.addColumn(faqTV, "Date", 100, ReplyFAQSView::getDate);
+        Screens.addColumn(faqTV, "Question", 380, ReplyFAQSView::getQuestion);
+        Screens.addColumn(faqTV, "Status", 105, ReplyFAQSView::getStatus);
+        faqTV.setItems(GenericFileManager.readAll(ReplyFAQSView.class, "FAQ.bin"));
+        faqTV.getSelectionModel().selectedItemProperty().addListener((obs, oldQuestion, question) -> {
+            questionTA.setText(question.getQuestion());
+            answerTA.setText(question.getAnswer());
         });
-    }
-
-    @FXML
-    public void searchButtonOnAction(ActionEvent actionEvent) {
-        LocalDate fromDate = fromDateDP.getValue();
-        LocalDate toDate = toDateDP.getValue();
-
-        if (fromDate == null || toDate == null) {
-            answerSubmittedLabel.setText("Please select both From and To dates.");
-            return;
-        }
-
-        ObservableList<ReplyFAQSView> filtered = FXCollections.observableArrayList(
-                faqList.stream()
-                        .filter(faq -> !faq.getDate().isBefore(fromDate) && !faq.getDate().isAfter(toDate))
-                        .collect(Collectors.toList())
-        );
-
-        FAQTableView.setItems(filtered);
+        questionTA.setEditable(false);
     }
 
     @FXML
     public void submitButtonOnAction(ActionEvent actionEvent) {
-        ReplyFAQSView selected = FAQTableView.getSelectionModel().getSelectedItem();
-        if (selected == null) {
-            answerSubmittedLabel.setText("Please select a question to reply.");
+        ReplyFAQSView selected = faqTV.getSelectionModel().getSelectedItem();
+        if (selected == null || answerTA.getText() == null || answerTA.getText().isBlank()) {
+            messageLabel.setText("Please select a question and enter an answer");
             return;
         }
-
-        String reply = answerTA.getText().trim();
-        if (reply.isEmpty()) {
-            answerSubmittedLabel.setText("Reply cannot be empty.");
-            return;
-        }
-
-        selected.setAnswer(reply);
+        selected.setAnswer(answerTA.getText().trim());
         selected.setStatus("Answered");
-        FAQTableView.refresh();
-        answerSubmittedLabel.setText("Reply submitted successfully.");
+        GenericFileManager.writeAll(faqTV.getItems(), "FAQ.bin");
+        faqTV.refresh();
+        messageLabel.setText("Answer saved. Everyone can see it now.");
     }
 }

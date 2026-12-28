@@ -1,70 +1,36 @@
 package Ashik;
 
-import javafx.event.ActionEvent;
+import Tasfia.Bill;
+import Tasfia.Bills;
 import javafx.fxml.FXML;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
+import javafx.scene.chart.BarChart;
+import javafx.scene.chart.XYChart;
+import javafx.scene.control.*;
+
+import java.util.Map;
+import java.util.TreeMap;
 
 public class RevenueGeneratedController {
 
     @FXML
-    private TextField passwordTextField;
+    private TextField totalTF;
     @FXML
-    private TextField usernameTextField;
-    @FXML
-    private TextArea revenueSummaryTA;
-    @FXML
-    private TextField viewRevenueFromConsultationTextField;
+    private BarChart<String, Number> doctorChart;
 
-    private RevenueGenerated revenueGenerated;
-
+    // Visits patients paid for and did not get back
     @FXML
     public void initialize() {
-        revenueSummaryTA.setEditable(false);
-        viewRevenueFromConsultationTextField.setEditable(false);
-    }
-
-    @FXML
-    public void loginButtonOnAction(ActionEvent actionEvent) {
-        String username = usernameTextField.getText().trim();
-        String password = passwordTextField.getText().trim();
-
-        if (username.isEmpty() || password.isEmpty()) {
-            revenueSummaryTA.setText("Please enter username and password.");
-            return;
+        double total = 0;
+        Map<String, Double> perDoctor = new TreeMap<>();
+        for (Bill b : Bills.all()) {
+            if (!b.getType().equals(Bill.CONSULTATION) || b.getPaidDate() == null || b.getRefundedDate() != null) continue;
+            total += b.getAmount();
+            perDoctor.merge(b.getDoctorName(), b.getAmount(), Double::sum);
         }
-
-        if (!authenticateCEO(username, password)) {
-            revenueSummaryTA.setText("Invalid username or password.");
-            return;
-        }
-
-        revenueSummaryTA.setText("Login successful! You can now view revenue.");
-    }
-
-    @FXML
-    public void viewRevenueButtonOnAction(ActionEvent actionEvent) {
-        if (!isLoggedIn()) {
-            revenueSummaryTA.setText("Please login first.");
-            return;
-        }
-
-        double totalRevenue = calculateTotalRevenue();
-        revenueGenerated = new RevenueGenerated(usernameTextField.getText(), passwordTextField.getText(), totalRevenue);
-
-        viewRevenueFromConsultationTextField.setText(String.format("%.2f", totalRevenue));
-        revenueSummaryTA.setText("Total revenue generated from consultations: $" + totalRevenue + "\nGraph representation can be shown here.");
-    }
-
-    private boolean authenticateCEO(String username, String password) {
-        return username.equals("ceo") && password.equals("ceo123");
-    }
-
-    private boolean isLoggedIn() {
-        return usernameTextField.getText().equals("ceo") && passwordTextField.getText().equals("ceo123");
-    }
-
-    private double calculateTotalRevenue() {
-        return 12500.75;
+        totalTF.setText(String.valueOf(total));
+        totalTF.setEditable(false);
+        XYChart.Series<String, Number> series = new XYChart.Series<>();
+        perDoctor.forEach((doctor, revenue) -> series.getData().add(new XYChart.Data<>(doctor, revenue)));
+        doctorChart.getData().add(series);
     }
 }
